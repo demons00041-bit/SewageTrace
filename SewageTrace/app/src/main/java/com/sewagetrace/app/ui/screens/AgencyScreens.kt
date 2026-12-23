@@ -218,7 +218,14 @@ fun BookingScreen(vm: AppViewModel) {
     val slots = listOf("09:00-10:00", "10:00-11:00", "14:00-15:00", "15:00-16:00")
 
     Column(Modifier.fillMaxSize()) {
-        TopBar(stringResource(R.string.booking_title)) { vm.back() }
+        TopBar(
+            stringResource(
+                if (vm.reschedulingBookingId != null) R.string.booking_reschedule else R.string.booking_title
+            )
+        ) {
+            vm.clearLastBooking()
+            vm.back()
+        }
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
         ) {
@@ -244,7 +251,10 @@ fun BookingScreen(vm: AppViewModel) {
                         )
                         Spacer(Modifier.height(12.dp))
                         Button(
-                            onClick = { vm.home(Tab.MAP) },
+                            onClick = {
+                                vm.clearLastBooking()
+                                vm.home(Tab.MAP)
+                            },
                             modifier = Modifier.fillMaxWidth().height(46.dp),
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Water700)

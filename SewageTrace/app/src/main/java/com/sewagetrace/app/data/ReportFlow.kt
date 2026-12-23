@@ -194,6 +194,21 @@ object ReportFlow {
         return true
     }
 
+    fun rescheduleBooking(
+        id: String,
+        date: String,
+        time: String,
+        tests: List<String>
+    ): Booking? {
+        val i = DemoRepo.bookings.indexOfFirst { it.id == id }
+        if (i < 0) return null
+        val cur = DemoRepo.bookings[i]
+        if (cur.status != BookingStatus.BOOKED) return null
+        val updated = cur.copy(slotDate = date, slotTime = time, tests = tests)
+        DemoRepo.bookings[i] = updated
+        return updated
+    }
+
     fun rank(scope: String, windowDays: Int): List<LeaderRow> =
         RankService.buildBoard(scope, windowDays, DemoRepo.currentUserId)
 

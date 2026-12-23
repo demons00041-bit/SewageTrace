@@ -489,8 +489,12 @@ class AppViewModel : ViewModel() {
     var bookingTime by mutableStateOf("")
     var bookingTests by mutableStateOf(setOf<String>())
     var lastBooking by mutableStateOf<Booking?>(null)
+    var reschedulingBookingId by mutableStateOf<String?>(null)
+        private set
 
     fun startBooking(agencyId: String) {
+        reschedulingBookingId = null
+        lastBooking = null
         bookingAgencyId = agencyId
         bookingDate = ""
         bookingTime = ""
@@ -498,18 +502,41 @@ class AppViewModel : ViewModel() {
         go(Screen.Booking)
     }
 
+    fun startReschedule(bookingId: String) {
+        val b = DemoRepo.bookings.firstOrNull { it.id == bookingId } ?: return
+        reschedulingBookingId = b.id
+        lastBooking = null
+        bookingAgencyId = b.agencyId
+        bookingDate = b.slotDate
+        bookingTime = b.slotTime
+        bookingTests = b.tests.toSet()
+        go(Screen.Booking)
+    }
+
+    fun clearLastBooking() {
+        lastBooking = null
+        reschedulingBookingId = null
+    }
+
     fun confirmBooking() {
         val u = user ?: return
         val a = bookingAgencyId?.let { agency(it) } ?: return
         if (bookingDate.isBlank() || bookingTime.isBlank() || bookingTests.isEmpty()) return
-        lastBooking = ReportFlow.book(
-            userId = u.id,
-            agencyId = a.id,
-            date = bookingDate,
-            time = bookingTime,
-            tests = a.tests.filter { bookingTests.contains(it) },
-            materials = a.materials
-        )
+        val pickedTests = a.tests.filter { bookingTests.contains(it) }
+        val rescheduleId = reschedulingBookingId
+        lastBooking = if (rescheduleId != null) {
+            ReportFlow.rescheduleBooking(rescheduleId, bookingDate, bookingTime, pickedTests)
+        } else {
+            ReportFlow.book(
+                userId = u.id,
+                agencyId = a.id,
+                date = bookingDate,
+                time = bookingTime,
+                tests = pickedTests,
+                materials = a.materials
+            )
+        }
+        reschedulingBookingId = null
         tick++
     }
 

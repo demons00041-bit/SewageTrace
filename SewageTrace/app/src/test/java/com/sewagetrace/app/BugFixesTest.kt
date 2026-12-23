@@ -1,10 +1,17 @@
 package com.sewagetrace.app
 
+import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.EvidenceNote
+import com.sewagetrace.app.data.ReportFlow
 import com.sewagetrace.app.data.resolveEvidenceNote
+import com.sewagetrace.app.model.Agency
+import com.sewagetrace.app.model.AgencyType
+import com.sewagetrace.app.model.BookingStatus
 import com.sewagetrace.app.model.Evidence
 import com.sewagetrace.app.model.EvidenceDim
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 /** 回归测试：确保已修复的界面与业务缺陷不会回退 */
@@ -60,5 +67,30 @@ class BugFixesTest {
             noteResId = R.string.ev_blurred
         )
         assertEquals(EvidenceNote.Res(R.string.ev_blurred), resolveEvidenceNote(e))
+    }
+
+    @Test fun booking_reschedule_updatesSlotAndPreservesCode() {
+        DemoRepo.bookings.loadSilently(emptyList())
+        DemoRepo.agencies.clear()
+        DemoRepo.agencies += Agency(
+            id = "um-lab-sci", name = "Faculty of Science Water Teaching Lab",
+            localName = "Makmal Pengajaran Air", type = AgencyType.LAB,
+            address = "UM", phone = "03-0000-1004", hours = "Mon-Fri",
+            lat = 3.1238, lng = 101.6575,
+            tests = listOf("pH", "Turbidity", "Dissolved oxygen")
+        )
+        val first = ReportFlow.book("u-1", "um-lab-sci", "Today", "09:00-10:00", listOf("pH"), listOf("Student card"), now = 1_000L)
+        val updated = ReportFlow.rescheduleBooking(first.id, "Tomorrow", "14:00-15:00", listOf("pH", "Turbidity"))
+        assertNotNull(updated)
+        assertEquals(first.id, updated!!.id)
+        assertEquals(first.code, updated.code)
+        assertEquals("Tomorrow", updated.slotDate)
+        assertEquals("14:00-15:00", updated.slotTime)
+        assertEquals(listOf("pH", "Turbidity"), updated.tests)
+        assertEquals(1, DemoRepo.bookings.size)
+
+        ReportFlow.cancelBooking(first.id)
+        assertEquals(BookingStatus.CANCELLED, DemoRepo.bookings.single().status)
+        assertNull(ReportFlow.rescheduleBooking(first.id, "Next Mon", "10:00-11:00", listOf("pH")))
     }
 }

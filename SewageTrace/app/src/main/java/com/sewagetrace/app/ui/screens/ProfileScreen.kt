@@ -230,7 +230,11 @@ fun ProfileScreen(vm: AppViewModel) {
                                     fontSize = 10.5.sp, color = MaterialTheme.colorScheme.error
                                 )
                                 Spacer(Modifier.width(16.dp))
-                                Text(stringResource(R.string.reschedule), fontSize = 10.5.sp, color = Water300)
+                                Text(
+                                    stringResource(R.string.reschedule),
+                                    Modifier.clickable { vm.startReschedule(b.id) },
+                                    fontSize = 10.5.sp, color = Water300
+                                )
                             }
                         }
                     }
