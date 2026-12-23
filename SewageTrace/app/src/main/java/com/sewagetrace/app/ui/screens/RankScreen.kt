@@ -18,8 +18,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -315,10 +318,33 @@ private fun Feedback(vm: AppViewModel, stats: com.sewagetrace.app.data.StatsServ
             R.string.fb_rank_title to R.string.fb_rank_desc,
             R.string.fb_other_title to R.string.fb_other_desc
         )
-        actions.forEach { (titleRes, descRes) ->
+        var selectedAction by remember { mutableStateOf<Int?>(null) }
+        var feedbackNote by remember { mutableStateOf("") }
+        var feedbackSaved by remember { mutableStateOf(false) }
+
+        if (feedbackSaved) {
+            CardBox(container = Color(0xFF22C55E).copy(alpha = 0.12f)) {
+                Text(
+                    stringResource(R.string.fb_submitted),
+                    Modifier.padding(12.dp),
+                    fontSize = 11.sp,
+                    color = Color(0xFF22C55E),
+                    fontWeight = FontWeight.Medium
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+
+        actions.forEachIndexed { idx, (titleRes, descRes) ->
             CardBox {
                 Row(
-                    Modifier.fillMaxWidth().padding(12.dp),
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            feedbackNote = ""
+                            selectedAction = idx
+                        }
+                        .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(Modifier.weight(1f)) {
@@ -335,6 +361,49 @@ private fun Feedback(vm: AppViewModel, stats: com.sewagetrace.app.data.StatsServ
             Spacer(Modifier.height(8.dp))
         }
         Spacer(Modifier.height(24.dp))
+
+        selectedAction?.let { idx ->
+            val (titleRes, descRes) = actions[idx]
+            val latestTicket = myTickets.firstOrNull() ?: vm.allTickets().firstOrNull()
+            AlertDialog(
+                onDismissRequest = { selectedAction = null },
+                title = { Text(stringResource(titleRes), fontSize = 15.sp) },
+                text = {
+                    Column {
+                        Text(
+                            stringResource(descRes),
+                            fontSize = 11.5.sp, lineHeight = 17.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedTextField(
+                            value = feedbackNote,
+                            onValueChange = { feedbackNote = it.take(200) },
+                            placeholder = { Text(stringResource(R.string.fb_dialog_hint), fontSize = 11.5.sp) },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                },
+                confirmButton = {
+                    if (idx == 0 && latestTicket != null) {
+                        TextButton(onClick = {
+                            selectedAction = null
+                            vm.go(Screen.TicketDetail(latestTicket.id))
+                        }) { Text(stringResource(R.string.fb_open_ticket)) }
+                    } else {
+                        TextButton(onClick = {
+                            selectedAction = null
+                            feedbackSaved = true
+                        }) { Text(stringResource(R.string.submit)) }
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { selectedAction = null }) {
+                        Text(stringResource(R.string.fb_close))
+                    }
+                }
+            )
+        }
     }
 }
 

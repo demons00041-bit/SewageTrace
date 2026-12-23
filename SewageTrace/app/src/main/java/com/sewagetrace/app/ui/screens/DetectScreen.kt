@@ -141,13 +141,44 @@ fun DetectScreen(vm: AppViewModel) {
 
         val a = vm.analysis
         if (a == null) {
-            CardBox {
+            val fb = vm.fallback
+            CardBox(
+                container = if (fb != null) MaterialTheme.colorScheme.error.copy(alpha = 0.08f)
+                else MaterialTheme.colorScheme.surface
+            ) {
                 Column(Modifier.padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (fb != null) {
+                        Text(
+                            stringResource(R.string.cloud_only_failed_title),
+                            fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            if (fb.args.isEmpty()) stringResource(fb.textRes)
+                            else stringResource(fb.textRes, *fb.args.toTypedArray()),
+                            fontSize = 11.5.sp, lineHeight = 17.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(Modifier.height(14.dp))
+                    }
                     Button(
                         onClick = { vm.runAnalysis() },
                         colors = ButtonDefaults.buttonColors(containerColor = Water700),
                         modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) { Text(stringResource(R.string.start_detect)) }
+                    ) { Text(stringResource(if (fb != null) R.string.map_retry else R.string.start_detect)) }
+                    if (fb != null) {
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(
+                            onClick = {
+                                vm.updateMode(AnalysisMode.AUTO)
+                                vm.runAnalysis()
+                            },
+                            modifier = Modifier.fillMaxWidth().height(44.dp)
+                        ) { Text(stringResource(R.string.switch_to_auto_retry), fontSize = 12.5.sp) }
+                    }
                 }
             }
             return@Column

@@ -66,7 +66,7 @@ object TicketService {
             waterbodyName = report.waterbodyName,
             region = if (onCampus) Campus.REGION else user.city,
             agencyId = agency?.id,
-            agencyName = agency?.name ?: "市级统一受理渠道",
+            agencyName = agency?.name ?: stringOf(R.string.platform_pool),
             stage = TicketStage.SUBMITTED,
             progress = 0,
             createdAt = now,
@@ -342,12 +342,12 @@ object RankService {
     /** 校内工单施工阶段的执行方（演示名称） */
     private const val CAMPUS_CREW = "JPPHB maintenance crew"
 
-    /** 是否计入统计：等级≥R2、未被驳回、同水体 1km/24h 未重复 */
+    /** 是否计入统计：非草稿、有效等级≥R2、未被驳回、同水体 1km/24h 未重复 */
     fun countsForRank(report: Report, all: List<Report>): Boolean {
-        if (report.level == SeverityLevel.R0 || report.level == SeverityLevel.R1) return false
-        if (report.status == ReportStatus.REJECTED) return false
+        if (report.status == ReportStatus.DRAFT || report.status == ReportStatus.REJECTED) return false
+        if (report.effectiveLevel.rank < SeverityLevel.R2.rank) return false
         val dup = all.filter {
-            it.id != report.id && it.status != ReportStatus.REJECTED &&
+            it.id != report.id && it.status != ReportStatus.DRAFT && it.status != ReportStatus.REJECTED &&
                 Math.abs(it.createdAt - report.createdAt) <= DAY &&
                 TicketService.distMeters(it.lat, it.lng, report.lat, report.lng) <= 1000
         }.minByOrNull { it.createdAt }

@@ -26,7 +26,7 @@ object StatsService {
         val rs = if (userId == null) DemoRepo.reports else DemoRepo.reports.filter { it.userId == userId }
         val ts = if (userId == null) DemoRepo.tickets else DemoRepo.tickets.filter { it.reporterUserId == userId }
         val valid = rs.count {
-            it.status != ReportStatus.DRAFT && (it.level == SeverityLevel.R2 || it.level == SeverityLevel.R3 || it.level == SeverityLevel.R4)
+            it.status != ReportStatus.DRAFT && it.effectiveLevel.rank >= SeverityLevel.R2.rank
         }
         val closed = ts.count { it.stage == TicketStage.CLOSED }
         val inProgress = ts.count { it.stage != TicketStage.CLOSED }

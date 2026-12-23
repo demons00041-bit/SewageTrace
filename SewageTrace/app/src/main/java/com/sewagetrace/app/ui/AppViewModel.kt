@@ -96,12 +96,20 @@ class AppViewModel : ViewModel() {
         tick++
     }
 
-    fun register(nickname: String, studentEmail: String, city: String) {
-        DemoRepo.register(nickname, studentEmail, city)
+    fun register(nickname: String, studentEmail: String, city: String, password: String = "") {
+        DemoRepo.register(nickname, studentEmail, city, password)
         superLoadScene()
         screen = Screen.Home(Tab.DETECT)
         stack = emptyList()
         tick++
+    }
+
+    /** 校邮箱 + 密码登录；返回 null 表示成功，否则返回错误文案资源 ID */
+    fun loginWithPassword(email: String, password: String): Int? {
+        val existing = DemoRepo.findByEmail(email.trim()) ?: return R.string.err_account_not_found
+        val authed = DemoRepo.authenticate(existing.studentEmail, password) ?: return R.string.err_wrong_password
+        login(authed.id)
+        return null
     }
 
     /** Google 登录成功后的入口：有账号就登进去，没有就用校邮箱建一个 */
@@ -117,6 +125,9 @@ class AppViewModel : ViewModel() {
     fun logout() {
         DemoRepo.logout()
         resetDetect()
+        resolveResults = emptyMap()
+        lastBooking = null
+        reschedulingBookingId = null
         screen = Screen.Auth
         stack = emptyList()
         tick++
@@ -170,6 +181,10 @@ class AppViewModel : ViewModel() {
     var locationPrecision by mutableStateOf(Settings.locationPrecision)
         private set
 
+    /** 是否启用设备真实 GPS 定位 */
+    var useRealGps by mutableStateOf(Settings.useRealGps)
+        private set
+
     fun updateAutoReport(v: Boolean) {
         autoReport = v
         Settings.autoReport = v
@@ -181,6 +196,18 @@ class AppViewModel : ViewModel() {
         Settings.locationPrecision = v
         tick++
     }
+
+    fun updateUseRealGps(v: Boolean) {
+        useRealGps = v
+        Settings.useRealGps = v
+        tick++
+    }
+
+    /** 当前用户坐标：开启真实 GPS 且有定位时返回实测坐标，否则回落 UM 校园示意点位 */
+    fun currentCoords(): Pair<Double, Double> =
+        com.sewagetrace.app.data.LocationHelper.resolveCoords(
+            AppContextHolder.ctx, useRealGps, DEMO_LAT, DEMO_LNG
+        )
 
     var outcome by mutableStateOf<SubmitOutcome?>(null)
         private set
@@ -267,8 +294,10 @@ class AppViewModel : ViewModel() {
             r.onSuccess {
                 analysis = it.result
                 fallback = FallbackNotice.of(it.fallback)
-            }.onFailure {
-                fallback = FallbackNotice.of(it.message)
+            }.onFailure { err ->
+                analysis = null
+                val code = (err as? CloudException)?.reason ?: err.message
+                fallback = FallbackNotice.of(code)
             }
             phase = DetectPhase.DONE
             tick++
@@ -284,14 +313,15 @@ class AppViewModel : ViewModel() {
         val name = waterbody.ifBlank {
             s?.waterbody ?: AppContextHolder.ctx.getString(R.string.waterbody_unnamed)
         }
+        val (userLat, userLng) = currentCoords()
         val res = ReportFlow.submit(
             sceneId = s?.id,
             analysis = a,
             photoPath = p,
             waterbody = name,
-            // 演示场景带自己的示意坐标（校内 / 校外）；真实照片默认用户在校园内
-            lat = s?.lat ?: DEMO_LAT,
-            lng = s?.lng ?: DEMO_LNG,
+            // 演示场景带自己的示意坐标（校内 / 校外）；真实照片优先用真实 GPS（若已开启），否则回落校园点位
+            lat = s?.lat ?: userLat,
+            lng = s?.lng ?: userLng,
             note = note,
             autoReport = autoReport,
             manualLevel = manualLevel,
@@ -476,11 +506,17 @@ class AppViewModel : ViewModel() {
     /** 重置演示数据（个人页 → 设置）。录视频前用，见 DemoRepo.resetDemo */
     fun resetDemoData() {
         DemoRepo.resetDemo()
+        resolveResults = emptyMap()
+        lastBooking = null
+        reschedulingBookingId = null
         if (DemoRepo.currentUser() == null) screen = Screen.Auth
         tick++
     }
 
-    fun agencies(): List<Pair<Agency, Int>> = StatsService.agencies(agencyFilter, DEMO_LAT, DEMO_LNG)
+    fun agencies(): List<Pair<Agency, Int>> {
+        val (lat, lng) = currentCoords()
+        return StatsService.agencies(agencyFilter, lat, lng)
+    }
 
     fun agency(id: String): Agency? = DemoRepo.agencies.firstOrNull { it.id == id }
 
@@ -489,8 +525,12 @@ class AppViewModel : ViewModel() {
     var bookingTime by mutableStateOf("")
     var bookingTests by mutableStateOf(setOf<String>())
     var lastBooking by mutableStateOf<Booking?>(null)
+    var reschedulingBookingId by mutableStateOf<String?>(null)
+        private set
 
     fun startBooking(agencyId: String) {
+        reschedulingBookingId = null
+        lastBooking = null
         bookingAgencyId = agencyId
         bookingDate = ""
         bookingTime = ""
@@ -498,18 +538,41 @@ class AppViewModel : ViewModel() {
         go(Screen.Booking)
     }
 
+    fun startReschedule(bookingId: String) {
+        val b = DemoRepo.bookings.firstOrNull { it.id == bookingId } ?: return
+        reschedulingBookingId = b.id
+        lastBooking = null
+        bookingAgencyId = b.agencyId
+        bookingDate = b.slotDate
+        bookingTime = b.slotTime
+        bookingTests = b.tests.toSet()
+        go(Screen.Booking)
+    }
+
+    fun clearLastBooking() {
+        lastBooking = null
+        reschedulingBookingId = null
+    }
+
     fun confirmBooking() {
         val u = user ?: return
         val a = bookingAgencyId?.let { agency(it) } ?: return
         if (bookingDate.isBlank() || bookingTime.isBlank() || bookingTests.isEmpty()) return
-        lastBooking = ReportFlow.book(
-            userId = u.id,
-            agencyId = a.id,
-            date = bookingDate,
-            time = bookingTime,
-            tests = a.tests.filter { bookingTests.contains(it) },
-            materials = a.materials
-        )
+        val pickedTests = a.tests.filter { bookingTests.contains(it) }
+        val rescheduleId = reschedulingBookingId
+        lastBooking = if (rescheduleId != null) {
+            ReportFlow.rescheduleBooking(rescheduleId, bookingDate, bookingTime, pickedTests)
+        } else {
+            ReportFlow.book(
+                userId = u.id,
+                agencyId = a.id,
+                date = bookingDate,
+                time = bookingTime,
+                tests = pickedTests,
+                materials = a.materials
+            )
+        }
+        reschedulingBookingId = null
         tick++
     }
 
@@ -581,40 +644,54 @@ class AppViewModel : ViewModel() {
     }
 
     // ------------------------------------------------------------ 工单视觉复核
-    /** 复核完成后的结论，null 表示还没复核 */
-    var resolveResult by mutableStateOf<VerifyResult?>(null)
+    /** 按工单 id 隔离的复核结论，避免工单 A 的结果串台到工单 B */
+    var resolveResults by mutableStateOf<Map<String, VerifyResult>>(emptyMap())
         private set
+
+    fun resolveResultOf(ticketId: String): VerifyResult? = resolveResults[ticketId]
 
     /** 复核是否进行中 */
     var resolving by mutableStateOf(false)
         private set
 
     /**
-     * 用本机引擎重新分析一张「洁净」照片，判断该工单是否真的处理干净。
-     * 演示版不接摄像头，直接使用内置的干净水体样本。
+     * 视觉复核：判断该工单对应水体是否已恢复洁净。
+     * 传入 [photoPath] 时分析真实拍摄的照片；为 null 时使用内置洁净样本供演示。
      */
-    fun resolveTicketByPhoto(ticketId: String, onDone: () -> Unit = {}) {
+    fun resolveTicketByPhoto(
+        ticketId: String,
+        photoPath: String? = null,
+        onDone: () -> Unit = {}
+    ) {
         if (resolving) return
         resolving = true
-        resolveResult = null
+        resolveResults = resolveResults - ticketId
         viewModelScope.launch {
-            val scene = DemoScene.CLEAN
-            val path = withContext(Dispatchers.IO) { DemoPhotoFactory.ensure(AppContextHolder.ctx, scene) }
-            val r = runCatching { withContext(Dispatchers.IO) { AutoClassifier(scene.prior).run(path) } }
-            r.onSuccess {
-                val res = it.result
-                val cleared = res.index < 30 && !res.isNonWater
-                resolveResult = VerifyResult(
-                    cleared = cleared,
-                    index = res.index,
-                    grade = res.level.code,
-                    confidencePct = res.confidence.weight * 33,
-                    engine = res.engine
-                )
-                if (cleared) TicketService.advanceTreatment(ticketId)
-            }.onFailure {
-                resolveResult = VerifyResult(cleared = false, index = -1, grade = "-", confidencePct = 0, engine = "local")
+            val (path, prior) = if (photoPath != null) {
+                photoPath to ScenePrior.none()
+            } else {
+                val scene = DemoScene.CLEAN
+                withContext(Dispatchers.IO) { DemoPhotoFactory.ensure(AppContextHolder.ctx, scene) } to scene.prior
             }
+            val r = runCatching { withContext(Dispatchers.IO) { AutoClassifier(prior).run(path) } }
+            val outcome = r.fold(
+                onSuccess = {
+                    val res = it.result
+                    val cleared = res.index < 30 && !res.isNonWater
+                    if (cleared) TicketService.advanceTreatment(ticketId)
+                    VerifyResult(
+                        cleared = cleared,
+                        index = res.index,
+                        grade = res.level.code,
+                        confidencePct = res.confidence.weight * 33,
+                        engine = res.engine
+                    )
+                },
+                onFailure = {
+                    VerifyResult(cleared = false, index = -1, grade = "-", confidencePct = 0, engine = "local")
+                }
+            )
+            resolveResults = resolveResults + (ticketId to outcome)
             resolving = false
             onDone()
             tick++
@@ -641,7 +718,14 @@ class AppViewModel : ViewModel() {
     /** 本机引擎显示名 */
     val localEngineName: String get() = "rule-engine-1.1.0"
 
+    /** 应用版本名（从 PackageManager 动态读取，与 build.gradle.kts 保持一致） */
+    val appVersionName: String
+        get() = runCatching {
+            val ctx = AppContextHolder.ctx
+            ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
+        }.getOrNull().orEmpty().ifBlank { "1.2-demo" }
+
     /** 关于页技术栈一行 */
-    val engineLine: String get() = "SewageTrace 1.0 · " + Settings.MODEL + " / rule-engine-1.1.0"
+    val engineLine: String get() = "SewageTrace $appVersionName · " + Settings.MODEL + " / rule-engine-1.1.0"
 
 }

@@ -49,23 +49,22 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sewagetrace.app.R
+import com.sewagetrace.app.data.DemoRepo
+import com.sewagetrace.app.data.UmAuth
 import com.sewagetrace.app.ui.AppViewModel
 import com.sewagetrace.app.ui.components.CardBox
 import com.sewagetrace.app.ui.components.Divider2
 import com.sewagetrace.app.ui.theme.Water300
 import com.sewagetrace.app.ui.theme.Water700
 
-/** 学校邮箱域名：注册只接受这个后缀 */
-private const val UM_DOMAIN = "@siswa.um.edu.my"
-
 /**
  * 登录 / 注册。
  *
- * 登录：只能用马来亚大学（UM）的 Google 账号 —— 即 @siswa.um.edu.my 域。
- * 注册：必须填学校发放的学号邮箱 学号@siswa.um.edu.my。
+ * 登录：支持马来亚大学（UM）Google 账号或已注册的校邮箱 + 密码
+ * （接受学生 @siswa.um.edu.my 与教职工 @um.edu.my 域）。
  *
  * 演示版不接真实 Google OAuth：点「使用 Google 账号登录」会弹出账号选择框，
- * 选中的账号会走与真实流程相同的域校验与建档逻辑。
+ * 动态列出演示账号及已注册的 UM 校邮箱，走相同的域校验与建档逻辑。
  */
 @Composable
 fun AuthScreen(vm: AppViewModel) {
@@ -158,7 +157,7 @@ fun AuthScreen(vm: AppViewModel) {
                     Spacer(Modifier.height(18.dp))
 
                     if (mode == 0) {
-                        // ---------------- 登录：只允许学校 Google 账号 ----------------
+                        // ---------------- 登录：UM Google 账号或已注册校邮箱 + 密码 ----------------
                         Text(
                             stringResource(R.string.auth_google_sub),
                             fontSize = 12.sp, lineHeight = 18.sp, color = Color(0xFF9FB8C2)
@@ -181,16 +180,34 @@ fun AuthScreen(vm: AppViewModel) {
                             )
                         }
 
-                        errorRes?.let { res ->
-                            Spacer(Modifier.height(10.dp))
-                            Text(
-                                stringResource(res),
-                                color = MaterialTheme.colorScheme.error, fontSize = 12.sp
-                            )
-                        }
-
                         Spacer(Modifier.height(14.dp))
                         Divider2()
+                        Spacer(Modifier.height(10.dp))
+                        Text(
+                            stringResource(R.string.auth_or_email),
+                            fontSize = 11.5.sp, color = Color(0xFF9FB8C2)
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedTextField(
+                            value = email,
+                            onValueChange = { v -> email = v.trim().take(60); errorRes = null },
+                            label = { Text(stringResource(R.string.auth_email_label)) },
+                            placeholder = { Text(stringResource(R.string.auth_email_hint)) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedTextField(
+                            value = password,
+                            onValueChange = { v -> password = v; errorRes = null },
+                            label = { Text(stringResource(R.string.password)) },
+                            placeholder = { Text(stringResource(R.string.password_hint)) },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+
                         Spacer(Modifier.height(12.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(checked = agree, onCheckedChange = { agree = it })
@@ -205,6 +222,36 @@ fun AuthScreen(vm: AppViewModel) {
                                 )
                             }
                         }
+
+                        errorRes?.let { res ->
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                stringResource(res),
+                                color = MaterialTheme.colorScheme.error, fontSize = 12.sp
+                            )
+                        }
+
+                        Spacer(Modifier.height(12.dp))
+                        Button(
+                            onClick = {
+                                when {
+                                    !UmAuth.isValidEmailFormat(email) -> errorRes = R.string.err_email_format
+                                    !UmAuth.isAllowedUmDomain(email) -> errorRes = R.string.err_email_domain
+                                    password.isBlank() -> errorRes = R.string.err_no_password
+                                    !agree -> errorRes = R.string.must_agree
+                                    else -> errorRes = vm.loginWithPassword(email, password)
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth().height(48.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Water700)
+                        ) {
+                            Text(
+                                stringResource(R.string.sign_in),
+                                fontSize = 15.sp, fontWeight = FontWeight.SemiBold
+                            )
+                        }
+
                         Spacer(Modifier.height(6.dp))
                         TextButton(
                             onClick = { mode = 1; errorRes = null },
@@ -286,18 +333,16 @@ fun AuthScreen(vm: AppViewModel) {
                         Button(
                             onClick = {
                                 when {
-                                    !email.contains('@') -> errorRes = R.string.err_email_format
-                                    !email.endsWith(UM_DOMAIN, ignoreCase = true) ->
-                                        errorRes = R.string.err_email_domain
-                                    email.substringBefore('@').isBlank() ->
-                                        errorRes = R.string.err_email_format
+                                    !UmAuth.isValidEmailFormat(email) -> errorRes = R.string.err_email_format
+                                    !UmAuth.isAllowedUmDomain(email) -> errorRes = R.string.err_email_domain
                                     password.isBlank() -> errorRes = R.string.err_no_password
+                                    password.length < 6 -> errorRes = R.string.password_too_short
                                     nickname.isBlank() -> errorRes = R.string.err_no_nickname
                                     !agree -> errorRes = R.string.must_agree
-                                    com.sewagetrace.app.data.DemoRepo.findByEmail(email) != null ->
+                                    DemoRepo.findByEmail(email) != null ->
                                         errorRes = R.string.err_email_exists
                                     else -> vm.register(
-                                        nickname, email, city.ifBlank { "Kuala Lumpur" }
+                                        nickname, email, city.ifBlank { "Kuala Lumpur" }, password
                                     )
                                 }
                             },
@@ -367,6 +412,16 @@ fun AuthScreen(vm: AppViewModel) {
     if (showGoogleDialog) {
         val demoEmail = stringResource(R.string.auth_google_demo_account)
         val demoName = stringResource(R.string.auth_google_demo_name)
+        val choices = buildList {
+            add(demoName to demoEmail)
+            DemoRepo.users
+                .filter { !it.isDemoUser && UmAuth.isAllowedUmDomain(it.studentEmail) }
+                .forEach { u ->
+                    if (none { it.second.equals(u.studentEmail, ignoreCase = true) }) {
+                        add(u.nickname to u.studentEmail)
+                    }
+                }
+        }
         AlertDialog(
             onDismissRequest = { showGoogleDialog = false },
             title = { Text(stringResource(R.string.auth_google_dialog_title), fontSize = 16.sp) },
@@ -377,38 +432,41 @@ fun AuthScreen(vm: AppViewModel) {
                         fontSize = 12.sp, lineHeight = 18.sp
                     )
                     Spacer(Modifier.height(12.dp))
-                    Row(
-                        Modifier.fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
-                            .clickable {
-                                showGoogleDialog = false
-                                if (!agree) {
-                                    errorRes = R.string.must_agree
-                                } else {
-                                    vm.signInWithSchoolEmail(demoEmail, demoName)
+                    choices.forEach { (accName, accEmail) ->
+                        Row(
+                            Modifier.fillMaxWidth()
+                                .padding(bottom = 8.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
+                                .clickable {
+                                    showGoogleDialog = false
+                                    if (!agree) {
+                                        errorRes = R.string.must_agree
+                                    } else {
+                                        vm.signInWithSchoolEmail(accEmail, accName)
+                                    }
                                 }
-                            }
-                            .padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            Modifier.size(34.dp).clip(CircleShape)
-                                .background(Water700.copy(alpha = 0.25f)),
-                            contentAlignment = Alignment.Center
+                                .padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                demoName.take(1), fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold, color = Water300
-                            )
-                        }
-                        Spacer(Modifier.width(10.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(demoName, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                            Text(
-                                demoEmail, fontSize = 10.5.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            Box(
+                                Modifier.size(34.dp).clip(CircleShape)
+                                    .background(Water700.copy(alpha = 0.25f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    accName.take(1), fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold, color = Water300
+                                )
+                            }
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(accName, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                                Text(
+                                    accEmail, fontSize = 10.5.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }

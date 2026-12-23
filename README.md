@@ -41,7 +41,7 @@ cd SewageTrace
 gradlew.bat :app:assembleDebug    # Windows
 ```
 
-产物：`app/build/outputs/apk/debug/app-debug.apk`（约 24 MB）
+产物：`app/build/outputs/apk/debug/app-debug.apk`（约 61 MB，含 MapLibre 四架构原生库）
 
 **环境要求**：Android Studio Narwhal+、JDK 17/21、**Android SDK Platform 37**、Build-Tools 36.0.0。
 
@@ -61,7 +61,7 @@ gradlew.bat :app:assembleDebug    # Windows
 │  │  ├─ model/              数据类 + 污染等级 R0–R4
 │  │  └─ ui/                 4 个 Tab + 详情页
 │  ├─ app/src/main/assets/   机构、标准、评分规则、工单流程（JSON 配置）
-│  └─ app/src/main/res/      英文（默认）+ 中文，各 637 条字符串
+│  └─ app/src/main/res/      英文（默认）+ 中文，各 649 条字符串
 │
 ├─ gateway/                  DeepSeek 反代网关（Node.js，零依赖）
 │  ├─ server.js              转发 + 限流 + 模型白名单 + 令牌管理
@@ -123,14 +123,14 @@ gradlew.bat :app:assembleDebug    # Windows
 
 **录视频前**：个人页 → 「重置演示数据」。种子里的时间（比如 72 小时内的 Tasik Varsiti 上报）是按重置时刻生成的。
 
-单元测试：`./gradlew :app:testDebugUnitTest`（19 项：数据库映射往返、资源名跨版本、标记权限规则、校内外分流）。
+单元测试：`./gradlew :app:testDebugUnitTest`（28 项：数据库映射往返、资源名跨版本、标记权限规则、校内外分流、证据渲染、预约改期、UM 师生认证、云端模式回退）。
 
 ### 账号
 
-登录与注册只面向 Universiti Malaya 学生：
+登录与注册只面向 Universiti Malaya 师生：
 
-- **登录**：`Sign in with Google`（UM Google 账号）
-- **注册**：必须填 `学号@siswa.um.edu.my`，其他域名一律拒绝
+- **登录**：`Sign in with Google`（UM Google 账号）或已注册的校邮箱 + 密码
+- **注册**：支持学生 `学号@siswa.um.edu.my` 与教职工 `账号@um.edu.my`，其他域名一律拒绝
 - 另有 `Continue with demo account` 免注册入口，便于直接体验
 
 ### 拍照

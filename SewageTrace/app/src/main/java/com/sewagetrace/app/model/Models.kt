@@ -164,8 +164,10 @@ data class User(
     val anonymous: Boolean,
     val createdAt: Long,
     val isDemoUser: Boolean = false,
-    /** UM 校邮箱，形如 a12345678@siswa.um.edu.my */
-    val studentEmail: String = ""
+    /** UM 校邮箱，形如 a12345678@siswa.um.edu.my 或 staff@um.edu.my */
+    val studentEmail: String = "",
+    /** 注册密码的 SHA-256 哈希（空字符串表示 Google / 演示免密账号） */
+    val passwordHash: String = ""
 ) {
     val isMinor: Boolean get() = false
 

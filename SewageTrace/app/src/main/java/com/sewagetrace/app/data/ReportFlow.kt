@@ -194,6 +194,21 @@ object ReportFlow {
         return true
     }
 
+    fun rescheduleBooking(
+        id: String,
+        date: String,
+        time: String,
+        tests: List<String>
+    ): Booking? {
+        val i = DemoRepo.bookings.indexOfFirst { it.id == id }
+        if (i < 0) return null
+        val cur = DemoRepo.bookings[i]
+        if (cur.status != BookingStatus.BOOKED) return null
+        val updated = cur.copy(slotDate = date, slotTime = time, tests = tests)
+        DemoRepo.bookings[i] = updated
+        return updated
+    }
+
     fun rank(scope: String, windowDays: Int): List<LeaderRow> =
         RankService.buildBoard(scope, windowDays, DemoRepo.currentUserId)
 
@@ -212,6 +227,7 @@ data class FallbackNotice(
         fun of(reason: String?): FallbackNotice? = when {
             reason == null -> null
             reason == "no_key" -> FallbackNotice(R.string.fallback_no_key)
+            reason == "no_gateway" -> FallbackNotice(R.string.hint_no_gateway)
             reason == "no_network" -> FallbackNotice(R.string.fallback_no_network)
             reason == "forced_local" -> FallbackNotice(R.string.fallback_forced_local)
             reason.startsWith("http_") -> FallbackNotice(R.string.fallback_cloud_failed, listOf(reason.removePrefix("http_")))

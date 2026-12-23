@@ -270,14 +270,14 @@ class CloudClassifier(
                     dim = dimOf(e.optString("dimension", "")),
                     weight = e.optDouble("score", 0.0).toInt().coerceIn(0, 100),
                     noteRes = text,
-                    noteResId = 0
+                    noteResId = null
                 )
             }
         }
         if (evidence.isEmpty()) {
             evidence += Evidence(
                 EvidenceDim.WATER_STATE, index,
-                noteRes = o.optString("summary", "").ifBlank { "n/a" }, noteResId = 0
+                noteRes = o.optString("summary", "").ifBlank { "n/a" }, noteResId = null
             )
         }
 

@@ -17,23 +17,23 @@
     <string name="display_name">昵称</string>
     <string name="auth_um_only">仅限马来亚大学师生</string>
     <string name="auth_google_signin">使用 Google 账号登录</string>
-    <string name="auth_google_sub">请使用你的马大 Google 账号（@siswa.um.edu.my）</string>
+    <string name="auth_google_sub">请使用你的马大 Google 账号（@siswa.um.edu.my 或 @um.edu.my）</string>
     <string name="auth_google_dialog_title">选择马大 Google 账号</string>
-    <string name="auth_google_dialog_sub">仅 siswa.um.edu.my 域名下的账号可以继续。此处为演示，不会真正连接 Google。</string>
+    <string name="auth_google_dialog_sub">仅 siswa.um.edu.my 与 um.edu.my 域名下的账号可以继续。此处为演示，不会真正连接 Google。</string>
     <string name="auth_google_demo_account">a12345678@siswa.um.edu.my</string>
     <string name="auth_google_demo_name">Aisyah Rahman</string>
     <string name="auth_email_label">马大学校邮箱</string>
-    <string name="auth_email_hint">学号@siswa.um.edu.my</string>
-    <string name="err_email_format">请使用「学号@siswa.um.edu.my」的格式</string>
-    <string name="err_email_domain">只接受 @siswa.um.edu.my 结尾的校邮箱</string>
+    <string name="auth_email_hint">学号@siswa.um.edu.my 或 staff@um.edu.my</string>
+    <string name="err_email_format">请输入正确的马大校邮箱格式</string>
+    <string name="err_email_domain">只接受 @siswa.um.edu.my 或 @um.edu.my 校邮箱</string>
     <string name="err_email_exists">该邮箱已注册，请直接登录</string>
     <string name="err_google_denied">没有选择任何马大账号</string>
     <string name="auth_switch_to_signin">已有账号？去登录</string>
     <string name="auth_switch_to_signup">还没有账号？去注册</string>
-    <string name="auth_signup_note">注册仅限学校发放的马大学生邮箱。</string>
+    <string name="auth_signup_note">注册仅限马来亚大学学生（@siswa.um.edu.my）与教职工（@um.edu.my）校邮箱。</string>
     <string name="password_mismatch">两次输入的密码不一致</string>
     <string name="password_too_short">密码至少 6 位</string>
-    <string name="demo_login">以演示账号“巡河阿姨”直接进入</string>
+    <string name="demo_login">以演示账号“绿色志愿者 · FSKTM”直接进入</string>
     <string name="about_app">关于本应用</string>
     <string name="disclaimer_title">本应用是线索收集与可视化工具。</string>
     <string name="disclaimer_body">基于照片计算的污染指数只描述水体的可见状况，不能替代实验室水质检测，也不构成对排放标准的达标判定，更不是官方投诉渠道的替代品。
@@ -619,7 +619,7 @@
     <string name="feedback_dynamic_sub">全平台 · 仅展示公开字段</string>
     <string name="feedback_transparency">平台透明度</string>
     <string name="feedback_global">全平台工单 %1$d 件 · 已闭环 %2$d 件 · 平均进度 %3$d%% · 多人印证提级 %4$d 件</string>
-    <string name="feedback_progress_rule">进度百分比由平台按公开阶段权重（分派 5% / 核实 15% / 立项 15% / 施工治理 50% / 复测 10% / 关闭 5%）计算，客户端不可修改。</string>
+    <string name="feedback_progress_rule" formatted="false">进度百分比由平台按公开阶段权重（分派 5% / 核实 15% / 立项 15% / 施工治理 50% / 复测 10% / 关闭 5%）计算，客户端不可修改。</string>
     <string name="feedback_actions">我要反馈</string>
     <string name="fb_done_title">政府已处理，但系统仍显示进行中</string>
     <string name="fb_done_desc">对任意工单提交异议，进度会回退至「现场核实」并二次核实</string>
@@ -720,4 +720,16 @@
     <string name="reset_demo">重置演示数据</string>
     <string name="reset_demo_body">清空所有上报、工单、预约和注册账号，并重新生成演示数据。录视频前建议执行，否则依赖时间的演示（如多人印证提级）可能失效。</string>
     <string name="reset_demo_confirm">重置</string>
+    <string name="verify_demo_btn">使用洁净样本复检（演示）</string>
+    <string name="fb_dialog_hint">补充说明或工单编号（选填）</string>
+    <string name="fb_submitted">反馈已记录，感谢您的协助。</string>
+    <string name="fb_open_ticket">打开最新工单</string>
+    <string name="fb_close">关闭</string>
+    <string name="auth_or_email">或使用马大邮箱与密码登录</string>
+    <string name="err_account_not_found">该马大邮箱尚未注册，请先注册</string>
+    <string name="err_wrong_password">密码错误</string>
+    <string name="cloud_only_failed_title">联网 AI 识别失败（仅云端模式）</string>
+    <string name="switch_to_auto_retry">切换为自动模式并重试</string>
+    <string name="setting_real_gps">使用设备真实 GPS 定位</string>
+    <string name="setting_real_gps_desc">默认关闭以防模拟器定位漂移出马大校园；真机实地拍照时可开启。</string>
 </resources>

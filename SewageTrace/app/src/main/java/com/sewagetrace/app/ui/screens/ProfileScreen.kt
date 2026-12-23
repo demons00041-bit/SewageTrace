@@ -1,5 +1,7 @@
 package com.sewagetrace.app.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -139,6 +141,7 @@ fun ProfileScreen(vm: AppViewModel) {
             }
         } else {
             myReports.forEach { r ->
+                val shownLevel = r.displayLevel
                 CardBox {
                     Row(
                         Modifier.fillMaxWidth().clickable { vm.go(Screen.ReportResult(r.id)) }.padding(12.dp),
@@ -146,12 +149,12 @@ fun ProfileScreen(vm: AppViewModel) {
                     ) {
                         Box(
                             Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
-                                .background(r.level.color.copy(alpha = 0.16f)),
+                                .background(shownLevel.color.copy(alpha = 0.16f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 "${r.index}", fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold, color = r.level.color
+                                fontWeight = FontWeight.Bold, color = shownLevel.color
                             )
                         }
                         Spacer(Modifier.width(10.dp))
@@ -159,7 +162,7 @@ fun ProfileScreen(vm: AppViewModel) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(r.waterbodyName, fontSize = 12.5.sp, fontWeight = FontWeight.Medium)
                                 Spacer(Modifier.width(6.dp))
-                                SeverityChip(r.level, small = true)
+                                SeverityChip(shownLevel, small = true)
                             }
                             val ctx = androidx.compose.ui.platform.LocalContext.current
                             Text(
@@ -230,7 +233,11 @@ fun ProfileScreen(vm: AppViewModel) {
                                     fontSize = 10.5.sp, color = MaterialTheme.colorScheme.error
                                 )
                                 Spacer(Modifier.width(16.dp))
-                                Text(stringResource(R.string.reschedule), fontSize = 10.5.sp, color = Water300)
+                                Text(
+                                    stringResource(R.string.reschedule),
+                                    Modifier.clickable { vm.startReschedule(b.id) },
+                                    fontSize = 10.5.sp, color = Water300
+                                )
                             }
                         }
                     }
@@ -256,6 +263,26 @@ fun ProfileScreen(vm: AppViewModel) {
                     stringResource(R.string.setting_anon_desc),
                     u.anonymous
                 ) { vm.updateProfile(u.nickname, u.city, it) }
+                Divider2()
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                val locPerm = rememberLauncherForActivityResult(
+                    ActivityResultContracts.RequestPermission()
+                ) { granted ->
+                    vm.updateUseRealGps(granted)
+                }
+                SettingRow(
+                    stringResource(R.string.setting_real_gps),
+                    stringResource(R.string.setting_real_gps_desc),
+                    vm.useRealGps
+                ) { enable ->
+                    if (!enable) {
+                        vm.updateUseRealGps(false)
+                    } else if (com.sewagetrace.app.data.LocationHelper.hasPermission(ctx)) {
+                        vm.updateUseRealGps(true)
+                    } else {
+                        locPerm.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                    }
+                }
                 Divider2()
                 Spacer(Modifier.height(10.dp))
 
