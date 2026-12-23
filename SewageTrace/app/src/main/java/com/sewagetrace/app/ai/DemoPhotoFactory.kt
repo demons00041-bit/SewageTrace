@@ -237,7 +237,7 @@ object DemoPhotoFactory {
         val bank = Paint().apply { color = Color.parseColor("#4A4A3E") }
         c.drawRect(0f, h * 0.28f, w.toFloat(), h * 0.325f, bank)
 
-        // 时间/位置水印（吉隆坡）
+        // 时间/位置水印（按场景坐标生成）
         val stamp = Paint().apply {
             color = Color.WHITE
             textSize = 34f
@@ -246,7 +246,7 @@ object DemoPhotoFactory {
         }
         c.drawRect(40f, h - 150f, 640f, h - 40f, Paint().apply { color = Color.argb(120, 0, 0, 0) })
         c.drawText("SewageTrace · demo capture", 60f, h - 100f, stamp)
-        c.drawText("3.1578N 101.7118E", 60f, h - 56f, stamp)
+        c.drawText(String.format(Locale.US, "%.4fN %.4fE", scene.lat, scene.lng), 60f, h - 56f, stamp)
 
         when (scene) {
             DemoScene.BLURRED -> {

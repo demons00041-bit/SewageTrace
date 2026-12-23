@@ -615,7 +615,7 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="feedback_dynamic_sub">All tickets · public fields only</string>
     <string name="feedback_transparency">Platform transparency</string>
     <string name="feedback_global">%1$d tickets · %2$d closed · average progress %3$d%% · %4$d escalated by corroboration</string>
-    <string name="feedback_progress_rule">The progress percentage is computed on the platform from published stage weights (dispatch 5% / verification 15% / filing 15% / works 50% / retest 10% / closure 5%) and cannot be edited by the client.</string>
+    <string name="feedback_progress_rule" formatted="false">The progress percentage is computed on the platform from published stage weights (dispatch 5% / verification 15% / filing 15% / works 50% / retest 10% / closure 5%) and cannot be edited by the client.</string>
     <string name="feedback_actions">Send feedback</string>
     <string name="fb_done_title">The government has treated it but the app still shows in progress</string>
     <string name="fb_done_desc">File a dispute on any ticket; its progress rolls back to "Site verification" for a second check.</string>
@@ -726,4 +726,6 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="err_wrong_password">Incorrect password</string>
     <string name="cloud_only_failed_title">Online AI failed (Cloud-only mode)</string>
     <string name="switch_to_auto_retry">Switch to Auto mode &amp; retry</string>
+    <string name="setting_real_gps">Use device GPS location</string>
+    <string name="setting_real_gps_desc">Off by default so emulator demos stay on UM campus; turn on for real field captures.</string>
 </resources>

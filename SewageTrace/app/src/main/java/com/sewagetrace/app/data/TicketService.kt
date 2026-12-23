@@ -66,7 +66,7 @@ object TicketService {
             waterbodyName = report.waterbodyName,
             region = if (onCampus) Campus.REGION else user.city,
             agencyId = agency?.id,
-            agencyName = agency?.name ?: "市级统一受理渠道",
+            agencyName = agency?.name ?: stringOf(R.string.platform_pool),
             stage = TicketStage.SUBMITTED,
             progress = 0,
             createdAt = now,

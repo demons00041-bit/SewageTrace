@@ -701,7 +701,7 @@ fun AboutScreen(vm: AppViewModel) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
             CardBox {
                 Column(Modifier.padding(16.dp)) {
-                    Text(stringResource(R.string.app_name) + " v1.0-demo", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.app_name) + " v" + vm.appVersionName, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(4.dp))
                     Text(
                         stringResource(R.string.about_engine_line, vm.engineLine),

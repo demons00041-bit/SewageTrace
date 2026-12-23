@@ -619,7 +619,7 @@
     <string name="feedback_dynamic_sub">全平台 · 仅展示公开字段</string>
     <string name="feedback_transparency">平台透明度</string>
     <string name="feedback_global">全平台工单 %1$d 件 · 已闭环 %2$d 件 · 平均进度 %3$d%% · 多人印证提级 %4$d 件</string>
-    <string name="feedback_progress_rule">进度百分比由平台按公开阶段权重（分派 5% / 核实 15% / 立项 15% / 施工治理 50% / 复测 10% / 关闭 5%）计算，客户端不可修改。</string>
+    <string name="feedback_progress_rule" formatted="false">进度百分比由平台按公开阶段权重（分派 5% / 核实 15% / 立项 15% / 施工治理 50% / 复测 10% / 关闭 5%）计算，客户端不可修改。</string>
     <string name="feedback_actions">我要反馈</string>
     <string name="fb_done_title">政府已处理，但系统仍显示进行中</string>
     <string name="fb_done_desc">对任意工单提交异议，进度会回退至「现场核实」并二次核实</string>
@@ -730,4 +730,6 @@
     <string name="err_wrong_password">密码错误</string>
     <string name="cloud_only_failed_title">联网 AI 识别失败（仅云端模式）</string>
     <string name="switch_to_auto_retry">切换为自动模式并重试</string>
+    <string name="setting_real_gps">使用设备真实 GPS 定位</string>
+    <string name="setting_real_gps_desc">默认关闭以防模拟器定位漂移出马大校园；真机实地拍照时可开启。</string>
 </resources>

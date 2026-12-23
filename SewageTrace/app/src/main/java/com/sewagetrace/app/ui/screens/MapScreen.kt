@@ -119,7 +119,8 @@ fun MapScreen(vm: AppViewModel) {
     val context = LocalContext.current
     val density = LocalDensity.current
 
-    val me = LatLng(AppViewModel.DEMO_LAT, AppViewModel.DEMO_LNG)
+    val (meLat, meLng) = vm.currentCoords()
+    val me = LatLng(meLat, meLng)
     val agencies = StatsService.agencies(vm.agencyFilter, me.latitude, me.longitude)
     val myId = vm.user?.id
     // 别人的草稿不公开；自己的草稿/手动标记要显示（可编辑）。等级筛选只作用于上报点位

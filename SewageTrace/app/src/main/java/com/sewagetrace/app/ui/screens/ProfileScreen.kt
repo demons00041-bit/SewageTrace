@@ -1,5 +1,7 @@
 package com.sewagetrace.app.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -261,6 +263,26 @@ fun ProfileScreen(vm: AppViewModel) {
                     stringResource(R.string.setting_anon_desc),
                     u.anonymous
                 ) { vm.updateProfile(u.nickname, u.city, it) }
+                Divider2()
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                val locPerm = rememberLauncherForActivityResult(
+                    ActivityResultContracts.RequestPermission()
+                ) { granted ->
+                    vm.updateUseRealGps(granted)
+                }
+                SettingRow(
+                    stringResource(R.string.setting_real_gps),
+                    stringResource(R.string.setting_real_gps_desc),
+                    vm.useRealGps
+                ) { enable ->
+                    if (!enable) {
+                        vm.updateUseRealGps(false)
+                    } else if (com.sewagetrace.app.data.LocationHelper.hasPermission(ctx)) {
+                        vm.updateUseRealGps(true)
+                    } else {
+                        locPerm.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                    }
+                }
                 Divider2()
                 Spacer(Modifier.height(10.dp))
 

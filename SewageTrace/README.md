@@ -51,7 +51,7 @@ gradlew.bat :app:assembleDebug
 ./gradlew :app:assembleDebug
 ```
 
-产物：`app/build/outputs/apk/debug/app-debug.apk`（约 24 MB）
+产物：`app/build/outputs/apk/debug/app-debug.apk`（约 61 MB）
 
 ---
 
@@ -66,10 +66,10 @@ gradlew.bat :app:assembleDebug
 | **社区** Community | 同城/全国排行榜 + 我的工单治理进度 + 全平台动态 |
 | **我的** Me | 资料、数据统计、上报记录、我的预约、设置 |
 
-### 账号：只面向马大学生
+### 账号：面向马大师生
 
-- 登录页只有 `Sign in with Google`（UM Google 账号）
-- 注册必须填 `学号@siswa.um.edu.my`，其他域名被拒绝
+- 支持 `Sign in with Google`（UM Google 账号）与已注册校邮箱 + 密码登录
+- 注册接受学生 `学号@siswa.um.edu.my` 与教职工 `账号@um.edu.my`，其他域名被拒绝
 - `Continue with demo account` 免注册进入演示账号
 
 ### 拍照
@@ -207,7 +207,7 @@ APK 里只有 `st:` 令牌，真密钥在服务器上。网关代码在上一层
 
 ## 五、中英文
 
-两套资源，**key 必须一一对应（各 553 条，实测无缺失无重复）**：
+两套资源，**key 必须一一对应（各 649 条，实测无缺失无重复）**：
 
 ```
 res/values/strings.xml      English（默认）

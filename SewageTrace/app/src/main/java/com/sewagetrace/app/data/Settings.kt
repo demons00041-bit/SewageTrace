@@ -59,6 +59,11 @@ object Settings {
         get() = prefs.getInt("precision", 50)
         set(v) = prefs.edit().putInt("precision", v).apply()
 
+    /** 是否使用设备真实 GPS 定位（默认关闭，使用 UM 校园演示点位以防模拟器定位漂移） */
+    var useRealGps: Boolean
+        get() = prefs.getBoolean("use_real_gps", false)
+        set(v) = prefs.edit().putBoolean("use_real_gps", v).apply()
+
     // ---------------------------------------------------------------- 识别引擎
     var aiMode: String
         get() = prefs.getString("ai_mode", AI_AUTO)!!

@@ -181,6 +181,10 @@ class AppViewModel : ViewModel() {
     var locationPrecision by mutableStateOf(Settings.locationPrecision)
         private set
 
+    /** 是否启用设备真实 GPS 定位 */
+    var useRealGps by mutableStateOf(Settings.useRealGps)
+        private set
+
     fun updateAutoReport(v: Boolean) {
         autoReport = v
         Settings.autoReport = v
@@ -192,6 +196,18 @@ class AppViewModel : ViewModel() {
         Settings.locationPrecision = v
         tick++
     }
+
+    fun updateUseRealGps(v: Boolean) {
+        useRealGps = v
+        Settings.useRealGps = v
+        tick++
+    }
+
+    /** 当前用户坐标：开启真实 GPS 且有定位时返回实测坐标，否则回落 UM 校园示意点位 */
+    fun currentCoords(): Pair<Double, Double> =
+        com.sewagetrace.app.data.LocationHelper.resolveCoords(
+            AppContextHolder.ctx, useRealGps, DEMO_LAT, DEMO_LNG
+        )
 
     var outcome by mutableStateOf<SubmitOutcome?>(null)
         private set
@@ -297,14 +313,15 @@ class AppViewModel : ViewModel() {
         val name = waterbody.ifBlank {
             s?.waterbody ?: AppContextHolder.ctx.getString(R.string.waterbody_unnamed)
         }
+        val (userLat, userLng) = currentCoords()
         val res = ReportFlow.submit(
             sceneId = s?.id,
             analysis = a,
             photoPath = p,
             waterbody = name,
-            // 演示场景带自己的示意坐标（校内 / 校外）；真实照片默认用户在校园内
-            lat = s?.lat ?: DEMO_LAT,
-            lng = s?.lng ?: DEMO_LNG,
+            // 演示场景带自己的示意坐标（校内 / 校外）；真实照片优先用真实 GPS（若已开启），否则回落校园点位
+            lat = s?.lat ?: userLat,
+            lng = s?.lng ?: userLng,
             note = note,
             autoReport = autoReport,
             manualLevel = manualLevel,
@@ -496,7 +513,10 @@ class AppViewModel : ViewModel() {
         tick++
     }
 
-    fun agencies(): List<Pair<Agency, Int>> = StatsService.agencies(agencyFilter, DEMO_LAT, DEMO_LNG)
+    fun agencies(): List<Pair<Agency, Int>> {
+        val (lat, lng) = currentCoords()
+        return StatsService.agencies(agencyFilter, lat, lng)
+    }
 
     fun agency(id: String): Agency? = DemoRepo.agencies.firstOrNull { it.id == id }
 
@@ -698,7 +718,14 @@ class AppViewModel : ViewModel() {
     /** 本机引擎显示名 */
     val localEngineName: String get() = "rule-engine-1.1.0"
 
+    /** 应用版本名（从 PackageManager 动态读取，与 build.gradle.kts 保持一致） */
+    val appVersionName: String
+        get() = runCatching {
+            val ctx = AppContextHolder.ctx
+            ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
+        }.getOrNull().orEmpty().ifBlank { "1.2-demo" }
+
     /** 关于页技术栈一行 */
-    val engineLine: String get() = "SewageTrace 1.0 · " + Settings.MODEL + " / rule-engine-1.1.0"
+    val engineLine: String get() = "SewageTrace $appVersionName · " + Settings.MODEL + " / rule-engine-1.1.0"
 
 }
