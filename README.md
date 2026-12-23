@@ -61,7 +61,7 @@ gradlew.bat :app:assembleDebug    # Windows
 │  │  ├─ model/              数据类 + 污染等级 R0–R4
 │  │  └─ ui/                 4 个 Tab + 详情页
 │  ├─ app/src/main/assets/   机构、标准、评分规则、工单流程（JSON 配置）
-│  └─ app/src/main/res/      英文（默认）+ 中文，各 649 条字符串
+│  └─ app/src/main/res/      英文（默认）+ 中文，各 651 条字符串
 │
 ├─ gateway/                  DeepSeek 反代网关（Node.js，零依赖）
 │  ├─ server.js              转发 + 限流 + 模型白名单 + 令牌管理
@@ -123,13 +123,13 @@ gradlew.bat :app:assembleDebug    # Windows
 
 **录视频前**：个人页 → 「重置演示数据」。种子里的时间（比如 72 小时内的 Tasik Varsiti 上报）是按重置时刻生成的。
 
-单元测试：`./gradlew :app:testDebugUnitTest`（28 项：数据库映射往返、资源名跨版本、标记权限规则、校内外分流、证据渲染、预约改期、UM 师生认证、云端模式回退）。
+单元测试：`./gradlew :app:testDebugUnitTest`（29 项：数据库映射往返、资源名跨版本、标记权限规则、校内外分流、证据渲染、预约改期、UM 师生认证、Google 登录校验、云端模式回退）。
 
 ### 账号
 
 登录与注册只面向 Universiti Malaya 师生：
 
-- **登录**：`Sign in with Google`（UM Google 账号）或已注册的校邮箱 + 密码
+- **登录**：`Sign in with Google`（已接入 Android Credential Manager + Google ID，在 `SewageTrace/local.properties` 配置 `GOOGLE_WEB_CLIENT_ID=xxx.apps.googleusercontent.com` 即启用真实 Google 登录，未配置时自动降级演示账号选择框）或已注册的校邮箱 + 密码
 - **注册**：支持学生 `学号@siswa.um.edu.my` 与教职工 `账号@um.edu.my`，其他域名一律拒绝
 - 另有 `Continue with demo account` 免注册入口，便于直接体验
 

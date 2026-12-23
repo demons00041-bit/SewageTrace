@@ -3,6 +3,8 @@ package com.sewagetrace.app
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.EvidenceNote
 import com.sewagetrace.app.data.FallbackNotice
+import com.sewagetrace.app.data.GoogleAuthHelper
+import com.sewagetrace.app.data.GoogleSignInResult
 import com.sewagetrace.app.data.RankService
 import com.sewagetrace.app.data.ReportFlow
 import com.sewagetrace.app.data.StatsService
@@ -156,5 +158,20 @@ class BugFixesTest {
             FallbackNotice(R.string.fallback_cloud_failed, listOf("401")),
             FallbackNotice.of("http_401")
         )
+    }
+
+    @Test fun googleAuthHelper_validatesClientIdAndUmDomain() {
+        assertFalse(GoogleAuthHelper.isConfigured(""))
+        assertFalse(GoogleAuthHelper.isConfigured("not-a-client-id"))
+        assertTrue(GoogleAuthHelper.isConfigured("123456-abc.apps.googleusercontent.com"))
+
+        val student = GoogleAuthHelper.validateGoogleAccount("24216617@siswa.um.edu.my", "Xu Zimao", "tok")
+        assertEquals(GoogleSignInResult.Success("24216617@siswa.um.edu.my", "Xu Zimao", "tok"), student)
+
+        val staff = GoogleAuthHelper.validateGoogleAccount("prof@um.edu.my", "", "tok")
+        assertEquals(GoogleSignInResult.Success("prof@um.edu.my", "prof", "tok"), staff)
+
+        val external = GoogleAuthHelper.validateGoogleAccount("someone@gmail.com", "External", "tok")
+        assertEquals(GoogleSignInResult.RejectedDomain("someone@gmail.com"), external)
     }
 }

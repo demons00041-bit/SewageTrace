@@ -124,6 +124,9 @@ class AppViewModel : ViewModel() {
 
     fun logout() {
         DemoRepo.logout()
+        viewModelScope.launch {
+            com.sewagetrace.app.data.GoogleAuthHelper.clearSession(AppContextHolder.ctx)
+        }
         resetDetect()
         resolveResults = emptyMap()
         lastBooking = null

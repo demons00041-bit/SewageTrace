@@ -728,4 +728,6 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="switch_to_auto_retry">Switch to Auto mode &amp; retry</string>
     <string name="setting_real_gps">Use device GPS location</string>
     <string name="setting_real_gps_desc">Off by default so emulator demos stay on UM campus; turn on for real field captures.</string>
+    <string name="err_google_no_credential">No Google account available on this device (ensure Google Play Services is signed in)</string>
+    <string name="err_google_failed">Google sign-in failed — check network and OAuth SHA-1 setup</string>
 </resources>

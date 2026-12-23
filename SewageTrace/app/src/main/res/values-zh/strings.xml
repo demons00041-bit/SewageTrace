@@ -732,4 +732,6 @@
     <string name="switch_to_auto_retry">切换为自动模式并重试</string>
     <string name="setting_real_gps">使用设备真实 GPS 定位</string>
     <string name="setting_real_gps_desc">默认关闭以防模拟器定位漂移出马大校园；真机实地拍照时可开启。</string>
+    <string name="err_google_no_credential">当前设备未检测到可用 Google 账号（请确认已登录 Google Play 服务）</string>
+    <string name="err_google_failed">Google 登录失败，请检查网络连接或 OAuth SHA-1 配置</string>
 </resources>
