@@ -12,8 +12,8 @@ android {
         applicationId = "com.sewagetrace.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.1-demo"
+        versionCode = 3
+        versionName = "1.2-demo"
     }
 
     buildTypes {
