@@ -96,12 +96,20 @@ class AppViewModel : ViewModel() {
         tick++
     }
 
-    fun register(nickname: String, studentEmail: String, city: String) {
-        DemoRepo.register(nickname, studentEmail, city)
+    fun register(nickname: String, studentEmail: String, city: String, password: String = "") {
+        DemoRepo.register(nickname, studentEmail, city, password)
         superLoadScene()
         screen = Screen.Home(Tab.DETECT)
         stack = emptyList()
         tick++
+    }
+
+    /** 校邮箱 + 密码登录；返回 null 表示成功，否则返回错误文案资源 ID */
+    fun loginWithPassword(email: String, password: String): Int? {
+        val existing = DemoRepo.findByEmail(email.trim()) ?: return R.string.err_account_not_found
+        val authed = DemoRepo.authenticate(existing.studentEmail, password) ?: return R.string.err_wrong_password
+        login(authed.id)
+        return null
     }
 
     /** Google 登录成功后的入口：有账号就登进去，没有就用校邮箱建一个 */

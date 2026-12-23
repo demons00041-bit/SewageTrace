@@ -5,6 +5,9 @@ import com.sewagetrace.app.data.EvidenceNote
 import com.sewagetrace.app.data.RankService
 import com.sewagetrace.app.data.ReportFlow
 import com.sewagetrace.app.data.StatsService
+import com.sewagetrace.app.data.UmAuth
+import com.sewagetrace.app.data.db.toEntity
+import com.sewagetrace.app.data.db.toModel
 import com.sewagetrace.app.data.resolveEvidenceNote
 import com.sewagetrace.app.model.Agency
 import com.sewagetrace.app.model.AgencyType
@@ -122,5 +125,25 @@ class BugFixesTest {
         assertTrue(RankService.countsForRank(upgraded, DemoRepo.reports))
         assertFalse(RankService.countsForRank(draft, DemoRepo.reports))
         assertEquals(1, StatsService.summary("u-1").valid)
+    }
+
+    @Test fun umAuth_acceptsStudentAndStaff_andVerifiesPasswordHash() {
+        assertTrue(UmAuth.isAllowedUmDomain("24216617@siswa.um.edu.my"))
+        assertTrue(UmAuth.isAllowedUmDomain("lecturer@um.edu.my"))
+        assertFalse(UmAuth.isAllowedUmDomain("someone@gmail.com"))
+        assertFalse(UmAuth.isAllowedUmDomain("fake@notum.edu.my"))
+        assertFalse(UmAuth.isAllowedUmDomain("@um.edu.my"))
+
+        DemoRepo.users.loadSilently(emptyList())
+        val user = com.sewagetrace.app.model.User(
+            id = "u-staff", nickname = "Dr. Lim", phone = "lecturer", city = "Kuala Lumpur",
+            realName = true, anonymous = false, createdAt = 100L, isDemoUser = false,
+            studentEmail = "lecturer@um.edu.my", passwordHash = UmAuth.hashPassword("secret123")
+        )
+        DemoRepo.users.loadSilently(listOf(user))
+        assertNotNull(DemoRepo.authenticate("LECTURER@UM.EDU.MY", "secret123"))
+        assertNull(DemoRepo.authenticate("lecturer@um.edu.my", "wrongpass"))
+        assertNull(DemoRepo.authenticate("nobody@um.edu.my", "secret123"))
+        assertEquals(user, user.toEntity().toModel())
     }
 }

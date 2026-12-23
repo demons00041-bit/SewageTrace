@@ -18,9 +18,31 @@ import com.sewagetrace.app.model.Ticket
 import com.sewagetrace.app.model.TicketLog
 import com.sewagetrace.app.model.TicketStage
 import com.sewagetrace.app.model.User
+import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
+/** UM 邮箱域校验（覆盖学生 @siswa.um.edu.my 与教职工 @um.edu.my）及本地密码哈希 */
+object UmAuth {
+    private val ALLOWED_DOMAINS = listOf("@siswa.um.edu.my", "@um.edu.my")
+
+    fun isValidEmailFormat(email: String): Boolean {
+        val t = email.trim()
+        val at = t.indexOf('@')
+        return at > 0 && at == t.lastIndexOf('@') && !t.any { it.isWhitespace() } && at < t.lastIndex
+    }
+
+    fun isAllowedUmDomain(email: String): Boolean {
+        val t = email.trim().lowercase(Locale.ROOT)
+        return isValidEmailFormat(t) && ALLOWED_DOMAINS.any { t.endsWith(it) }
+    }
+
+    fun hashPassword(password: String): String {
+        val bytes = MessageDigest.getInstance("SHA-256").digest(password.toByteArray(Charsets.UTF_8))
+        return bytes.joinToString("") { "%02x".format(it) }
+    }
+}
 
 /**
  * 本地数据仓库（演示版，单机）。
@@ -112,20 +134,29 @@ object DemoRepo {
         prefs.edit().remove("session").apply()
     }
 
-    fun register(nickname: String, studentEmail: String, city: String): User {
+    fun register(nickname: String, studentEmail: String, city: String, password: String = ""): User {
+        val cleanEmail = studentEmail.trim()
         val u = User(
             id = "u-" + System.currentTimeMillis().toString(36),
             nickname = nickname,
-            phone = studentEmail.substringBefore('@'),
+            phone = cleanEmail.substringBefore('@'),
             city = city,
             realName = true,
             anonymous = false,
             createdAt = System.currentTimeMillis(),
-            studentEmail = studentEmail
+            studentEmail = cleanEmail,
+            passwordHash = if (password.isBlank()) "" else UmAuth.hashPassword(password)
         )
         users.add(u)
         login(u.id)
         return u
+    }
+
+    /** 校验校邮箱 + 密码登录 */
+    fun authenticate(email: String, password: String): User? {
+        val user = findByEmail(email.trim()) ?: return null
+        if (user.passwordHash.isBlank()) return null
+        return if (user.passwordHash == UmAuth.hashPassword(password)) user else null
     }
 
     /** 按校邮箱找人；没注册过就返回 null（由调用方决定是否自动注册） */

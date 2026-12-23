@@ -41,9 +41,9 @@ private fun String?.toStringList(): List<String> {
 
 // ------------------------------------------------------------------ User
 
-fun User.toEntity() = UserEntity(id, nickname, phone, city, realName, anonymous, createdAt, isDemoUser, studentEmail)
+fun User.toEntity() = UserEntity(id, nickname, phone, city, realName, anonymous, createdAt, isDemoUser, studentEmail, passwordHash)
 
-fun UserEntity.toModel() = User(id, nickname, phone, city, realName, anonymous, createdAt, isDemoUser, studentEmail)
+fun UserEntity.toModel() = User(id, nickname, phone, city, realName, anonymous, createdAt, isDemoUser, studentEmail, passwordHash)
 
 // ------------------------------------------------------------------ Report
 
