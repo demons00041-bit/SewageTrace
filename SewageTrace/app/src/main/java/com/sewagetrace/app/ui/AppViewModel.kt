@@ -117,6 +117,9 @@ class AppViewModel : ViewModel() {
     fun logout() {
         DemoRepo.logout()
         resetDetect()
+        resolveResults = emptyMap()
+        lastBooking = null
+        reschedulingBookingId = null
         screen = Screen.Auth
         stack = emptyList()
         tick++
@@ -476,6 +479,9 @@ class AppViewModel : ViewModel() {
     /** 重置演示数据（个人页 → 设置）。录视频前用，见 DemoRepo.resetDemo */
     fun resetDemoData() {
         DemoRepo.resetDemo()
+        resolveResults = emptyMap()
+        lastBooking = null
+        reschedulingBookingId = null
         if (DemoRepo.currentUser() == null) screen = Screen.Auth
         tick++
     }
@@ -608,40 +614,54 @@ class AppViewModel : ViewModel() {
     }
 
     // ------------------------------------------------------------ 工单视觉复核
-    /** 复核完成后的结论，null 表示还没复核 */
-    var resolveResult by mutableStateOf<VerifyResult?>(null)
+    /** 按工单 id 隔离的复核结论，避免工单 A 的结果串台到工单 B */
+    var resolveResults by mutableStateOf<Map<String, VerifyResult>>(emptyMap())
         private set
+
+    fun resolveResultOf(ticketId: String): VerifyResult? = resolveResults[ticketId]
 
     /** 复核是否进行中 */
     var resolving by mutableStateOf(false)
         private set
 
     /**
-     * 用本机引擎重新分析一张「洁净」照片，判断该工单是否真的处理干净。
-     * 演示版不接摄像头，直接使用内置的干净水体样本。
+     * 视觉复核：判断该工单对应水体是否已恢复洁净。
+     * 传入 [photoPath] 时分析真实拍摄的照片；为 null 时使用内置洁净样本供演示。
      */
-    fun resolveTicketByPhoto(ticketId: String, onDone: () -> Unit = {}) {
+    fun resolveTicketByPhoto(
+        ticketId: String,
+        photoPath: String? = null,
+        onDone: () -> Unit = {}
+    ) {
         if (resolving) return
         resolving = true
-        resolveResult = null
+        resolveResults = resolveResults - ticketId
         viewModelScope.launch {
-            val scene = DemoScene.CLEAN
-            val path = withContext(Dispatchers.IO) { DemoPhotoFactory.ensure(AppContextHolder.ctx, scene) }
-            val r = runCatching { withContext(Dispatchers.IO) { AutoClassifier(scene.prior).run(path) } }
-            r.onSuccess {
-                val res = it.result
-                val cleared = res.index < 30 && !res.isNonWater
-                resolveResult = VerifyResult(
-                    cleared = cleared,
-                    index = res.index,
-                    grade = res.level.code,
-                    confidencePct = res.confidence.weight * 33,
-                    engine = res.engine
-                )
-                if (cleared) TicketService.advanceTreatment(ticketId)
-            }.onFailure {
-                resolveResult = VerifyResult(cleared = false, index = -1, grade = "-", confidencePct = 0, engine = "local")
+            val (path, prior) = if (photoPath != null) {
+                photoPath to ScenePrior.none()
+            } else {
+                val scene = DemoScene.CLEAN
+                withContext(Dispatchers.IO) { DemoPhotoFactory.ensure(AppContextHolder.ctx, scene) } to scene.prior
             }
+            val r = runCatching { withContext(Dispatchers.IO) { AutoClassifier(prior).run(path) } }
+            val outcome = r.fold(
+                onSuccess = {
+                    val res = it.result
+                    val cleared = res.index < 30 && !res.isNonWater
+                    if (cleared) TicketService.advanceTreatment(ticketId)
+                    VerifyResult(
+                        cleared = cleared,
+                        index = res.index,
+                        grade = res.level.code,
+                        confidencePct = res.confidence.weight * 33,
+                        engine = res.engine
+                    )
+                },
+                onFailure = {
+                    VerifyResult(cleared = false, index = -1, grade = "-", confidencePct = 0, engine = "local")
+                }
+            )
+            resolveResults = resolveResults + (ticketId to outcome)
             resolving = false
             onDone()
             tick++

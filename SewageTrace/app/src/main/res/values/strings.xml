@@ -716,4 +716,9 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="reset_demo">Reset demo data</string>
     <string name="reset_demo_body">Clears all reports, tickets, bookings and registered accounts, then regenerates the demo set. Do this before recording so the time-based demos (e.g. escalation) work.</string>
     <string name="reset_demo_confirm">Reset</string>
+    <string name="verify_demo_btn">Re-check with clean sample (demo)</string>
+    <string name="fb_dialog_hint">Add details or ticket ID (optional)</string>
+    <string name="fb_submitted">Feedback recorded locally for review.</string>
+    <string name="fb_open_ticket">Open latest ticket</string>
+    <string name="fb_close">Close</string>
 </resources>

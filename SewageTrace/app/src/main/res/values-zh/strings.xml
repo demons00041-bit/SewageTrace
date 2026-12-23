@@ -720,4 +720,9 @@
     <string name="reset_demo">重置演示数据</string>
     <string name="reset_demo_body">清空所有上报、工单、预约和注册账号，并重新生成演示数据。录视频前建议执行，否则依赖时间的演示（如多人印证提级）可能失效。</string>
     <string name="reset_demo_confirm">重置</string>
+    <string name="verify_demo_btn">使用洁净样本复检（演示）</string>
+    <string name="fb_dialog_hint">补充说明或工单编号（选填）</string>
+    <string name="fb_submitted">反馈已记录，感谢您的协助。</string>
+    <string name="fb_open_ticket">打开最新工单</string>
+    <string name="fb_close">关闭</string>
 </resources>

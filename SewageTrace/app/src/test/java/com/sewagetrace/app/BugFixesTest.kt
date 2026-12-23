@@ -2,16 +2,26 @@ package com.sewagetrace.app
 
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.EvidenceNote
+import com.sewagetrace.app.data.RankService
 import com.sewagetrace.app.data.ReportFlow
+import com.sewagetrace.app.data.StatsService
 import com.sewagetrace.app.data.resolveEvidenceNote
 import com.sewagetrace.app.model.Agency
 import com.sewagetrace.app.model.AgencyType
 import com.sewagetrace.app.model.BookingStatus
+import com.sewagetrace.app.model.Confidence
 import com.sewagetrace.app.model.Evidence
 import com.sewagetrace.app.model.EvidenceDim
+import com.sewagetrace.app.model.LevelSource
+import com.sewagetrace.app.model.Report
+import com.sewagetrace.app.model.ReportStatus
+import com.sewagetrace.app.model.SeverityLevel
+import com.sewagetrace.app.model.SuspectedType
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** 回归测试：确保已修复的界面与业务缺陷不会回退 */
@@ -92,5 +102,25 @@ class BugFixesTest {
         ReportFlow.cancelBooking(first.id)
         assertEquals(BookingStatus.CANCELLED, DemoRepo.bookings.single().status)
         assertNull(ReportFlow.rescheduleBooking(first.id, "Next Mon", "10:00-11:00", listOf("pH")))
+    }
+
+    @Test fun rankAndStats_respectManualUpgrade_andExcludeDrafts() {
+        DemoRepo.reports.loadSilently(emptyList())
+        DemoRepo.tickets.loadSilently(emptyList())
+        val upgraded = Report(
+            id = "r-up", userId = "u-1", waterbodyName = "Tasik Varsiti",
+            lat = 3.122, lng = 101.655, precision = 50, capturedAt = 1_000L, createdAt = 1_000L,
+            level = SeverityLevel.R1, index = 22, confidence = Confidence.HIGH,
+            suspectedType = SuspectedType.DOMESTIC, evidence = emptyList(), note = "",
+            photoPath = "", status = ReportStatus.IN_TICKET, ticketId = "t-1",
+            userAdjusted = true, aiIndex = 22, aiLevel = SeverityLevel.R1,
+            manualLevel = SeverityLevel.R3, levelSource = LevelSource.MANUAL
+        )
+        val draft = upgraded.copy(id = "r-draft", status = ReportStatus.DRAFT, ticketId = null)
+        DemoRepo.reports.loadSilently(listOf(upgraded, draft))
+
+        assertTrue(RankService.countsForRank(upgraded, DemoRepo.reports))
+        assertFalse(RankService.countsForRank(draft, DemoRepo.reports))
+        assertEquals(1, StatsService.summary("u-1").valid)
     }
 }

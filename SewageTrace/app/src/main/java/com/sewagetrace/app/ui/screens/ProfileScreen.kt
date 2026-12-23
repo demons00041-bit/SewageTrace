@@ -139,6 +139,7 @@ fun ProfileScreen(vm: AppViewModel) {
             }
         } else {
             myReports.forEach { r ->
+                val shownLevel = r.displayLevel
                 CardBox {
                     Row(
                         Modifier.fillMaxWidth().clickable { vm.go(Screen.ReportResult(r.id)) }.padding(12.dp),
@@ -146,12 +147,12 @@ fun ProfileScreen(vm: AppViewModel) {
                     ) {
                         Box(
                             Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
-                                .background(r.level.color.copy(alpha = 0.16f)),
+                                .background(shownLevel.color.copy(alpha = 0.16f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 "${r.index}", fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold, color = r.level.color
+                                fontWeight = FontWeight.Bold, color = shownLevel.color
                             )
                         }
                         Spacer(Modifier.width(10.dp))
@@ -159,7 +160,7 @@ fun ProfileScreen(vm: AppViewModel) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(r.waterbodyName, fontSize = 12.5.sp, fontWeight = FontWeight.Medium)
                                 Spacer(Modifier.width(6.dp))
-                                SeverityChip(r.level, small = true)
+                                SeverityChip(shownLevel, small = true)
                             }
                             val ctx = androidx.compose.ui.platform.LocalContext.current
                             Text(

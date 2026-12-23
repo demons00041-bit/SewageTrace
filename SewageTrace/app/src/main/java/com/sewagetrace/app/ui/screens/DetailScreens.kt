@@ -1,5 +1,7 @@
 package com.sewagetrace.app.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sewagetrace.app.R
+import com.sewagetrace.app.ai.CameraCapture
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.EvidenceNote
 import com.sewagetrace.app.data.resolveEvidenceNote
@@ -294,8 +298,52 @@ fun TicketDetailScreen(vm: AppViewModel, ticketId: String) {
     val logs = vm.logs(ticketId)
     var disputeOpen by remember { mutableStateOf(false) }
     var disputeText by remember { mutableStateOf("") }
-    var resolving by remember { mutableStateOf(false) }
-    val resolveResult = vm.resolveResult
+    var resolving by remember(ticketId) { mutableStateOf(false) }
+    var verifyNotice by remember(ticketId) { mutableStateOf<Int?>(null) }
+    var pendingVerifyFile by remember(ticketId) { mutableStateOf<java.io.File?>(null) }
+    val resolveResult = vm.resolveResultOf(t.id)
+
+    val verifyCamera = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { res ->
+        val f = pendingVerifyFile
+        pendingVerifyFile = null
+        if (f != null && CameraCapture.isValidCapture(f)) {
+            resolving = true
+            vm.resolveTicketByPhoto(t.id, f.absolutePath) { resolving = false }
+        } else {
+            f?.delete()
+            if (res.resultCode != android.app.Activity.RESULT_CANCELED) {
+                verifyNotice = R.string.capture_failed
+            }
+        }
+    }
+
+    fun launchVerifyCamera() {
+        verifyNotice = null
+        runCatching {
+            val f = CameraCapture.newFile(ctx)
+            val uri = CameraCapture.uriFor(ctx, f)
+            pendingVerifyFile = f
+            verifyCamera.launch(CameraCapture.intent(ctx, uri))
+        }.onFailure {
+            pendingVerifyFile = null
+            verifyNotice = R.string.camera_unavailable
+        }
+    }
+
+    val verifyCamPerm = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) launchVerifyCamera() else verifyNotice = R.string.permission_needed_title
+    }
+
+    fun onVerifyCameraClick() {
+        val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+            ctx, android.Manifest.permission.CAMERA
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        if (granted) launchVerifyCamera() else verifyCamPerm.launch(android.Manifest.permission.CAMERA)
+    }
 
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(R.string.ticket_title)) { vm.back() }
@@ -464,10 +512,7 @@ fun TicketDetailScreen(vm: AppViewModel, ticketId: String) {
                     )
                     Spacer(Modifier.height(10.dp))
                     Button(
-                        onClick = {
-                            resolving = true
-                            vm.resolveTicketByPhoto(t.id) { resolving = false }
-                        },
+                        onClick = { onVerifyCameraClick() },
                         modifier = Modifier.fillMaxWidth().height(46.dp),
                         shape = RoundedCornerShape(12.dp),
                         enabled = !resolving,
@@ -482,6 +527,27 @@ fun TicketDetailScreen(vm: AppViewModel, ticketId: String) {
                         Text(
                             stringResource(if (resolving) R.string.verify_running else R.string.verify_btn),
                             fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(
+                        onClick = {
+                            verifyNotice = null
+                            resolving = true
+                            vm.resolveTicketByPhoto(t.id, photoPath = null) { resolving = false }
+                        },
+                        modifier = Modifier.fillMaxWidth().height(42.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        enabled = !resolving
+                    ) {
+                        Text(stringResource(R.string.verify_demo_btn), fontSize = 12.sp)
+                    }
+                    verifyNotice?.let { res ->
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            stringResource(res),
+                            fontSize = 10.5.sp,
+                            color = MaterialTheme.colorScheme.error
                         )
                     }
                     resolveResult?.let { res ->
