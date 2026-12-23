@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sewagetrace.app.R
 import com.sewagetrace.app.data.DemoRepo
+import com.sewagetrace.app.data.EvidenceNote
+import com.sewagetrace.app.data.resolveEvidenceNote
 import com.sewagetrace.app.model.Confidence
 import com.sewagetrace.app.model.ReportStatus
 import com.sewagetrace.app.model.TicketStage
@@ -137,7 +139,11 @@ fun ReportResultScreen(vm: AppViewModel, reportId: String) {
                                     stringResource(e.dim.labelRes),
                                     fontSize = 11.5.sp, fontWeight = FontWeight.Medium
                                 )
-                                val note = e.sampleKey?.let { vm.sampleText(it) } ?: e.noteResId?.let { stringResource(it) } ?: ""
+                                val note = when (val resolved = resolveEvidenceNote(e)) {
+                                    is EvidenceNote.Res -> stringResource(resolved.resId)
+                                    is EvidenceNote.Text -> resolved.text
+                                    EvidenceNote.Empty -> e.sampleKey?.let { vm.sampleText(it) } ?: ""
+                                }
                                 if (note.isNotBlank()) {
                                     Text(
                                         note, fontSize = 10.sp, lineHeight = 15.sp,

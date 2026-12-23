@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.sewagetrace.app.R
 import com.sewagetrace.app.ai.AnalysisResult
 import com.sewagetrace.app.ai.DemoScene
+import com.sewagetrace.app.model.Evidence
 import com.sewagetrace.app.model.Report
 import com.sewagetrace.app.model.Ticket
 
@@ -52,4 +53,50 @@ fun defaultSceneForCity(city: String): DemoScene = DemoScene.MODERATE
 fun AnalysisResult.engineLabel(): String = when (engine) {
     Report.ENGINE_CLOUD -> "deepseek-flash"
     else -> modelVersion
+}
+
+/** 解析单条视觉证据的展示文案：兼容资源 ID、本机规则/样例键、云端自由文本，并拦截无效资源 ID 0 */
+sealed interface EvidenceNote {
+    data class Res(@StringRes val resId: Int) : EvidenceNote
+    data class Text(val text: String) : EvidenceNote
+    data object Empty : EvidenceNote
+}
+
+private val evidenceKeyMap: Map<String, Int> = mapOf(
+    "ev_heavy_color" to R.string.ev_heavy_color,
+    "ev_moderate_color" to R.string.ev_moderate_color,
+    "ev_mild_color" to R.string.ev_mild_color,
+    "ev_clean_color" to R.string.ev_clean_color,
+    "ev_blurred" to R.string.ev_blurred,
+    "ev_night" to R.string.ev_night,
+    "ev_screenshot" to R.string.ev_screenshot,
+    "ev_demo_note" to R.string.ev_demo_note,
+    "color_dark" to R.string.note_color_dark,
+    "color_green" to R.string.note_color_green,
+    "color_murky" to R.string.note_color_murky,
+    "float_many" to R.string.note_float_many,
+    "float_some" to R.string.note_float_some,
+    "foam" to R.string.note_foam,
+    "state" to R.string.note_state,
+    "eutro" to R.string.note_eutro,
+    "quality" to R.string.note_quality,
+    "clean" to R.string.note_clean,
+    "scene_heavy_note" to R.string.scene_heavy_note,
+    "scene_moderate_note" to R.string.scene_moderate_note,
+    "scene_mild_note" to R.string.scene_mild_note,
+    "scene_clean_note" to R.string.scene_clean_note
+)
+
+fun resolveEvidenceNote(e: Evidence): EvidenceNote {
+    val id = e.noteResId
+    if (id != null && id != 0) return EvidenceNote.Res(id)
+    e.sampleKey?.let { key ->
+        evidenceKeyMap[key]?.let { return EvidenceNote.Res(it) }
+    }
+    val raw = e.noteRes?.trim().orEmpty()
+    if (raw.isNotEmpty()) {
+        evidenceKeyMap[raw]?.let { return EvidenceNote.Res(it) }
+        return EvidenceNote.Text(raw)
+    }
+    return EvidenceNote.Empty
 }
