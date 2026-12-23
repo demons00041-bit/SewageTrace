@@ -28,6 +28,7 @@
 ### 直接安装 APK
 
 到 [Releases](../../releases) 下载最新 `SewageTrace-demo.apk`，直接装到 Android 8.0 以上设备。
+最新版是 **v1.2.0**（`versionName 1.2-demo`），更新内容见 [CHANGELOG.md](CHANGELOG.md)。
 
 装好后在登录页点「Continue with demo account」即可进入，不需要注册。
 
@@ -60,7 +61,7 @@ gradlew.bat :app:assembleDebug    # Windows
 │  │  ├─ model/              数据类 + 污染等级 R0–R4
 │  │  └─ ui/                 4 个 Tab + 详情页
 │  ├─ app/src/main/assets/   机构、标准、评分规则、工单流程（JSON 配置）
-│  └─ app/src/main/res/      英文（默认）+ 中文，各 584 条字符串
+│  └─ app/src/main/res/      英文（默认）+ 中文，各 637 条字符串
 │
 ├─ gateway/                  DeepSeek 反代网关（Node.js，零依赖）
 │  ├─ server.js              转发 + 限流 + 模型白名单 + 令牌管理
@@ -80,7 +81,7 @@ gradlew.bat :app:assembleDebug    # Windows
 
 | Tab | 功能 |
 |---|---|
-| **识别污水** | 拍照（真实相机）/ 从相册选择 → 污染指数(0–100) + 等级 R0–R4 + 置信度 + 疑似类型 + 证据维度 → 确认上报 |
+| **识别污水** | 拍照（真实相机）/ 从相册选择 → 污染指数(0–100) + 等级 R0–R4 + 置信度 + 疑似类型 + 证据维度 → 填**场景描述**并选**五档人工等级** → 确认上报 |
 | **地图** | MapLibre 矢量地图（3D 倾斜 / 全览 / 定位）、机构筛选（校内/政府/送检/污水厂/监测站）、**按污染等级筛选**、**长按新增标记 / 编辑 / 移动 / 删除**、从记录详情跳转聚焦、按距离排序、**预约线下送检** |
 | **社区** | 同城/全国排行榜（7/30/全部）、我的工单进度、全平台工单动态 |
 | **我的** | 资料统计、上报记录、我的预约、设置（语言/引擎/密钥/精度/匿名） |
