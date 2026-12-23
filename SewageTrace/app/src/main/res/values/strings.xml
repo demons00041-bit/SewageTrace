@@ -724,4 +724,6 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="auth_or_email">Or sign in with UM email &amp; password</string>
     <string name="err_account_not_found">No account found for this UM email — sign up first</string>
     <string name="err_wrong_password">Incorrect password</string>
+    <string name="cloud_only_failed_title">Online AI failed (Cloud-only mode)</string>
+    <string name="switch_to_auto_retry">Switch to Auto mode &amp; retry</string>
 </resources>

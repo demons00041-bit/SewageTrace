@@ -2,6 +2,7 @@ package com.sewagetrace.app
 
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.EvidenceNote
+import com.sewagetrace.app.data.FallbackNotice
 import com.sewagetrace.app.data.RankService
 import com.sewagetrace.app.data.ReportFlow
 import com.sewagetrace.app.data.StatsService
@@ -145,5 +146,15 @@ class BugFixesTest {
         assertNull(DemoRepo.authenticate("lecturer@um.edu.my", "wrongpass"))
         assertNull(DemoRepo.authenticate("nobody@um.edu.my", "secret123"))
         assertEquals(user, user.toEntity().toModel())
+    }
+
+    @Test fun fallbackNotice_handlesNoGatewayAndStandardReasons() {
+        assertEquals(FallbackNotice(R.string.hint_no_gateway), FallbackNotice.of("no_gateway"))
+        assertEquals(FallbackNotice(R.string.fallback_no_key), FallbackNotice.of("no_key"))
+        assertEquals(FallbackNotice(R.string.fallback_no_network), FallbackNotice.of("no_network"))
+        assertEquals(
+            FallbackNotice(R.string.fallback_cloud_failed, listOf("401")),
+            FallbackNotice.of("http_401")
+        )
     }
 }

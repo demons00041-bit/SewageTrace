@@ -22,9 +22,9 @@ object NetworkState {
 
 /**
  * 引擎路由：
- *  AUTO  —— 联网 + 有 key → 云端，失败自动回退本机；
- *  LOCAL —— 只用本机；
- *  CLOUD —— 只用云端，失败回退本机（宁可给个结论也不让流程死掉，但会明确标注回退）。
+ *  AUTO  —— 联网 + 有凭据 → 云端，失败自动回退本机并告知原因；
+ *  LOCAL —— 只用本机规则引擎；
+ *  CLOUD —— 仅云端，未配置/断网/调用失败时直接抛出 [CloudException] 报错，不静默回退。
  */
 class AutoClassifier(private val scenePrior: ScenePrior = ScenePrior.none()) {
 
@@ -38,18 +38,21 @@ class AutoClassifier(private val scenePrior: ScenePrior = ScenePrior.none()) {
 
         // 网关模式必须同时有令牌和网关地址，缺一个就当没配
         val configured = key.isNotBlank() && (!proxy || gateway.isNotBlank())
-        val wantCloud = mode == Settings.AI_CLOUD || (mode == Settings.AI_AUTO && configured)
+        val cloudOnly = mode == Settings.AI_CLOUD
+        val wantCloud = cloudOnly || (mode == Settings.AI_AUTO && configured)
 
         if (!wantCloud || !configured) {
             val reason = when {
-                mode == Settings.AI_CLOUD && key.isBlank() -> "no_key"
-                proxy && gateway.isBlank() -> "no_gateway"
                 mode == Settings.AI_LOCAL -> "forced_local"
+                key.isBlank() -> "no_key"
+                proxy && gateway.isBlank() -> "no_gateway"
                 else -> "no_key"
             }
+            if (cloudOnly) throw CloudException(reason, reason)
             return EngineOutcome(local.analyze(photoPath), usedCloud = false, fallback = reason)
         }
         if (!NetworkState.online()) {
+            if (cloudOnly) throw CloudException("no_network", "network unavailable")
             return EngineOutcome(local.analyze(photoPath), usedCloud = false, fallback = "no_network")
         }
 
@@ -66,8 +69,10 @@ class AutoClassifier(private val scenePrior: ScenePrior = ScenePrior.none()) {
             }
             EngineOutcome(r, usedCloud = true, fallback = null)
         } catch (e: CloudException) {
+            if (cloudOnly) throw e
             EngineOutcome(local.analyze(photoPath), usedCloud = false, fallback = e.reason)
         } catch (e: Exception) {
+            if (cloudOnly) throw CloudException("io", e.message ?: "network error")
             EngineOutcome(local.analyze(photoPath), usedCloud = false, fallback = "io")
         }
     }

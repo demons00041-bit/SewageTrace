@@ -728,4 +728,6 @@
     <string name="auth_or_email">或使用马大邮箱与密码登录</string>
     <string name="err_account_not_found">该马大邮箱尚未注册，请先注册</string>
     <string name="err_wrong_password">密码错误</string>
+    <string name="cloud_only_failed_title">联网 AI 识别失败（仅云端模式）</string>
+    <string name="switch_to_auto_retry">切换为自动模式并重试</string>
 </resources>

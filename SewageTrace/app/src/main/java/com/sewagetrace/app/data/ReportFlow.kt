@@ -227,6 +227,7 @@ data class FallbackNotice(
         fun of(reason: String?): FallbackNotice? = when {
             reason == null -> null
             reason == "no_key" -> FallbackNotice(R.string.fallback_no_key)
+            reason == "no_gateway" -> FallbackNotice(R.string.hint_no_gateway)
             reason == "no_network" -> FallbackNotice(R.string.fallback_no_network)
             reason == "forced_local" -> FallbackNotice(R.string.fallback_forced_local)
             reason.startsWith("http_") -> FallbackNotice(R.string.fallback_cloud_failed, listOf(reason.removePrefix("http_")))

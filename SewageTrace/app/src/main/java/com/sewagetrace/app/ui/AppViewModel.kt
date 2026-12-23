@@ -278,8 +278,10 @@ class AppViewModel : ViewModel() {
             r.onSuccess {
                 analysis = it.result
                 fallback = FallbackNotice.of(it.fallback)
-            }.onFailure {
-                fallback = FallbackNotice.of(it.message)
+            }.onFailure { err ->
+                analysis = null
+                val code = (err as? CloudException)?.reason ?: err.message
+                fallback = FallbackNotice.of(code)
             }
             phase = DetectPhase.DONE
             tick++
