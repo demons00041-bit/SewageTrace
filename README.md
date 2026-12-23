@@ -11,22 +11,22 @@
 
 ## 界面预览
 
-（以下为 v1.2-demo 实测截图，2026-12-23 采集）
+（以下为 v1.2-demo（含 PR #4、#5）实测截图，2026-12-23 采集）
 
 | 登录（UM 师生账号） | 识别污水 | 识别结果 |
 |---|---|---|
-| ![登录](screenshots/v12_login.png) | ![识别](screenshots/v12_report_en.png) | ![结果](screenshots/v12_result_en.png) |
+| ![登录](screenshots/v13_login.png) | ![识别](screenshots/v13_report_en.png) | ![结果](screenshots/v13_result_en.png) |
 
 | 场景描述 + 五档人工等级 | MapLibre 地图 | 长按新增标记 |
 |---|---|---|
-| ![人工等级](screenshots/v12_level_en.png) | ![地图](screenshots/v12_map.png) | ![标记](screenshots/v12_marker.png) |
+| ![人工等级](screenshots/v13_level_en.png) | ![地图](screenshots/v13_map.png) | ![标记](screenshots/v13_marker.png) |
 
 | 全国排行榜 | 任务反馈 / 治理进度 | 我的（设置） |
 |---|---|---|
-| ![排行榜](screenshots/v12_ranking.png) | ![反馈](screenshots/v12_feedback.png) | ![我的](screenshots/v12_profile.png) |
+| ![排行榜](screenshots/v13_ranking.png) | ![反馈](screenshots/v13_feedback.png) | ![我的](screenshots/v13_profile.png) |
 
-`screenshots/` 共 43 张：`v12_*` 是最新的 9 张（MapLibre 地图、长按标记、人工等级、反馈等）；
-`r01_*`–`r30_*` 是 v1.1 的旧截图，保留作对照。
+`screenshots/` 共 52 张：`v13_*` 是最新的 9 张（2026-12-23 重拍，含真实 Google 登录入口、治理进度与反馈）；
+`v12_*` 为上一轮，`r01_*`–`r30_*` 是 v1.1 旧截图，均保留作对照。
 
 ---
 
@@ -48,9 +48,20 @@ cd SewageTrace
 gradlew.bat :app:assembleDebug    # Windows
 ```
 
-产物：`app/build/outputs/apk/debug/app-debug.apk`（约 61 MB，含 MapLibre 四架构原生库）
+产物：`app/build/outputs/apk/debug/app-debug.apk`（约 67 MB，含 MapLibre 四架构原生库）
 
 **环境要求**：Android Studio Narwhal+、JDK 17/21、**Android SDK Platform 37**、Build-Tools 36.0.0。
+
+#### 启用真实 Google 登录（可选）
+
+在 `SewageTrace/local.properties` 加入一行（该文件不进仓库）：
+
+```properties
+GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
+```
+
+同时需在 Google Cloud Console 为该 Web Client ID 登记 Android 应用（包名 `com.sewagetrace.app` + 签名 SHA-1）。
+**不配置时** `Sign in with Google` 自动降级为本地演示账号选择框，其余功能不受影响。
 
 第一次用 Android Studio 打开时会自动生成 `local.properties`（指向你本机 SDK），
 所以本仓库**不包含**这个文件 —— 这是正确的，不要手动提交它。
@@ -64,7 +75,7 @@ gradlew.bat :app:assembleDebug    # Windows
 ├─ SewageTrace/              Android 工程（Kotlin + Compose Material 3）
 │  ├─ app/src/main/java/com/sewagetrace/app/
 │  │  ├─ ai/                 识别引擎：本机规则引擎 / DeepSeek 云端 / 自动回退
-│  │  ├─ data/               仓库、上报流程、工单状态机、设置、GPS 定位
+│  │  ├─ data/               仓库、上报流程、工单状态机、设置、GPS 定位、Google 登录封装
 │  │  ├─ data/db/            Room（SQLite）持久化
 │  │  ├─ model/              数据类 + 污染等级 R0–R4
 │  │  └─ ui/                 4 个 Tab + 详情页
@@ -75,7 +86,7 @@ gradlew.bat :app:assembleDebug    # Windows
 │  ├─ server.js              转发 + 限流 + 模型白名单 + 令牌管理
 │  └─ test/                  12 项自测（含假上游，不消耗真实额度）
 │
-└─ screenshots/              43 张流程截图（v12_* 为最新，r01-r30 为旧版对照）
+└─ screenshots/              52 张流程截图（v13_* 最新，v12_* 上一轮，r01-r30 旧版对照）
 ```
 
 **详细开发文档见 [`SewageTrace/README.md`](SewageTrace/README.md)** ——
@@ -131,13 +142,24 @@ gradlew.bat :app:assembleDebug    # Windows
 
 单元测试：`./gradlew :app:testDebugUnitTest`（29 项：数据库映射往返、资源名跨版本、标记权限规则、校内外分流、证据渲染、预约改期、UM 师生认证、Google 登录校验、云端模式回退）。
 
-### 账号
+### 账号：真实 Google 登录（Credential Manager）
 
-登录与注册只面向 Universiti Malaya 师生：
+登录与注册只面向 Universiti Malaya 师生。登录页提供三种方式：
 
-- **登录**：`Sign in with Google`（已接入 Android Credential Manager + Google ID，在 `SewageTrace/local.properties` 配置 `GOOGLE_WEB_CLIENT_ID=xxx.apps.googleusercontent.com` 即启用真实 Google 登录，未配置时自动降级演示账号选择框）或已注册的校邮箱 + 密码
-- **注册**：支持学生 `学号@siswa.um.edu.my` 与教职工 `账号@um.edu.my`，其他域名一律拒绝
-- 另有 `Continue with demo account` 免注册入口，便于直接体验
+1. **`Sign in with Google`** —— 已接入 **Android Credential Manager + Google ID**（`GoogleAuthHelper.kt`）：
+   - 配置 `GOOGLE_WEB_CLIENT_ID` 后调起系统 Google 登录，拿到 ID Token 与邮箱；
+   - 返回的邮箱同样经过 **UM 域校验**：只接受 `@siswa.um.edu.my`（学生）与 `@um.edu.my`（教职工），
+     其他域直接拒绝并显示被拒邮箱；
+   - 取消登录不报错；未配置 Client ID 时自动降级到**本地演示账号选择框**（并动态列出已注册的 UM 校邮箱）。
+   - 登录前必须先勾选同意条款；登出时调用 `clearCredentialState` 清掉 Google 会话。
+2. **UM 邮箱 + 密码** —— 已注册的校邮箱，本地校验 SHA-256 哈希（演示用途）。
+3. **`Continue with demo account`** —— 免注册体验入口。
+
+**注册**：必须填学校邮箱，学生 `学号@siswa.um.edu.my`、教职工 `账号@um.edu.my`，其他域名一律拒绝。
+
+> 注意：`Sign in with Google` 拿到的 ID Token 当前只在本地做域校验，**没有发到后端验证**；
+> 密码是本地 SHA-256（未加盐）——两者都属演示实现，见下方「演示版与正式版的差距」。真实 Google 登录依赖
+> `GOOGLE_WEB_CLIENT_ID` 与 Google Cloud 配置，不配置时走演示选择框。
 
 ### 拍照
 
@@ -234,7 +256,7 @@ node test/forward.test.js # 12 项自测，不消耗真实额度
 | 上报 | 只写本地工单 | 对接政务系统 / 12345 |
 | 政府处理 | 「模拟推进一阶段」按钮 | 真实状态流转 |
 | 照片 | Canvas 合成 / 系统相机实拍 | CameraX + EXIF |
-| 账号 | 演示用 Google 账号选择框 + 校邮箱校验 + 本地 SHA-256 密码 | 真实 Google OAuth + 学校 SSO 验证 |
+| 账号 | Google 登录走 Credential Manager + 本地域校验（未验证 ID Token）；密码本地 SHA-256 | 后端校验 ID Token + 学校 SSO + 加盐哈希 |
 | 定位 | 可选真实 GPS（默认关闭） | 始终 GPS + 权限说明 |
 | 识别校准 | 未做（`model-card.json` 标 `not-calibrated`） | 用实测报告建校准数据集 |
 | 持久化 | Room（SQLite）本地数据库，杀进程后保留；个人页可「重置演示数据」 | 云端同步 |

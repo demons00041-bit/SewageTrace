@@ -8,7 +8,8 @@
 ## v1.2.0 — 2026-12-23（versionName `1.2-demo`，versionCode 3）
 
 这一版把「拍照识别」做深、把地图换成真实矢量地图、把场景落到 UM 校园，
-并把数据从内存搬进 Room 数据库。合并了 PR #1、#2、#3 三个分支。
+并把数据从内存搬进 Room 数据库。合并了 PR #1–#5（含 bug 修复、UM 师生账号、
+真实 Google 登录）。
 
 ### 1. 拍照识别：场景描述 + 五档人工等级（PR #1，`8a745ce`）
 
@@ -104,13 +105,35 @@
 | 拍照识别（场景描述 + 人工等级） | 场景「Moderate · algae and foam」→ 指数 72、R4 Severe、本机引擎 `rule-engine-1.1.0`；人工等级未选时无法提交；选 R2 后提交被拒「Already reported within 24 hours: Tasik Varsiti · north bank」（预置数据，属预期行为） |
 | 源码与 APK 一致性 | 512 个条目完全一致；5 个 assets JSON 仅 CRLF 换行差异，归一化后字节相同 |
 
+### 6. 缺陷修复与功能补全（PR #4，`32a557f` 等 6 个提交）
+
+- **云证据崩溃**：`noteResId = 0` 时展示崩溃，已改为 `null` 并新增 `resolveEvidenceNote`，兼容资源 ID、键名与云端自由文本。
+- **预约**：重复时段状态未重置已修；「改期」真正可用（`ReportFlow.rescheduleBooking` + `startReschedule`）。
+- **工单**：视觉复核按工单隔离（`resolveResults` Map，不再串台）并改为真实拍照复核（`CameraCapture` + 权限申请）。
+- **等级展示**：记录列表、统计与排行榜统一用 `displayLevel` / `effectiveLevel`；统计与排名排除草稿。
+- **反馈卡片**：排行页的 4 个反馈动作可点击并弹出对话框，可填写说明。
+- **账号**：支持 `@siswa.um.edu.my` 与 `@um.edu.my`；新增校邮箱 + 密码登录（本地 SHA-256）；Google 选择框动态列出已注册校邮箱；Room v2 增 `passwordHash` 列。
+- **AI**：仅云端模式严格报错不回退（`CloudException`）；`no_gateway` 提示本地化。
+- **定位**：新增可选真实 GPS（`LocationHelper` + 设置开关），默认关闭。
+- **其他**：`agencies.json` 与 `DemoRepo` 对齐并同步版本号；新增 `BugFixesTest`（9 项），共 28 项单测。
+
+### 7. 真实 Google 登录（PR #5，`a08bef2`）
+
+- 引入 Android **Credential Manager + Google ID**（`credentials:1.5.0`、`credentials-play-services-auth:1.5.0`、`googleid:1.1.1`）。
+- `GoogleAuthHelper.kt`：从 `local.properties` 读 `GOOGLE_WEB_CLIENT_ID`（经 `resValue` 注入），
+  未配置自动降级演示账号选择框；登录前必须勾选同意条款；登出时清 Google 会话。
+- 返回邮箱经 UM 域校验（学生 `@siswa.um.edu.my` / 教职工 `@um.edu.my`）。
+- 新增 1 项单元测试，共 **29 项**。
+
 ### 已知限制（来自各 PR）
 
 1. 移动标记用「准星定位」（拖地图对准屏幕中心），不是直接拖拽点位，与需求文档的「拖拽」有出入。
 2. 校内部门名称参照 UM 实际设置，**坐标和电话是占位值**，录视频前建议换成真实点位。
 3. 数据库表结构一变就直接重建（演示版做法），正式版要写数据迁移。
 4. 演示照片仍是 `DemoPhotoFactory` 程序生成的占位图，建议后续换成校园实拍。
-5. `screenshots/` 与两份 README 的界面预览仍是 1.1 版截图，尚未补拍 MapLibre 地图与标记界面。
+5. `screenshots/` 已补拍 `v12_*` / `v13_*`（MapLibre 地图、标记、人工等级、反馈等）；
+   `r01_*`–`r30_*` 仍为 v1.1 旧图，保留作对照。
+6. Google 登录的 ID Token 当前只在本地做域校验、未发后端验证；密码为本地未加盐 SHA-256——均属演示实现。
 
 ---
 
