@@ -24,6 +24,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -35,12 +36,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -50,8 +53,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sewagetrace.app.R
 import com.sewagetrace.app.data.DemoRepo
+import com.sewagetrace.app.data.GoogleAuthHelper
+import com.sewagetrace.app.data.GoogleSignInResult
 import com.sewagetrace.app.data.UmAuth
 import com.sewagetrace.app.ui.AppViewModel
+import kotlinx.coroutines.launch
 import com.sewagetrace.app.ui.components.CardBox
 import com.sewagetrace.app.ui.components.Divider2
 import com.sewagetrace.app.ui.theme.Water300
@@ -68,6 +74,11 @@ import com.sewagetrace.app.ui.theme.Water700
  */
 @Composable
 fun AuthScreen(vm: AppViewModel) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val webClientId = stringResource(R.string.google_web_client_id).trim()
+    val realGoogleReady = GoogleAuthHelper.isConfigured(webClientId)
+
     var mode by remember { mutableStateOf(0) } // 0 登录 1 注册
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -75,6 +86,8 @@ fun AuthScreen(vm: AppViewModel) {
     var city by remember { mutableStateOf("Kuala Lumpur") }
     var agree by remember { mutableStateOf(false) }
     var errorRes by remember { mutableStateOf<Int?>(null) }
+    var errorDetail by remember { mutableStateOf<String?>(null) }
+    var googleLoading by remember { mutableStateOf(false) }
     var showGoogleDialog by remember { mutableStateOf(false) }
 
     Box(
@@ -164,7 +177,37 @@ fun AuthScreen(vm: AppViewModel) {
                         )
                         Spacer(Modifier.height(14.dp))
                         Button(
-                            onClick = { showGoogleDialog = true },
+                            onClick = {
+                                errorRes = null
+                                errorDetail = null
+                                if (!agree) {
+                                    errorRes = R.string.must_agree
+                                    return@Button
+                                }
+                                if (realGoogleReady) {
+                                    googleLoading = true
+                                    scope.launch {
+                                        val res = GoogleAuthHelper.signIn(ctx, webClientId)
+                                        googleLoading = false
+                                        when (res) {
+                                            is GoogleSignInResult.Success ->
+                                                vm.signInWithSchoolEmail(res.email, res.displayName)
+                                            GoogleSignInResult.Cancelled -> Unit
+                                            is GoogleSignInResult.RejectedDomain -> {
+                                                errorRes = R.string.err_email_domain
+                                                errorDetail = res.email
+                                            }
+                                            is GoogleSignInResult.Failed -> {
+                                                errorRes = res.messageRes
+                                                errorDetail = res.detail
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    showGoogleDialog = true
+                                }
+                            },
+                            enabled = !googleLoading,
                             modifier = Modifier.fillMaxWidth().height(50.dp),
                             shape = RoundedCornerShape(14.dp),
                             colors = ButtonDefaults.buttonColors(
@@ -172,11 +215,27 @@ fun AuthScreen(vm: AppViewModel) {
                                 contentColor = Color(0xFF1F2937)
                             )
                         ) {
-                            GoogleMark()
+                            if (googleLoading) {
+                                CircularProgressIndicator(
+                                    Modifier.size(18.dp),
+                                    strokeWidth = 2.dp,
+                                    color = Water700
+                                )
+                            } else {
+                                GoogleMark()
+                            }
                             Spacer(Modifier.width(10.dp))
                             Text(
                                 stringResource(R.string.auth_google_signin),
                                 fontSize = 15.sp, fontWeight = FontWeight.SemiBold
+                            )
+                        }
+
+                        errorRes?.let { res ->
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                stringResource(res) + (errorDetail?.let { " ($it)" } ?: ""),
+                                color = MaterialTheme.colorScheme.error, fontSize = 12.sp
                             )
                         }
 
@@ -210,7 +269,7 @@ fun AuthScreen(vm: AppViewModel) {
 
                         Spacer(Modifier.height(12.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Checkbox(checked = agree, onCheckedChange = { agree = it })
+                            Checkbox(checked = agree, onCheckedChange = { agree = it; if (it && errorRes == R.string.must_agree) errorRes = null })
                             Column {
                                 Text(
                                     stringResource(R.string.agree_terms),
@@ -223,17 +282,10 @@ fun AuthScreen(vm: AppViewModel) {
                             }
                         }
 
-                        errorRes?.let { res ->
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                stringResource(res),
-                                color = MaterialTheme.colorScheme.error, fontSize = 12.sp
-                            )
-                        }
-
                         Spacer(Modifier.height(12.dp))
                         Button(
                             onClick = {
+                                errorDetail = null
                                 when {
                                     !UmAuth.isValidEmailFormat(email) -> errorRes = R.string.err_email_format
                                     !UmAuth.isAllowedUmDomain(email) -> errorRes = R.string.err_email_domain

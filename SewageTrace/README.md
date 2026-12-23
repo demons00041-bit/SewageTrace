@@ -68,7 +68,7 @@ gradlew.bat :app:assembleDebug
 
 ### 账号：面向马大师生
 
-- 支持 `Sign in with Google`（UM Google 账号）与已注册校邮箱 + 密码登录
+- 支持 `Sign in with Google`（Android Credential Manager + Google ID；在 `local.properties` 加入 `GOOGLE_WEB_CLIENT_ID=xxx.apps.googleusercontent.com` 后启用真实 Google 登录，未配置时自动降级本地演示选择器）与已注册校邮箱 + 密码登录
 - 注册接受学生 `学号@siswa.um.edu.my` 与教职工 `账号@um.edu.my`，其他域名被拒绝
 - `Continue with demo account` 免注册进入演示账号
 
@@ -207,7 +207,7 @@ APK 里只有 `st:` 令牌，真密钥在服务器上。网关代码在上一层
 
 ## 五、中英文
 
-两套资源，**key 必须一一对应（各 649 条，实测无缺失无重复）**：
+两套资源，**key 必须一一对应（各 651 条，实测无缺失无重复）**：
 
 ```
 res/values/strings.xml      English（默认）

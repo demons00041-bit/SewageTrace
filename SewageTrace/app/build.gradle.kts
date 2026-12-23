@@ -1,8 +1,21 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
 }
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val googleWebClientId = (
+    localProps.getProperty("GOOGLE_WEB_CLIENT_ID")
+        ?: providers.gradleProperty("GOOGLE_WEB_CLIENT_ID").orNull
+        ?: System.getenv("GOOGLE_WEB_CLIENT_ID")
+        ?: ""
+    ).trim()
 
 android {
     namespace = "com.sewagetrace.app"
@@ -14,6 +27,7 @@ android {
         targetSdk = 37
         versionCode = 3
         versionName = "1.2-demo"
+        resValue("string", "google_web_client_id", googleWebClientId)
     }
 
     buildTypes {
@@ -29,6 +43,7 @@ android {
 
     buildFeatures {
         compose = true
+        resValues = true
     }
     packaging {
         resources {
@@ -64,6 +79,11 @@ dependencies {
     // 持久化：Room（SQLite），注解处理走 KSP
     implementation("androidx.room:room-runtime:2.8.5")
     ksp("androidx.room:room-compiler:2.8.5")
+
+    // 真实 Google 登录：Android Credential Manager + Google ID（未配 GOOGLE_WEB_CLIENT_ID 时自动降级演示选择器）
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 
