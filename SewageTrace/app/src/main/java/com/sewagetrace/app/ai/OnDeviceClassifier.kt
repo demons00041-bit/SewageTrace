@@ -54,7 +54,7 @@ class OnDeviceClassifier(
 ) : SeverityClassifier {
 
     override val name = "local"
-    override val modelVersion = "rule-engine-1.1.0"
+    override val modelVersion = "rain-rule-2.0.0"
 
     override fun analyze(photoPath: String): AnalysisResult {
         val t0 = System.currentTimeMillis()
@@ -80,7 +80,7 @@ class OnDeviceClassifier(
         var lumSum = 0.0
         var satSum = 0.0
         var darkish = 0
-        var greenish = 0
+        var muddy = 0
         var whitish = 0
         var colorful = 0
 
@@ -93,9 +93,10 @@ class OnDeviceClassifier(
             lumSum += (0.299 * Color.red(p) + 0.587 * Color.green(p) + 0.114 * Color.blue(p)) / 255.0
             satSum += s
             if (v < 0.35f) darkish++
-            if (s > 0.18f && hDeg in 60f..180f) greenish++
+            // 泥泞黄褐色路面 / 湿苔藓路沿特征
+            if (s > 0.16f && (hDeg in 15f..60f || hDeg in 65f..165f)) muddy++
             if (s < 0.08f && v > 0.80f) whitish++
-            if (s > 0.55f) colorful++
+            if (s > 0.50f) colorful++
         }
         val n = pixels.size.toDouble()
 
@@ -121,7 +122,7 @@ class OnDeviceClassifier(
             luminance = lumSum / n,
             saturation = satSum / n,
             darkRatio = darkish / n,
-            greenRatio = greenish / n,
+            greenRatio = muddy / n,
             whiteRatio = whitish / n,
             vividRatio = colorful / n,
             detailDensity = if (pairs > 0) edges.toDouble() / pairs else 0.0,

@@ -112,4 +112,14 @@ class PassabilityEngineTest {
         assertTrue(rec.isConvenientOverall)
         assertTrue(rec.avoidedSegments.isNotEmpty())
     }
+
+    @Test fun demoModerateScene_isOnCampusWithinCorroborationRadius() {
+        val scene = com.sewagetrace.app.ai.DemoScene.MODERATE
+        assertTrue(com.sewagetrace.app.data.Campus.contains(scene.lat, scene.lng))
+        // 确认落在两个预置 72h 校园泥泞/积水上报 300m 半径内，保证 3 人印证提级演示可触发
+        val distToTasik = com.sewagetrace.app.data.TicketService.distMeters(scene.lat, scene.lng, 3.1220, 101.6552)
+        val distToFsktm = com.sewagetrace.app.data.TicketService.distMeters(scene.lat, scene.lng, 3.1228, 101.6544)
+        assertTrue(distToTasik <= 300.0)
+        assertTrue(distToFsktm <= 300.0)
+    }
 }

@@ -45,47 +45,47 @@ enum class DemoScene(
     HEAVY(
         "heavy", R.string.scene_heavy_title, R.string.scene_heavy_sub,
         ScenePrior(
-            colorTurbidity = 0.92f, floatables = 0.55f, foamOil = 0.45f, state = 0.85f, eutrophication = 0.15f,
+            colorTurbidity = 0.90f, floatables = 0.62f, foamOil = 0.45f, state = 0.88f, eutrophication = 0.25f,
             suspectedType = SuspectedType.INDUSTRIAL, noteRes = "scene_heavy_note"
         ),
-        "Klang River · industrial reach", 3.1430, 101.6930
+        "Lembah Pantai · storm drain overflow", 3.1060, 101.6680
     ),
     MODERATE(
         "moderate", R.string.scene_moderate_title, R.string.scene_moderate_sub,
         ScenePrior(
-            colorTurbidity = 0.62f, floatables = 0.30f, foamOil = 0.40f, state = 0.45f, eutrophication = 0.70f,
+            colorTurbidity = 0.68f, floatables = 0.42f, foamOil = 0.35f, state = 0.56f, eutrophication = 0.55f,
             suspectedType = SuspectedType.BLACK_ODOROUS, noteRes = "scene_moderate_note"
         ),
-        "Tasik Varsiti · north bank", 3.1222, 101.6548
+        "FSKTM Slope · north storm drain", 3.1224, 101.6548
     ),
     MILD(
         "mild", R.string.scene_mild_title, R.string.scene_mild_sub,
         ScenePrior(
-            colorTurbidity = 0.48f, floatables = 0.55f, foamOil = 0.15f, state = 0.30f, eutrophication = 0.20f,
+            colorTurbidity = 0.46f, floatables = 0.52f, foamOil = 0.22f, state = 0.34f, eutrophication = 0.20f,
             suspectedType = SuspectedType.DOMESTIC, noteRes = "scene_mild_note"
         ),
-        "Residential college drain · KK12", 3.1178, 101.6508
+        "KK12 shuttle verge · muddy path", 3.1182, 101.6504
     ),
     CLEAN(
         "clean", R.string.scene_clean_title, R.string.scene_clean_sub,
         ScenePrior(
-            colorTurbidity = 0.08f, floatables = 0.05f, foamOil = 0.03f, state = 0.05f, eutrophication = 0.12f,
+            colorTurbidity = 0.06f, floatables = 0.05f, foamOil = 0.03f, state = 0.05f, eutrophication = 0.05f,
             suspectedType = SuspectedType.UNKNOWN, noteRes = "scene_clean_note"
         ),
-        "Sungai Pantai · UM stretch", 3.1250, 101.6595
+        "Central Library · covered walkway", 3.1205, 101.6537
     ),
     BLURRED(
         "blurred", R.string.scene_blurred_title, R.string.scene_blurred_sub,
-        ScenePrior.blurred(), "(water body not identified)"
+        ScenePrior.blurred(), "(road spot not identified)"
     ),
     SCREENSHOT(
         "screenshot", R.string.scene_screenshot_title, R.string.scene_screenshot_sub,
-        ScenePrior.reverseShot(), "(water body not identified)"
+        ScenePrior.reverseShot(), "(road spot not identified)"
     ),
     NIGHT(
         "night", R.string.scene_night_title, R.string.scene_night_sub,
-        ScenePrior.darkScene().copy(colorTurbidity = 0.55f, state = 0.4f, suspectedType = SuspectedType.DOMESTIC),
-        "Sungai Kerayong · Cheras", 3.1250, 101.7180
+        ScenePrior.darkScene().copy(colorTurbidity = 0.55f, state = 0.45f, suspectedType = SuspectedType.DOMESTIC),
+        "Jalan Universiti · flooded crossing", 3.1225, 101.6380
     );
 
     companion object {
@@ -103,20 +103,20 @@ object DemoPhotoFactory {
     }
 
     fun ensure(ctx: Context, scene: DemoScene): String {
-        val f = File(photoDir(ctx), "demo_${scene.id}.jpg")
+        val f = File(photoDir(ctx), "rain_v2_${scene.id}.jpg")
         if (f.exists() && f.length() > 1024) return f.absolutePath
         render(scene, f)
         return f.absolutePath
     }
 
-    /** 最近一次 [generateRandom] 选中的场景，供 ViewModel 取用水体名与场景先验 */
+    /** 最近一次 [generateRandom] 选中的场景，供 ViewModel 取用路段名与场景先验 */
     var lastScene: DemoScene = DemoScene.MILD
         private set
 
     fun generateRandom(ctx: Context): String {
         val scene = DemoScene.entries.filter { it.prior.qualityIssue < 0.5f }.random()
         lastScene = scene
-        val f = File(photoDir(ctx), "demo_${scene.id}.jpg")
+        val f = File(photoDir(ctx), "rain_v2_${scene.id}.jpg")
         if (!f.exists() || f.length() <= 1024) render(scene, f)
         return f.absolutePath
     }
@@ -128,114 +128,121 @@ object DemoPhotoFactory {
         val c = Canvas(bmp)
         val rnd = Random(scene.id.hashCode().toLong())
 
+        // 阴雨 / 晴朗天空背景
+        val skyColors = when (scene) {
+            DemoScene.CLEAN -> intArrayOf(Color.parseColor("#6BA8C7"), Color.parseColor("#C2DCE6"))
+            DemoScene.NIGHT -> intArrayOf(Color.parseColor("#0A1016"), Color.parseColor("#18222C"))
+            else -> intArrayOf(Color.parseColor("#4C5D68"), Color.parseColor("#7D8E98"))
+        }
         val skyPaint = Paint().apply {
-            shader = LinearGradient(
-                0f, 0f, 0f, h * 0.32f,
-                intArrayOf(Color.parseColor("#8CA6B0"), Color.parseColor("#B8C6C8")),
-                null, Shader.TileMode.CLAMP
-            )
+            shader = LinearGradient(0f, 0f, 0f, h * 0.30f, skyColors, null, Shader.TileMode.CLAMP)
         }
-        c.drawRect(0f, 0f, w.toFloat(), h * 0.34f, skyPaint)
+        c.drawRect(0f, 0f, w.toFloat(), h * 0.30f, skyPaint)
 
-        val baseColors = when (scene) {
-            DemoScene.HEAVY -> intArrayOf(Color.parseColor("#161A18"), Color.parseColor("#2A2F2B"))
-            DemoScene.MODERATE -> intArrayOf(Color.parseColor("#3F5A2A"), Color.parseColor("#5C7A3C"))
-            DemoScene.MILD -> intArrayOf(Color.parseColor("#6E6A4C"), Color.parseColor("#8A8258"))
-            DemoScene.CLEAN -> intArrayOf(Color.parseColor("#3E6E7C"), Color.parseColor("#5F93A0"))
+        // 校园路沿绿植带
+        val vergePaint = Paint().apply { color = Color.parseColor("#355238") }
+        c.drawRect(0f, h * 0.25f, w.toFloat(), h * 0.33f, vergePaint)
+
+        // 道路/步道底色（依据泥泞/积水/干爽变化）
+        val roadColors = when (scene) {
+            DemoScene.HEAVY -> intArrayOf(Color.parseColor("#4A3520"), Color.parseColor("#2B1F14"))
+            DemoScene.MODERATE -> intArrayOf(Color.parseColor("#6E5030"), Color.parseColor("#4E3B25"))
+            DemoScene.MILD -> intArrayOf(Color.parseColor("#68645B"), Color.parseColor("#54524D"))
+            DemoScene.CLEAN -> intArrayOf(Color.parseColor("#A7B2B8"), Color.parseColor("#8D99A0"))
             DemoScene.BLURRED -> intArrayOf(Color.parseColor("#6B7075"), Color.parseColor("#8C9296"))
-            DemoScene.SCREENSHOT -> intArrayOf(Color.parseColor("#2B3B44"), Color.parseColor("#43606E"))
-            DemoScene.NIGHT -> intArrayOf(Color.parseColor("#0E1418"), Color.parseColor("#1C2429"))
+            DemoScene.SCREENSHOT -> intArrayOf(Color.parseColor("#3B4952"), Color.parseColor("#526470"))
+            DemoScene.NIGHT -> intArrayOf(Color.parseColor("#11171D"), Color.parseColor("#1D2730"))
         }
-        val waterPaint = Paint().apply {
-            shader = LinearGradient(0f, h * 0.30f, 0f, h.toFloat(), baseColors, null, Shader.TileMode.CLAMP)
+        val roadPaint = Paint().apply {
+            shader = LinearGradient(0f, h * 0.32f, 0f, h.toFloat(), roadColors, null, Shader.TileMode.CLAMP)
         }
-        c.drawRect(0f, h * 0.30f, w.toFloat(), h.toFloat(), waterPaint)
+        c.drawRect(0f, h * 0.32f, w.toFloat(), h.toFloat(), roadPaint)
 
-        val ripple = Paint().apply {
+        // 步道透视边缘线
+        val edgePaint = Paint().apply {
+            color = Color.argb(120, 230, 234, 236)
+            strokeWidth = 10f
             style = Paint.Style.STROKE
-            strokeWidth = 3f
-            color = if (scene == DemoScene.HEAVY) Color.parseColor("#3A403A") else Color.parseColor("#FFFFFF")
-            alpha = 40
         }
-        for (i in 0 until 26) {
-            val y = h * 0.34f + i * (h * 0.024f)
-            val path = Path()
-            path.moveTo(0f, y)
-            var x = 0f
-            while (x < w) {
-                path.quadTo(x + 60f, y + sin((x + i * 40) / 90.0).toFloat() * 8f, x + 120f, y)
-                x += 120f
-            }
-            c.drawPath(path, ripple)
-        }
+        c.drawLine(w * 0.16f, h * 0.32f, w * 0.02f, h.toFloat(), edgePaint)
+        c.drawLine(w * 0.84f, h * 0.32f, w * 0.98f, h.toFloat(), edgePaint)
 
         when (scene) {
             DemoScene.HEAVY -> {
-                val pipe = Paint().apply { color = Color.parseColor("#4A4740") }
-                c.drawRect(w * 0.62f, h * 0.33f, w * 0.80f, h * 0.42f, pipe)
-                val flow = Paint().apply {
+                // 大面积黄褐色深积水 + 路边排水口 + 倒落树枝
+                val flood = Paint().apply {
                     shader = RadialGradient(
-                        w * 0.71f, h * 0.72f, w * 0.55f,
-                        intArrayOf(Color.parseColor("#0B0D0C"), Color.TRANSPARENT), null, Shader.TileMode.CLAMP
+                        w * 0.52f, h * 0.68f, w * 0.56f,
+                        intArrayOf(Color.parseColor("#7A5934"), Color.parseColor("#3B2B1A")),
+                        null, Shader.TileMode.CLAMP
                     )
+                    alpha = 235
                 }
-                c.drawCircle(w * 0.71f, h * 0.72f, w * 0.55f, flow)
-                val foam = Paint().apply { color = Color.parseColor("#D8DCD6"); alpha = 150 }
-                for (i in 0 until 60) {
+                c.drawOval(w * 0.04f, h * 0.40f, w * 0.96f, h * 0.92f, flood)
+                val branch = Paint().apply {
+                    color = Color.parseColor("#2A1D12"); strokeWidth = 26f; strokeCap = Paint.Cap.ROUND
+                }
+                c.drawLine(w * 0.12f, h * 0.48f, w * 0.78f, h * 0.62f, branch)
+                c.drawLine(w * 0.44f, h * 0.55f, w * 0.68f, h * 0.44f, branch)
+                val rain = Paint().apply { color = Color.argb(110, 220, 235, 245); strokeWidth = 3f }
+                for (i in 0 until 90) {
                     val x = rnd.nextFloat() * w
-                    val y = h * 0.40f + rnd.nextFloat() * h * 0.55f
-                    c.drawCircle(x, y, 6f + rnd.nextFloat() * 18f, foam)
+                    val y = rnd.nextFloat() * h
+                    c.drawLine(x, y, x - 14f, y + 48f, rain)
                 }
             }
             DemoScene.MODERATE -> {
-                val algae = Paint().apply { color = Color.parseColor("#7FA83B"); alpha = 200 }
-                for (i in 0 until 120) {
-                    val x = rnd.nextFloat() * w
-                    val y = h * 0.36f + rnd.nextFloat() * h * 0.6f
-                    c.drawOval(x, y, x + 40f + rnd.nextFloat() * 80f, y + 18f + rnd.nextFloat() * 30f, algae)
+                // 泥浆斑块 + 浑浊水洼 + 堵塞路边排水沟的落叶
+                val mud = Paint().apply { color = Color.parseColor("#7D562E"); alpha = 215 }
+                for (i in 0 until 65) {
+                    val x = w * 0.10f + rnd.nextFloat() * w * 0.75f
+                    val y = h * 0.38f + rnd.nextFloat() * h * 0.52f
+                    c.drawOval(x, y, x + 60f + rnd.nextFloat() * 110f, y + 26f + rnd.nextFloat() * 44f, mud)
                 }
-                val foam = Paint().apply { color = Color.WHITE; alpha = 190 }
+                val puddle = Paint().apply { color = Color.parseColor("#9FB8C4"); alpha = 140 }
+                c.drawOval(w * 0.20f, h * 0.52f, w * 0.82f, h * 0.76f, puddle)
+                val leaf = Paint().apply { color = Color.parseColor("#546B2F"); alpha = 220 }
                 for (i in 0 until 40) {
-                    val x = rnd.nextFloat() * w
-                    val y = h * 0.45f + rnd.nextFloat() * h * 0.45f
-                    c.drawCircle(x, y, 10f + rnd.nextFloat() * 26f, foam)
+                    val x = w * 0.70f + rnd.nextFloat() * w * 0.24f
+                    val y = h * 0.38f + rnd.nextFloat() * h * 0.50f
+                    c.drawOval(x, y, x + 22f, y + 12f, leaf)
                 }
             }
             DemoScene.MILD -> {
-                val colors = listOf("#D9D2C0", "#B0B7B0", "#8C7B63", "#E8E4D8")
-                for (i in 0 until 45) {
-                    val p = Paint().apply { color = Color.parseColor(colors[i % colors.size]); alpha = 220 }
+                // 局部浅水洼 + 少量落叶
+                val puddle = Paint().apply { color = Color.parseColor("#8FA9B8"); alpha = 150 }
+                c.drawOval(w * 0.24f, h * 0.56f, w * 0.68f, h * 0.70f, puddle)
+                val leaf = Paint().apply { color = Color.parseColor("#6D5A36"); alpha = 200 }
+                for (i in 0 until 28) {
                     val x = rnd.nextFloat() * w
-                    val y = h * 0.48f + rnd.nextFloat() * h * 0.4f
-                    c.save()
-                    c.rotate(rnd.nextFloat() * 90f, x, y)
-                    c.drawRect(x, y, x + 20f + rnd.nextFloat() * 60f, y + 10f + rnd.nextFloat() * 22f, p)
-                    c.restore()
+                    val y = h * 0.45f + rnd.nextFloat() * h * 0.45f
+                    c.drawRect(x, y, x + 24f, y + 12f, leaf)
                 }
             }
             DemoScene.CLEAN -> {
-                val glow = Paint().apply {
-                    shader = LinearGradient(
-                        0f, h * 0.32f, 0f, h * 0.75f,
-                        intArrayOf(Color.argb(120, 255, 255, 255), Color.TRANSPARENT), null, Shader.TileMode.CLAMP
-                    )
+                // 遮雨连廊顶棚与干爽平整路面
+                val roof = Paint().apply { color = Color.parseColor("#2B4856") }
+                c.drawRect(0f, 0f, w.toFloat(), h * 0.14f, roof)
+                val pillar = Paint().apply { color = Color.parseColor("#415B69") }
+                c.drawRect(w * 0.08f, h * 0.14f, w * 0.13f, h * 0.85f, pillar)
+                c.drawRect(w * 0.87f, h * 0.14f, w * 0.92f, h * 0.85f, pillar)
+                val tileLine = Paint().apply { color = Color.argb(60, 255, 255, 255); strokeWidth = 3f }
+                for (i in 1..10) {
+                    val y = h * 0.34f + i * (h * 0.06f)
+                    c.drawLine(w * 0.14f, y, w * 0.86f, y, tileLine)
                 }
-                c.drawRect(w * 0.3f, h * 0.32f, w * 0.6f, h * 0.75f, glow)
             }
             DemoScene.NIGHT -> {
                 val lamp = Paint().apply {
                     shader = RadialGradient(
-                        w * 0.3f, h * 0.25f, w * 0.5f,
+                        w * 0.3f, h * 0.22f, w * 0.55f,
                         intArrayOf(Color.argb(150, 255, 214, 140), Color.TRANSPARENT), null, Shader.TileMode.CLAMP
                     )
                 }
-                c.drawCircle(w * 0.3f, h * 0.25f, w * 0.5f, lamp)
+                c.drawCircle(w * 0.3f, h * 0.22f, w * 0.55f, lamp)
             }
             else -> Unit
         }
-
-        val bank = Paint().apply { color = Color.parseColor("#4A4A3E") }
-        c.drawRect(0f, h * 0.28f, w.toFloat(), h * 0.325f, bank)
 
         // 时间/位置水印（按场景坐标生成）
         val stamp = Paint().apply {
@@ -244,8 +251,8 @@ object DemoPhotoFactory {
             alpha = 210
             typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
         }
-        c.drawRect(40f, h - 150f, 640f, h - 40f, Paint().apply { color = Color.argb(120, 0, 0, 0) })
-        c.drawText("SewageTrace · demo capture", 60f, h - 100f, stamp)
+        c.drawRect(40f, h - 150f, 660f, h - 40f, Paint().apply { color = Color.argb(120, 0, 0, 0) })
+        c.drawText("UM RainPath · field capture", 60f, h - 100f, stamp)
         c.drawText(String.format(Locale.US, "%.4fN %.4fE", scene.lat, scene.lng), 60f, h - 56f, stamp)
 
         when (scene) {
@@ -277,31 +284,39 @@ object DemoPhotoFactory {
         bmp.recycle()
     }
 
-    /** 用于"送检报告 vs AI 结论"对照演示的实测值 */
+    /** 用于"路况现场指标 vs AI 视觉判定"对照演示的模拟实测值 */
     fun measuredSample(index: Int): List<Pair<String, String>> {
         val rnd = Random(index.toLong() * 7919)
         fun v(base: Double, spread: Double, digits: Int = 1) =
             String.format(Locale.US, "%.${digits}f", base + (rnd.nextDouble() - 0.5) * spread)
         return when {
             index >= 70 -> listOf(
-                "pH" to v(6.4, 1.2, 2), "COD" to v(180.0, 90.0, 0) + " mg/L",
-                "NH3-N" to v(28.0, 12.0) + " mg/L", "TP" to v(3.4, 1.6) + " mg/L",
-                "DO" to v(1.6, 1.0) + " mg/L"
+                "Rainfall" to v(34.0, 8.0, 1) + " mm/h",
+                "Standing water" to v(16.0, 5.0, 0) + " cm",
+                "Mud coverage" to v(82.0, 12.0, 0) + "%",
+                "Drainage flow" to "Blocked",
+                "Passability" to "Impassable · detour"
             )
             index >= 50 -> listOf(
-                "pH" to v(6.9, 1.0, 2), "COD" to v(96.0, 40.0, 0) + " mg/L",
-                "NH3-N" to v(12.0, 6.0) + " mg/L", "TP" to v(1.8, 0.8) + " mg/L",
-                "DO" to v(3.2, 1.2) + " mg/L"
+                "Rainfall" to v(15.0, 5.0, 1) + " mm/h",
+                "Standing water" to v(7.5, 3.0, 1) + " cm",
+                "Mud coverage" to v(58.0, 14.0, 0) + "%",
+                "Drainage flow" to "Slow runoff",
+                "Passability" to "Difficult · use covered walk"
             )
             index >= 30 -> listOf(
-                "pH" to v(7.2, 0.8, 2), "COD" to v(48.0, 20.0, 0) + " mg/L",
-                "NH3-N" to v(5.0, 3.0) + " mg/L", "TP" to v(0.9, 0.5) + " mg/L",
-                "DO" to v(4.8, 1.4) + " mg/L"
+                "Rainfall" to v(6.0, 3.0, 1) + " mm/h",
+                "Standing water" to v(2.5, 1.5, 1) + " cm",
+                "Mud coverage" to v(28.0, 10.0, 0) + "%",
+                "Drainage flow" to "Partial leaves",
+                "Passability" to "Caution · slippery"
             )
             else -> listOf(
-                "pH" to v(7.4, 0.4, 2), "COD" to v(14.0, 8.0, 0) + " mg/L",
-                "NH3-N" to v(0.6, 0.4) + " mg/L", "TP" to v(0.12, 0.08, 2) + " mg/L",
-                "DO" to v(7.6, 1.2) + " mg/L"
+                "Rainfall" to v(0.5, 0.5, 1) + " mm/h",
+                "Standing water" to "0 cm",
+                "Mud coverage" to "< 5%",
+                "Drainage flow" to "Clear",
+                "Passability" to "Convenient & dry"
             )
         }
     }

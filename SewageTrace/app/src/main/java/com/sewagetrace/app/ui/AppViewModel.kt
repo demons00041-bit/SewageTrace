@@ -719,16 +719,16 @@ class AppViewModel : ViewModel() {
     val cloudEngineName: String get() = Settings.MODEL
 
     /** 本机引擎显示名 */
-    val localEngineName: String get() = "rule-engine-1.1.0"
+    val localEngineName: String get() = "rain-rule-2.0.0"
 
     /** 应用版本名（从 PackageManager 动态读取，与 build.gradle.kts 保持一致） */
     val appVersionName: String
         get() = runCatching {
             val ctx = AppContextHolder.ctx
             ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
-        }.getOrNull().orEmpty().ifBlank { "1.2-demo" }
+        }.getOrNull().orEmpty().ifBlank { "2.0-demo" }
 
     /** 关于页技术栈一行 */
-    val engineLine: String get() = "SewageTrace $appVersionName · " + Settings.MODEL + " / rule-engine-1.1.0"
+    val engineLine: String get() = "UM RainPath $appVersionName · " + Settings.MODEL + " / rain-rule-2.0.0"
 
 }
