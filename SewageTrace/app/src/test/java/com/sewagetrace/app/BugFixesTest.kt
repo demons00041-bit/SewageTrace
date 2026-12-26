@@ -174,4 +174,21 @@ class BugFixesTest {
         val external = GoogleAuthHelper.validateGoogleAccount("someone@gmail.com", "External", "tok")
         assertEquals(GoogleSignInResult.RejectedDomain("someone@gmail.com"), external)
     }
+
+    @Test fun passabilityModels_parseCodesAndPersistUserCustomizations() {
+        assertEquals("P4", SeverityLevel.R4.code)
+        assertEquals("P0", SeverityLevel.R0.code)
+        assertEquals(SeverityLevel.R3, SeverityLevel.parseCode("P3"))
+        assertEquals(SeverityLevel.R2, SeverityLevel.parseCode("r2"))
+        assertNull(SeverityLevel.parseCode("X9"))
+
+        val customized = com.sewagetrace.app.model.User(
+            id = "u-custom", nickname = "Zimao", phone = "24216617", city = "Kuala Lumpur",
+            realName = true, anonymous = false, createdAt = 200L, isDemoUser = false,
+            studentEmail = "24216617@siswa.um.edu.my", passwordHash = "hash",
+            avatarPath = "/files/avatars/u-custom.jpg", avatarPreset = "umbrella",
+            campusZone = "KK12", routePreference = "avoid_mud"
+        )
+        assertEquals(customized, customized.toEntity().toModel())
+    }
 }
