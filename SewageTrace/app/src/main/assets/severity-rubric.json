@@ -1,138 +1,138 @@
 {
-  "schemaVersion": 1,
-  "rubricVersion": "1.0.0",
-  "generatedAt": "2026-10-15",
-  "disclaimer": "污染指数是本 App 内部的视觉评分，与 GB 3838 / GB 18918 / GB 8978 等标准的任何限值都没有换算关系，不得表述为“超标X倍”。等级只是线索提示，不构成检测结论。",
+  "schemaVersion": 2,
+  "rubricVersion": "2.0.0",
+  "generatedAt": "2026-12-26",
+  "disclaimer": "通行阻碍指数（0–100）是 UM RainPath 内部视觉与气象融合评分，仅供马来亚大学校园雨天通行参考，不构成官方气象预警或交通管制结论。",
   "maxScore": 100,
   "dimensions": [
     {
       "id": "colorTurbidity",
-      "name": "颜色与浊度",
+      "name": "泥泞与积水面积",
       "weight": 25,
-      "hint": "明显发黑 / 发绿 / 发黄 / 乳白；可透视度下降；水面出现明显色带",
-      "positiveSignals": ["水体发黑发绿", "呈乳白色或灰白色", "出现黄褐色色带", "水底完全不可见", "表面有明显油彩光泽"]
+      "hint": "路面发暗积水、红褐色泥浆冲刷、浑浊水洼覆盖步行道",
+      "positiveSignals": ["深色积水淹没路面", "黄褐色泥泞滑道", "浑浊水洼难以落脚"]
     },
     {
       "id": "floatables",
-      "name": "漂浮物与垃圾",
+      "name": "断枝与杂物阻挡",
       "weight": 20,
-      "hint": "塑料、生活垃圾、成片垃圾带、油性漂浮物",
-      "positiveSignals": ["塑料瓶袋漂浮", "成片生活垃圾", "水面聚集成絮状物", "岸边堆有倾倒垃圾"]
+      "hint": "倒伏树枝、冲刷碎石、堆积落叶堵塞步道或雨水篦子",
+      "positiveSignals": ["折断树枝横亘路面", "落叶杂物堵住排水口", "碎石冲刷堆积"]
     },
     {
       "id": "foamOil",
-      "name": "泡沫与油膜",
+      "name": "积水径流与打滑反光",
       "weight": 15,
-      "hint": "持久不破的泡沫、彩色油膜、乳化带",
-      "positiveSignals": ["持久不破的白色泡沫", "彩色油膜反光", "水面乳化浑浊带"]
+      "hint": "坡面持续流水径流、路面湿滑强反光或油膜",
+      "positiveSignals": ["斜坡持续泥水径流", "积水强反光看不清路沿", "湿滑油膜"]
     },
     {
       "id": "waterBodyState",
-      "name": "水体与岸边状态",
+      "name": "步道边缘与排水口状态",
       "weight": 20,
-      "hint": "黑臭、底泥上浮、排污管或暗管痕迹、死鱼与动物异常、岸边污迹与冲刷痕",
-      "positiveSignals": ["可见排污管/暗管口", "底泥上浮成团", "岸边有冲刷污迹", "发现死鱼"]
+      "hint": "路肩松软泥泞、排水沟溢流、低洼淹没路沿",
+      "positiveSignals": ["排水口溢流倒灌", "土路路肩塌陷泥泞", "积水没过路缘石"]
     },
     {
       "id": "eutrophication",
-      "name": "富营养化",
+      "name": "湿滑青苔与落叶",
       "weight": 10,
-      "hint": "藻华 / 水华、水面绿色絮状物、蓝藻聚集",
-      "positiveSignals": ["水面覆盖绿色藻膜", "蓝绿色絮状漂浮", "大面积水华"]
+      "hint": "常年阴湿路段的绿色青苔斑块与湿润落叶层",
+      "positiveSignals": ["大片绿色湿滑青苔", "台阶与斜坡积满湿落叶"]
     },
     {
       "id": "captureQuality",
       "name": "参考尺度与拍摄质量",
       "weight": 10,
-      "hint": "仅用于可信度折减：无参照物、距离过远、强反光、夜间、疑似屏幕翻拍",
-      "penaltySignals": ["无岸边或物体参照", "距离过远", "强反光", "夜间拍摄", "疑似屏幕翻拍"]
+      "hint": "仅用于可信度折减：失焦模糊、强反光、夜间无灯、疑似屏幕翻拍",
+      "penaltySignals": ["无路缘或地标参照", "画面失焦模糊", "夜间光线过暗", "疑似屏幕翻拍"]
     }
   ],
   "levels": [
     {
-      "code": "R4",
+      "code": "P4",
       "minScore": 70,
-      "name": "重度污染迹象",
-      "shortName": "重度",
+      "name": "严重受阻 / 不可通行",
+      "shortName": "受阻",
       "color": "#DC2626",
-      "explanation": "可能存在明显排污行为（含疑似工业废水或暗管排放），建议立即上报并注意人身安全。",
+      "explanation": "深积水、重度泥泞或倒树阻断，强烈建议绕行并优先通知校内应急。",
       "autoReport": true,
-      "safetyTip": "请勿靠近排污口、勿徒手接触水体；疑似工业偷排请立即拨打 12369。"
+      "safetyTip": "切勿涉水通行；遇倒树或危险内涝请立即致电 UM Security (03-7967-7070)。"
     },
     {
-      "code": "R3",
+      "code": "P3",
       "minScore": 50,
-      "name": "中度污染迹象",
-      "shortName": "中度",
+      "name": "积水难行 / 明显受阻",
+      "shortName": "积水",
       "color": "#F97316",
-      "explanation": "水体感官性状显著异常，建议上报由专业机构核实。",
+      "explanation": "明显水洼、红泥湿滑或排水受阻，建议改走遮雨连廊。",
       "autoReport": true,
-      "safetyTip": "建议在安全距离外拍摄，避免涉水。"
+      "safetyTip": "点击地图「避泥路线」规划有顶遮雨连廊绕行。"
     },
     {
-      "code": "R2",
+      "code": "P2",
       "minScore": 30,
-      "name": "轻度污染迹象",
-      "shortName": "轻度",
+      "name": "泥泞谨慎",
+      "shortName": "泥泞",
       "color": "#EAB308",
-      "explanation": "存在可见异常，可上报，并建议预约线下送检确认。",
+      "explanation": "局部浅水洼或湿滑泥泞，通行需注意防滑与减速。",
       "autoReport": true,
-      "safetyTip": "如需确认污染类型，可在地图页预约水质检测。"
+      "safetyTip": "尽量靠硬化路面一侧行走并避开堵塞的排水口。"
     },
     {
-      "code": "R1",
+      "code": "P1",
       "minScore": 15,
-      "name": "轻微异常",
-      "shortName": "轻微",
+      "name": "轻度湿滑",
+      "shortName": "湿滑",
       "color": "#84CC16",
-      "explanation": "不足以判断是否污染，建议更换角度或靠近岸边重拍。",
+      "explanation": "路面潮湿但无明显积水或深泥，基本方便通行。",
       "autoReport": false,
-      "safetyTip": "重拍时请让画面包含岸边参照物。"
+      "safetyTip": "雨后台阶与瓷砖路面仍需注意鞋底防滑。"
     },
     {
-      "code": "R0",
+      "code": "P0",
       "minScore": 0,
-      "name": "未见明显污染",
-      "shortName": "正常",
+      "name": "干燥畅通",
+      "shortName": "畅通",
       "color": "#22C55E",
-      "explanation": "仅代表该画面未见异常，不代表水体达标。",
+      "explanation": "路面干爽整洁或全程有顶遮雨连廊覆盖，方便通行。",
       "autoReport": false,
-      "safetyTip": "盲区：透明、无色但含毒性或病原体的污染无法通过外观识别。"
+      "safetyTip": "热带雷阵雨变化快，出行前可查看未来 1–3 小时短临预报。"
     }
   ],
   "confidence": {
-    "high": { "label": "高", "description": "光线充足、有岸边参照物、水体清晰可辨" },
-    "medium": { "label": "中", "description": "有一定参照物，但存在反光或距离偏远的干扰" },
-    "low": { "label": "低", "description": "画面信息不足或存在拍摄干扰，结论仅供参考" }
+    "high": { "label": "高", "description": "光线充足、路面清晰、含路缘或排水口参照" },
+    "medium": { "label": "中", "description": "可用，但存在雨雾反光或距离限制" },
+    "low": { "label": "低", "description": "画面模糊、过暗或受遮挡，结论仅供参考" }
   },
   "suspectedTypes": [
-    { "id": "domestic", "name": "生活污水直排" },
-    { "id": "industrial", "name": "工业废水" },
-    { "id": "livestock", "name": "养殖废水" },
-    { "id": "blackodorous", "name": "黑臭 / 发绿水体" },
-    { "id": "dumping", "name": "垃圾倾倒" },
-    { "id": "construction", "name": "施工泥浆水" },
-    { "id": "oil", "name": "油污漂浮" },
-    { "id": "unknown", "name": "不明" }
+    { "id": "domestic", "name": "路面浅积水 / 排水不畅" },
+    { "id": "industrial", "name": "暴雨内涝 / 深水漫道" },
+    { "id": "livestock", "name": "泥泞小径 / 红泥冲刷" },
+    { "id": "blackodorous", "name": "湿滑青苔与落叶" },
+    { "id": "dumping", "name": "排水口堵塞 / 折断树枝" },
+    { "id": "construction", "name": "施工泥浆与碎石冲刷" },
+    { "id": "oil", "name": "路面湿滑反光 / 油膜" },
+    { "id": "unknown", "name": "不明路况隐患" }
   ],
   "reportRules": {
-    "minLevelForAutoReport": "R2",
+    "minLevelForAutoReport": "P2",
     "minConfidenceForAutoReport": "medium",
     "maxGeoPrecisionMeters": 50,
     "requireRealName": true,
-    "description": "只有等级≥R2、置信度≥中、已实名、定位精度≤50米且用户开启自动上报时，才自动上报政府部门。"
+    "description": "只有有效等级≥P2、置信度≥中、且用户开启自动上报时，才自动生成校内维护工单并实时影响周边路段通行度预测。"
   },
   "escalation": {
-    "radiusMeters": 1000,
+    "radiusMeters": 300,
     "windowHours": 72,
     "distinctUserThreshold": 3,
-    "description": "同一水体 1 公里内 72 小时内被 3 位不同用户独立报告，工单自动提级。"
+    "description": "UM 校内 300 米内 72 小时有 3 位不同师生独立上报，工单自动提级并抄送外部市政防涝协办。"
   },
   "rankRules": {
     "dailyCountLimit": 5,
-    "dedupRadiusMeters": 1000,
+    "dedupRadiusMeters": 200,
     "dedupWindowHours": 24,
     "minActiveUsersForCityBoard": 5,
-    "description": "同一水体 1 公里内 24 小时重复上报只计 1 条；单用户每日计入上限 5 条；活跃用户少于 5 人的城市榜隐藏。"
+    "description": "同一路段 24 小时重复上报只计 1 条；单用户每日有效上报上限 5 条；活跃用户少于 5 人时隐藏片区榜以保护隐私。"
   }
 }

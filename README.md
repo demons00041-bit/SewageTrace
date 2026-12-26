@@ -1,11 +1,11 @@
-# UM 雨季校园通行助手（项目需求变更与技术说明 · 初版）
+# UM RainPath（马大雨行）— UM 雨季校园道路通行预测与互助应用
 
-面向 **Universiti Malaya（UM）** 校园热带强降雨场景的 Android 移动应用（WIA2007 Mobile Application Development 课程项目）。
+面向 **Universiti Malaya（UM）** 校园热带强降雨场景的 Android 移动应用（WIA2007 Mobile Application Development 课程项目，当前版本 **`v2.0-demo` / `versionCode 4`**）。
 
-本应用综合**实时与短临天气状况、校园历史泥泞/积水上报记录及现场视觉识别结果**，动态评估并预测 UM 校园内各主要路段与区域的通行便利度（方便通行 / 谨慎通行 / 不便通行），在 2D/3D 校园矢量地图上直观呈现风险热点、遮雨连廊与避泥绕行建议，同时支持师生上报路况隐患、跟踪校内维护排障进度，并提供用户头像等个性化定制功能。
+本应用综合**实时与短临天气状况（Open-Meteo + 离线情景模拟）、校园历史泥泞/积水上报记录及现场视觉识别结果**，动态评估并预测 UM 校园内 10 条核心步行与通勤路段的通行便利度（方便通行 / 谨慎通行 / 不便通行），在 2D/3D 校园矢量地图上直观呈现 P0–P4 路段热力线、遮雨连廊与避泥绕行路线，同时支持师生上报路况隐患、跟踪校内排障进度，并提供自定义用户头像、常驻校片区与雨天出行偏好设置。
 
-> **文档状态与声明**：本 README 为项目主题由「SDG 6 污水治理（原 SewageTrace v1.2）」演进至「SDG 13 UM 雨季道路通行预测」后的**正式需求与架构变更说明初版**。当前代码仓库（`SewageTrace/`）与示例截图（`screenshots/`）仍处于 v1.2 架构基线阶段，后续将严格依据本文档规划的演进路径分阶段完成业务重构与界面更新。  
-> **使用免责声明**：本应用为校园气候适应与出行辅助演示系统，不构成官方气象预警、交通管制或法定检测结论。极端强降雨、雷暴、深积水或倒树等场景下，请以现场实际状况及马来亚大学官方安全通告为准。
+> **文档状态与声明**：本应用已完成由「SDG 6 污水治理（原 SewageTrace v1.2）」至「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.0）**」的全量业务重构与验证（36 项 JVM 单元测试通过、中英双语 721 条文案 1:1 对齐、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.sewagetrace.app`、工程目录保留 `SewageTrace/`。  
+> **使用免责声明**：本应用为校园气候适应与出行辅助演示系统，不构成官方气象预警、交通管制或法定检测结论。极端强降雨、雷暴、深积水或倒树等场景下，请以现场实际状况及马来亚大学官方安全通告（校安 24h 热线 `03-7967-7070`）为准。
 
 ---
 
@@ -52,12 +52,12 @@
 | **3. 退场与清理** | 线下水质检测实验室送检预约（`Booking`）、污水处理厂与水质自动监测站图层、国家污水排放标准说明页（`Standards`） | **下线移除**，原入口替换为雨天遮雨避险指引与校园应急联络信息 | 与雨季道路通行预测主题无直接关联，移除可保证产品聚焦度与界面简洁性 |
 | **4. 增量新增** | ① **天气驱动通行度预测引擎**：接入实时/短临降雨预报与离线雨量情景模拟；<br>② **方便/不便通行区域可视化与避泥路线建议**：地图叠加遮雨连廊、避雨点、校巴站及推荐绕行指引；<br>③ **用户个性化自定义能力**：支持自定义用户头像、校园常驻区与雨天出行偏好设置 | **新增独立服务层（天气/预测）、扩展 Room 用户表字段及个人中心交互** | 补齐“依据天气预测通行便利度”的核心产品闭环，并提升校园用户的个性化使用体验 |
 
-### 2.3 分阶段实施路线
+### 2.3 分阶段实施路线与完成状态
 
-- **Phase 1（当前阶段）**：完成正式需求与架构变更说明（本 README 初版），锁定五大功能模块、数据模型扩展字段与接口契约。
-- **Phase 2（数据与预测层）**：引入天气服务与道路通行度预测引擎，升级 Room Schema（新增用户头像与偏好字段），更新 UM 校园路段/遮雨连廊配置与 P0–P4 模型。
-- **Phase 3（交互与视觉层）**：更新地图预测视图、路况拍照识别提示、个人头像裁剪与出行偏好设置，同步中英双语资源。
-- **Phase 4（验证与交付）**：补充新模块单元测试、采集 UM 校园雨天实拍样本评估识别与预测表现、开展 UM 师生可用性测试并更新全套界面截图与开发文档。
+- **Phase 1（✅ 已完成）**：完成正式需求与架构变更说明（PR #6），锁定五大功能模块、数据模型扩展字段与接口契约。
+- **Phase 2（✅ 已完成）**：引入 `WeatherService`（Open-Meteo 实时天气 + 晴/小/中/暴雨情景模拟）与 `PassabilityEngine`（10 条 UM 路段融合预测 + Dijkstra 避泥/遮雨路线引擎），升级 Room Schema 至 v3（新增 `avatarPath`、`avatarPreset`、`campusZone`、`routePreference`），迁移 UM 校园设施与 AI 识别引擎至 P0–P4 体系。
+- **Phase 3（✅ 已完成）**：品牌重命名为 **UM RainPath / 马大雨行**，默认首页切至路况预测地图，上线天气预测条、P0–P4 路段线图层、避泥路线规划弹窗、UM 雨天避险与应急指南、自定义用户头像（相册/拍照/6 款预设/重置）与出行偏好，完成 721 条中英双语资源 1:1 对齐。
+- **Phase 4（进行中）**：已完成 36 项 JVM 单元测试与 Debug APK 构建验证；后续结合真机雨天实地采样更新演示截图并完善课程结题报告。
 
 ---
 
@@ -177,7 +177,7 @@ node test/forward.test.js # 运行 12 项假上游自测（不消耗真实额度
 ```bash
 git clone <本仓库地址>
 cd SewageTrace
-./gradlew :app:testDebugUnitTest   # 运行单元测试（当前基线 29 项）
+./gradlew :app:testDebugUnitTest   # 运行单元测试（36 项全部通过）
 ./gradlew :app:assembleDebug       # macOS / Linux 构建 Debug APK
 gradlew.bat :app:assembleDebug     # Windows 构建 Debug APK
 ```
@@ -200,20 +200,20 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 
 ```text
 .
-├─ README.md                 项目需求变更与技术总览（本文档）
-├─ CHANGELOG.md              版本历史记录（v1.0–v1.2 基线）
-├─ SewageTrace/              Android 工程（Kotlin + Jetpack Compose Material 3，暂保留原目录名以保证构建连续性）
+├─ README.md                 UM RainPath 项目需求变更与技术总览（本文档）
+├─ CHANGELOG.md              版本历史记录（v1.0–v2.0）
+├─ SewageTrace/              Android 工程（Kotlin + Jetpack Compose Material 3，保留原目录名与包名 com.sewagetrace.app）
 │  ├─ README.md              工程构建细节、云端接口硬约束与排错指南
 │  ├─ app/src/main/java/com/sewagetrace/app/
-│  │  ├─ ai/                 离线规则引擎 / DeepSeek 云端视觉 / 相机与相册采集
-│  │  ├─ data/               数据仓库、上报流、工单状态机、校园围栏、定位与 Google 登录封装（规划新增天气与预测服务）
-│  │  ├─ data/db/            Room 本地数据库与映射层（规划扩展用户头像与出行偏好字段）
-│  │  ├─ model/              领域模型与等级枚举（规划由 R0–R4 迁移至 P0–P4）
-│  │  └─ ui/                 4 个主 Tab 与详情页面
-│  ├─ app/src/main/assets/   校园点位、评分规则与工单流程 JSON 配置
-│  └─ app/src/main/res/      英 / 中双语资源（基线各 651 条，严格 1:1 对齐）
+│  │  ├─ ai/                 离线雨天路况规则引擎（rain-rule-2.0.0）/ DeepSeek 云端视觉 / 相机与相册采集 / 演示场景合成
+│  │  ├─ data/               WeatherService / PassabilityEngine / AvatarStore / DemoRepo / ReportFlow / TicketService / Campus / GoogleAuthHelper
+│  │  ├─ data/db/            Room v3 本地数据库与映射层（含用户头像、校园常驻区与出行偏好字段）
+│  │  ├─ model/              领域模型、P0–P4 通行等级、天气快照与路段预测模型
+│  │  └─ ui/                 4 个主 Tab（默认首页：路况预测地图）与详情/避险指南页面
+│  ├─ app/src/main/assets/   UM 校园设施、P0–P4 评分规则与清障流程 JSON 配置
+│  └─ app/src/main/res/      英 / 中双语资源（各 721 条，严格 1:1 对齐）
 ├─ gateway/                  零依赖 Node.js DeepSeek 反代网关及自测脚本
-└─ screenshots/              v1.1–v1.2 基线流程截图（待雨季通行界面重构完成后更新）
+└─ screenshots/              历史版本流程截图（待补拍 v2.0 实机截图）
 ```
 
 ---
