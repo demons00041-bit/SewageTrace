@@ -1,5 +1,6 @@
 package com.sewagetrace.app
 
+import com.sewagetrace.app.data.AvatarStore
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.EvidenceNote
 import com.sewagetrace.app.data.FallbackNotice
@@ -190,5 +191,34 @@ class BugFixesTest {
             campusZone = "KK12", routePreference = "avoid_mud"
         )
         assertEquals(customized, customized.toEntity().toModel())
+    }
+
+    @Test fun avatarStoreAndProfileCustomizations_workAndPropagateToUser() {
+        assertEquals(6, AvatarStore.presets.size)
+        assertEquals(6, AvatarStore.presets.map { it.id }.distinct().size)
+        assertNotNull(AvatarStore.presetById("umbrella"))
+        assertNotNull(AvatarStore.presetById("compass"))
+        assertNull(AvatarStore.presetById("nonexistent"))
+
+        val base = com.sewagetrace.app.model.User(
+            id = "u-av", nickname = "Commuter", phone = "24216617", city = "Kuala Lumpur",
+            realName = true, anonymous = false, createdAt = 500L, isDemoUser = false,
+            studentEmail = "24216617@siswa.um.edu.my"
+        )
+        DemoRepo.users.loadSilently(listOf(base))
+        val updated = base.copy(
+            nickname = "Xu Zimao",
+            avatarPath = "/data/avatars/avatar_u-av.jpg",
+            avatarPreset = "",
+            campusZone = "SCIENCE",
+            routePreference = "avoid_mud"
+        )
+        DemoRepo.updateUser(updated)
+        val stored = DemoRepo.users.single()
+        assertEquals("Xu Zimao", stored.nickname)
+        assertEquals("/data/avatars/avatar_u-av.jpg", stored.avatarPath)
+        assertEquals("SCIENCE", stored.campusZone)
+        assertEquals("avoid_mud", stored.routePreference)
+        assertEquals(stored, stored.toEntity().toModel())
     }
 }

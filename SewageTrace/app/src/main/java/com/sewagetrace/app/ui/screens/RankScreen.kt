@@ -45,6 +45,7 @@ import com.sewagetrace.app.ui.components.CardBox
 import com.sewagetrace.app.ui.components.ProgressBar
 import com.sewagetrace.app.ui.components.SectionTitle
 import com.sewagetrace.app.ui.components.StatPill
+import com.sewagetrace.app.ui.components.UserAvatar
 import com.sewagetrace.app.ui.theme.Water300
 import com.sewagetrace.app.ui.theme.Water700
 
@@ -69,12 +70,12 @@ fun RankScreen(vm: AppViewModel) {
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.weight(1f)
             )
-            Box(
-                Modifier.size(30.dp).clip(CircleShape).background(Water700.copy(alpha = 0.2f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text((vm.user?.nickname ?: "?").take(1), fontSize = 13.sp, color = Water300)
-            }
+            UserAvatar(
+                nickname = vm.user?.nickname ?: "?",
+                avatarPath = vm.user?.avatarPath.orEmpty(),
+                avatarPreset = vm.user?.avatarPreset.orEmpty(),
+                sizeDp = 34
+            )
         }
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -206,6 +207,13 @@ private fun LeaderItem(r: LeaderRow, onClick: () -> Unit) {
                     color = medal ?: MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+            Spacer(Modifier.width(8.dp))
+            UserAvatar(
+                nickname = r.displayName,
+                avatarPath = r.avatarPath,
+                avatarPreset = r.avatarPreset,
+                sizeDp = 36
+            )
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

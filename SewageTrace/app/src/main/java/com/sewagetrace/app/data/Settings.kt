@@ -64,6 +64,11 @@ object Settings {
         get() = prefs.getBoolean("use_real_gps", false)
         set(v) = prefs.edit().putBoolean("use_real_gps", v).apply()
 
+    /** 强降雨道路泥泞预警开关 */
+    var heavyRainAlert: Boolean
+        get() = prefs.getBoolean("heavy_rain_alert", true)
+        set(v) = prefs.edit().putBoolean("heavy_rain_alert", v).apply()
+
     // ---------------------------------------------------------------- 识别引擎
     var aiMode: String
         get() = prefs.getString("ai_mode", AI_AUTO)!!

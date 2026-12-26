@@ -152,6 +152,39 @@ class AppViewModel : ViewModel() {
         tick++
     }
 
+    fun updateUserAvatar(path: String, preset: String) {
+        val u = user ?: return
+        DemoRepo.updateUser(u.copy(avatarPath = path, avatarPreset = preset))
+        tick++
+    }
+
+    fun updateUserNickname(nickname: String) {
+        val clean = nickname.trim().take(24)
+        if (clean.isBlank()) return
+        val u = user ?: return
+        DemoRepo.updateUser(u.copy(nickname = clean))
+        tick++
+    }
+
+    fun updateUserCampusZone(zoneId: String) {
+        val u = user ?: return
+        val zone = CampusZone.byId(zoneId)
+        DemoRepo.updateUser(u.copy(campusZone = zone.id))
+        routeFrom = zone
+        if (routeTo == zone) {
+            routeTo = if (zone == CampusZone.LIBRARY) CampusZone.SCIENCE else CampusZone.LIBRARY
+        }
+        tick++
+    }
+
+    fun updateUserRoutePreference(prefId: String) {
+        val u = user ?: return
+        val pref = RoutePreference.byId(prefId)
+        DemoRepo.updateUser(u.copy(routePreference = pref.id))
+        routePreferenceOverride = null
+        tick++
+    }
+
     private fun superLoadScene() {
         // 进入首页时按用户配置预选场景与默认出发校片区
         scene = user?.let { defaultSceneForCity(it.city) }
@@ -202,6 +235,16 @@ class AppViewModel : ViewModel() {
     /** 是否启用设备真实 GPS 定位 */
     var useRealGps by mutableStateOf(Settings.useRealGps)
         private set
+
+    /** 是否开启强降雨道路泥泞预警提醒 */
+    var heavyRainAlert by mutableStateOf(Settings.heavyRainAlert)
+        private set
+
+    fun updateHeavyRainAlert(v: Boolean) {
+        heavyRainAlert = v
+        Settings.heavyRainAlert = v
+        tick++
+    }
 
     fun updateAutoReport(v: Boolean) {
         autoReport = v

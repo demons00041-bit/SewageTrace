@@ -754,6 +754,7 @@ private fun WeatherForecastBanner(
     val passableCount = forecasts.count { it.isConvenient }
     val avoidCount = forecasts.count { it.isAvoidRecommended }
     val cautionCount = (forecasts.size - passableCount - avoidCount).coerceAtLeast(0)
+    val heavyAlertActive = vm.heavyRainAlert && w.condition == WeatherCondition.HEAVY_RAIN && avoidCount > 0
 
     Column(
         Modifier
@@ -761,7 +762,12 @@ private fun WeatherForecastBanner(
             .padding(start = 12.dp, end = 12.dp, top = 8.dp)
             .shadow(4.dp, RoundedCornerShape(16.dp))
             .clip(RoundedCornerShape(16.dp))
-            .background(FloatBg.copy(alpha = 0.96f))
+            .background(if (heavyAlertActive) Color(0xFFFEF2F2) else FloatBg.copy(alpha = 0.96f))
+            .border(
+                width = if (heavyAlertActive) 1.5.dp else 0.dp,
+                color = if (heavyAlertActive) Color(0xFFDC2626).copy(alpha = 0.7f) else Color.Transparent,
+                shape = RoundedCornerShape(16.dp)
+            )
             .padding(horizontal = 12.dp, vertical = 9.dp)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
