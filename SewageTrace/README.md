@@ -61,7 +61,7 @@ gradlew.bat :app:assembleDebug
 
 | Tab | 做什么 |
 |---|---|
-| **路况预测** Forecast（默认首页） | Open-Meteo 实时天气 + 晴/小/中/暴雨情景与 +1h/+3h 预测 + MapLibre 2D/3D 路段 P0–P4 彩色线 + 避泥/遮雨路线规划 + 避雨点/校巴站/维护单位 + 标记增删改查 |
+| **路况预测** Forecast（默认首页） | Open-Meteo 每 1 分钟实时天气自动同步 + 一键「⛈ 暴雨测试」与 +1h/+3h 预测 + MapLibre 2D/3D 真实 OSM 弯曲道路 P0–P4 彩色线 + 避泥/遮雨路线规划 + 避雨点/校巴站/维护单位 + 标记增删改查 |
 | **路况上报** Report | 拍照（真实相机/相册）或 UM 演示场景 → AI 识别泥泞/积水阻碍指数 + P0–P4 等级 + 人工确认 → 确认上报并实时联动路段预测 |
 | **社区** Community | UM 校园护航贡献榜（显示自定义头像）+ 我的清障工单进度 + 现场拍照复核 + 全校路况动态 |
 | **我的** Me | 自定义头像（相册/拍照/6 款校园预设/重置）、昵称、常驻校片区、雨天出行偏好、强降雨提醒、双语/AI 引擎/定位设置与 UM 雨天避险指南 |
@@ -95,7 +95,7 @@ gradlew.bat :app:assembleDebug
 工单分 8 个阶段，每阶段有权重，进度百分比 = 已完成阶段权重之和：
 
 ```
-已提交 → 工单池 → 已分派 → 现场核实 → 方案立项 → 施工治理 → 水质复测 → 验收关闭
+已上报 → 真实性校验 → 已分派 → 现场核查 → 排期处理 → 清淤排涝 → 通行复核 → 恢复畅通
 ```
 
 **进度由服务端计算，客户端只读**。正式版绝对不能允许客户端提交进度值，
@@ -112,7 +112,7 @@ SewageTrace/
 │  │  ├─ SewageTraceApp.kt          Application 入口，初始化仓库与设置
 │  │  ├─ MainActivity.kt            单 Activity，Compose 根
 │  │  │
-│  │  ├─ model/Models.kt            全部数据类 + R0–R4 枚举 + 工单阶段枚举
+│  │  ├─ model/Models.kt            全部数据类 + P0–P4 枚举 + 天气/路网/路线模型 + 工单阶段枚举
 │  │  │
 │  │  ├─ ai/                        识别引擎（这是最值得读的部分）
 │  │  │  ├─ OnDeviceClassifier.kt   本机规则引擎，纯 Kotlin 图像特征加权
@@ -122,8 +122,10 @@ SewageTrace/
 │  │  │  └─ DemoPhotoFactory.kt     Canvas 合成演示照片（演示场景用）
 │  │  │
 │  │  ├─ data/
-│  │  │  ├─ WeatherService.kt       Open-Meteo 实时/短临降水客户端 + 离线雨量情景模拟
-│  │  │  ├─ PassabilityEngine.kt    10 条 UM 校园路段融合通行度预测 + Dijkstra 避泥/遮雨路线推荐
+│  │  │  ├─ WeatherService.kt       Open-Meteo 每 1 分钟实时/短临降水客户端 + 暴雨演示情景
+│  │  │  ├─ OsmRoadService.kt       OpenStreetMap 实时步行路网路由客户端（routing.openstreetmap.de）
+│  │  │  ├─ UmOsmWaypoints.kt       10 条 UM 校园路段同源 OSM 真实弯曲折线（首帧与离线兜底）
+│  │  │  ├─ PassabilityEngine.kt    10 条 UM 校园路段三源融合通行度预测 + Dijkstra 避泥/遮雨路线推荐
 │  │  │  ├─ AvatarStore.kt          自定义用户头像居中裁切存储（256×256 JPEG）+ 6 款校园主题预设
 │  │  │  ├─ DemoRepo.kt             全局仓库（列表自动落库到 Room v3，见 data/db/）
 │  │  │  ├─ ReportFlow.kt           上报流程：置信度拦截、去重、日限
@@ -143,11 +145,11 @@ SewageTrace/
 │  │  ├─ values-zh/strings.xml      中文
 │  │  └─ ...
 │  └─ assets/
-│     ├─ agencies.json              机构数据（**虚构**）
-│     ├─ standards.json             水质标准引用
-│     ├─ severity-rubric.json       污染等级评分规则
-│     ├─ workflow.json              工单 8 阶段定义与权重
-│     └─ model-card.json            模型说明
+│     ├─ agencies.json              UM 校园避雨点、校巴站与维护单位（对齐 OSM 坐标）
+│     ├─ standards.json             历史参考文档（已由界面层 UM 雨天避险指南替代）
+│     ├─ severity-rubric.json       P0–P4 道路通行阻碍评分规则
+│     ├─ workflow.json              清障工单 8 阶段定义与权重
+│     └─ model-card.json            rain-rule-2.0.0 路况规则引擎说明
 └─ gateway/                         （在上一层）云端识别反代网关
 ```
 
@@ -210,7 +212,7 @@ APK 里只有 `st:` 令牌，真密钥在服务器上。网关代码在上一层
 
 ## 五、中英文
 
-两套资源，**key 必须一一对应（各 721 条，实测无缺失无重复）**：
+两套资源，**key 必须一一对应（各 728 条，实测无缺失无重复）**：
 
 ```
 res/values/strings.xml      English（默认）
