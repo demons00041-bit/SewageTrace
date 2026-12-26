@@ -15,10 +15,11 @@
 - 新增气象与路网领域模型：`WeatherCondition`、`ForecastHorizon`、`WeatherSnapshot`、`RoutePreference`、`CampusZone`、`CampusSegment`、`SegmentForecast`、`RouteRecommendation`。
 - 扩展 `User` / `UserEntity` 与 `LeaderRow` 字段，新增 `avatarPath`、`avatarPreset`、`campusZone`、`routePreference`，Room 数据库升级至 **version 3**。
 
-### 2. 天气驱动通行度预测与避泥/遮雨路线引擎
+### 2. 天气驱动通行度预测与真实 OSM 避泥/遮雨路网
 
-- 新增 `data/WeatherService.kt`：接入免 Key 公开气象接口 **Open-Meteo**（按 UM 主校区坐标 `3.1209, 101.6538` 拉取当前及未来 +1h / +3h 降雨量与概率），并提供「晴天 / 小雨 / 中雨 / 暴雨」离线情景模拟。
-- 新增 `data/PassabilityEngine.kt`：建模 10 条 UM 核心校园步行/通勤路段（含泥泞捷径与有顶遮雨连廊），按 `40% 天气降雨 + 35% 近 72h/320m 众包上报（时间衰减 + 多人印证加权）+ 25% 路段固有风险` 实时计算 P0–P4 通行阻碍指数（遮雨连廊降雨因子 0.30 折减），并实现基于 Dijkstra 的 `recommendRoute()` 避泥/遮雨路线规划。
+- 新增 `data/WeatherService.kt`：默认启用免 Key 公开气象接口 **Open-Meteo**（按 UM 主校区坐标 `3.1209, 101.6538` 拉取当前及未来 +1h / +3h 降雨量与概率），地图页每 **1 分钟自动同步**，同时在顶部提供一键 **「⛈ 暴雨测试」** 演示场景（方便晴天演示时展示泥泞/积水预警与遮雨绕行）。
+- 新增 `data/OsmRoadService.kt` 与 `data/UmOsmWaypoints.kt`：接入 OpenStreetMap 步行路网路由接口（`routing.openstreetmap.de` / `router.project-osrm.org`），全校 7 个区域对齐 OSM 实景坐标，10 条校园路段与推荐路线均沿真实弯曲道路多节点渲染（10–31 个拐点，离线同样贴合底图）。
+- 新增 `data/PassabilityEngine.kt`：按 `40% 天气降雨 + 35% 近 72h/320m 众包上报（时间衰减 + 多人印证加权）+ 25% 路段固有风险` 实时计算 P0–P4 通行阻碍指数（遮雨连廊降雨因子 0.30 折减），并实现基于 Dijkstra 的 `recommendRoute()` 避泥/遮雨路线规划。
 
 ### 3. UM 校园设施、演示路况与双引擎 AI 适配
 

@@ -736,8 +736,15 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
 
     <!-- Weather & Passability Forecast Bar -->
     <string name="weather_live">Live</string>
+    <string name="weather_live_auto">Live · 1m sync</string>
+    <string name="weather_syncing">Syncing…</string>
+    <string name="weather_offline_fallback">Offline · fallback</string>
     <string name="weather_sim">Sim</string>
-    <string name="weather_refresh">Live UM</string>
+    <string name="weather_test_badge">Test Scenario</string>
+    <string name="weather_test_heavy_btn">⛈ Heavy Rain Test</string>
+    <string name="weather_synced_at">Synced %1$s · auto 1m</string>
+    <string name="weather_test_heavy_hint">Heavy-rain demo active (live sync paused)</string>
+    <string name="weather_refresh">Live (1m)</string>
     <string name="weather_clear">Clear</string>
     <string name="weather_light">Light</string>
     <string name="weather_moderate">Moderate</string>

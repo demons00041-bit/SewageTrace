@@ -551,15 +551,22 @@ class AppViewModel : ViewModel() {
     }
 
     // ------------------------------------------------------------ 天气与通行度预测 / 避泥路线
-    var weather by mutableStateOf(WeatherService.simulated(WeatherCondition.MODERATE_RAIN))
+    /** 默认启用实时联网天气（每 1 分钟自动同步一次 Open-Meteo）；演示需要时可一键切到「暴雨测试」场景 */
+    var weather by mutableStateOf(WeatherService.simulated(WeatherCondition.CLEAR))
         private set
     var weatherLoading by mutableStateOf(false)
         private set
+    var weatherSyncedOnce by mutableStateOf(false)
+        private set
+    var weatherSyncFailed by mutableStateOf(false)
+        private set
+    var weatherLastSyncedTime by mutableStateOf("")
+        private set
     var selectedHorizon by mutableStateOf(ForecastHorizon.NOW)
         private set
-    var simCondition by mutableStateOf(WeatherCondition.MODERATE_RAIN)
+    var simCondition by mutableStateOf(WeatherCondition.HEAVY_RAIN)
         private set
-    var useSimulatedWeather by mutableStateOf(true)
+    var useSimulatedWeather by mutableStateOf(false)
         private set
     var showSegmentsOnMap by mutableStateOf(true)
     var routeFrom by mutableStateOf(CampusZone.FSKTM)
@@ -590,8 +597,26 @@ class AppViewModel : ViewModel() {
     fun selectWeatherScenario(condition: WeatherCondition) {
         useSimulatedWeather = true
         simCondition = condition
+        weatherSyncFailed = false
         weather = WeatherService.simulated(condition, selectedHorizon)
         tick++
+    }
+
+    /** 一键开关「暴雨演示测试场景」：开启时模拟 32mm/h 暴雨并暂停实时同步，再点切回实时联网 */
+    fun toggleHeavyRainTestScenario() {
+        if (useSimulatedWeather && simCondition == WeatherCondition.HEAVY_RAIN) {
+            enableLiveWeatherMode()
+        } else {
+            selectWeatherScenario(WeatherCondition.HEAVY_RAIN)
+        }
+    }
+
+    /** 切换回实时联网模式并立即同步一次 UM 最新天气 */
+    fun enableLiveWeatherMode() {
+        useSimulatedWeather = false
+        weatherSyncFailed = false
+        tick++
+        refreshLiveWeather(force = true)
     }
 
     fun selectHorizon(horizon: ForecastHorizon) {
@@ -600,23 +625,30 @@ class AppViewModel : ViewModel() {
             weather = WeatherService.simulated(simCondition, horizon)
             tick++
         } else {
-            refreshLiveWeather()
+            refreshLiveWeather(force = true)
         }
     }
 
-    fun refreshLiveWeather() {
+    fun refreshLiveWeather(force: Boolean = false) {
         if (weatherLoading) return
+        if (!force && useSimulatedWeather) return
         weatherLoading = true
         tick++
         val targetHorizon = selectedHorizon
         viewModelScope.launch {
             val live = withContext(Dispatchers.IO) { WeatherService.fetchLive(targetHorizon) }
-            if (live != null) {
-                useSimulatedWeather = false
-                weather = live
-            } else {
-                useSimulatedWeather = true
-                weather = WeatherService.simulated(simCondition, targetHorizon)
+            // 若请求返回前用户已主动切入测试场景，不要覆盖用户的测试状态
+            if (force || !useSimulatedWeather) {
+                if (live != null) {
+                    useSimulatedWeather = false
+                    weather = live
+                    weatherSyncedOnce = true
+                    weatherSyncFailed = false
+                    weatherLastSyncedTime = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault())
+                        .format(java.util.Date(live.updatedAt))
+                } else {
+                    weatherSyncFailed = true
+                }
             }
             weatherLoading = false
             tick++

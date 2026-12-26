@@ -740,8 +740,15 @@
 
     <!-- 天气与通行度预测条 -->
     <string name="weather_live">实时</string>
+    <string name="weather_live_auto">实时 · 1分钟同步</string>
+    <string name="weather_syncing">同步中…</string>
+    <string name="weather_offline_fallback">离线兜底</string>
     <string name="weather_sim">模拟</string>
-    <string name="weather_refresh">实时天气</string>
+    <string name="weather_test_badge">测试场景</string>
+    <string name="weather_test_heavy_btn">⛈ 暴雨测试</string>
+    <string name="weather_synced_at">%1$s 同步 · 每1分钟刷新</string>
+    <string name="weather_test_heavy_hint">已启用暴雨演示场景（暂停实时覆盖）</string>
+    <string name="weather_refresh">实时 (1m)</string>
     <string name="weather_clear">晴天</string>
     <string name="weather_light">小雨</string>
     <string name="weather_moderate">中雨</string>

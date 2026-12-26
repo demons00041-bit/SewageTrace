@@ -226,6 +226,16 @@ fun MapScreen(vm: AppViewModel) {
         vm.ensureLiveOsmRoads()
     }
 
+    // 实时联网模式：进入地图立即同步 UM 最新气象，并每隔 1 分钟自动刷新；切入测试场景时自动暂停覆盖
+    LaunchedEffect(vm.useSimulatedWeather, vm.selectedHorizon) {
+        if (!vm.useSimulatedWeather) {
+            while (true) {
+                vm.refreshLiveWeather()
+                kotlinx.coroutines.delay(60_000L)
+            }
+        }
+    }
+
     // ---- 数据 -> GeoJSON：每次数据变化只 setGeoJson，不重建图层 ----
     LaunchedEffect(
         styleReady, agencies, reports, forecasts, vm.showSegmentsOnMap,
@@ -760,7 +770,21 @@ private fun WeatherForecastBanner(
     val passableCount = forecasts.count { it.isConvenient }
     val avoidCount = forecasts.count { it.isAvoidRecommended }
     val cautionCount = (forecasts.size - passableCount - avoidCount).coerceAtLeast(0)
+    val isHeavyTestActive = vm.useSimulatedWeather && vm.simCondition == WeatherCondition.HEAVY_RAIN
     val heavyAlertActive = vm.heavyRainAlert && w.condition == WeatherCondition.HEAVY_RAIN && avoidCount > 0
+
+    val badgeText = when {
+        vm.useSimulatedWeather -> stringResource(R.string.weather_test_badge)
+        vm.weatherLoading && !vm.weatherSyncedOnce -> stringResource(R.string.weather_syncing)
+        vm.weatherSyncFailed && !w.isLive -> stringResource(R.string.weather_offline_fallback)
+        else -> stringResource(R.string.weather_live_auto)
+    }
+    val badgeColor = when {
+        isHeavyTestActive -> Color(0xFFDC2626)
+        vm.useSimulatedWeather -> Color(0xFFD97706)
+        vm.weatherSyncFailed && !w.isLive -> Color(0xFFD97706)
+        else -> Color(0xFF059669)
+    }
 
     Column(
         Modifier
@@ -791,21 +815,28 @@ private fun WeatherForecastBanner(
                     Box(
                         Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background((if (w.isLive) Color(0xFF10B981) else Water700).copy(alpha = 0.14f))
+                            .background(badgeColor.copy(alpha = 0.14f))
                             .padding(horizontal = 5.dp, vertical = 1.dp)
                     ) {
                         Text(
-                            stringResource(if (w.isLive) R.string.weather_live else R.string.weather_sim),
+                            badgeText,
                             fontSize = 9.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = if (w.isLive) Color(0xFF059669) else Water700
+                            color = badgeColor
                         )
                     }
                 }
+                val syncTail = when {
+                    isHeavyTestActive -> " · " + stringResource(R.string.weather_test_heavy_hint)
+                    !vm.useSimulatedWeather && vm.weatherLastSyncedTime.isNotBlank() ->
+                        " · " + stringResource(R.string.weather_synced_at, vm.weatherLastSyncedTime)
+                    else -> ""
+                }
                 Text(
-                    stringResource(R.string.weather_rain_rate, w.rainMmPerHour, w.rainProbabilityPct),
-                    fontSize = 10.sp,
-                    color = Color(0xFF4B5563)
+                    stringResource(R.string.weather_rain_rate, w.rainMmPerHour, w.rainProbabilityPct) + syncTail,
+                    fontSize = 9.5.sp,
+                    color = Color(0xFF4B5563),
+                    maxLines = 1
                 )
             }
             Row(
@@ -829,7 +860,7 @@ private fun WeatherForecastBanner(
 
         Spacer(Modifier.height(6.dp))
 
-        // 实时刷新 + 模拟降雨情景 + 预测时间窗口（Now / +1h / +3h）
+        // 实时联网（每1分钟自动同步）+ 醒目「暴雨测试」开关 + 其余演示情景 + 预测时间窗口
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -839,12 +870,16 @@ private fun WeatherForecastBanner(
                 Modifier
                     .clip(RoundedCornerShape(999.dp))
                     .background(if (!vm.useSimulatedWeather) Color(0xFF059669) else Color(0xFFF3F4F6))
-                    .clickable { vm.refreshLiveWeather() }
+                    .clickable { vm.enableLiveWeatherMode() }
                     .padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (vm.weatherLoading) {
-                    CircularProgressIndicator(Modifier.size(10.dp), strokeWidth = 1.5.dp, color = Water700)
+                    CircularProgressIndicator(
+                        Modifier.size(10.dp),
+                        strokeWidth = 1.5.dp,
+                        color = if (!vm.useSimulatedWeather) Color.White else Water700
+                    )
                 } else {
                     Icon(
                         Icons.Filled.Refresh, null,
@@ -860,11 +895,30 @@ private fun WeatherForecastBanner(
                     color = if (!vm.useSimulatedWeather) Color.White else FloatFg
                 )
             }
+            // 演示专用：一键切换「暴雨测试场景」（晴天演示时可立刻展示泥泞积水与避泥绕行）
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(if (isHeavyTestActive) Color(0xFFDC2626) else Color(0xFFFEE2E2))
+                    .border(
+                        width = 1.dp,
+                        color = Color(0xFFDC2626).copy(alpha = if (isHeavyTestActive) 1f else 0.45f),
+                        shape = RoundedCornerShape(999.dp)
+                    )
+                    .clickable { vm.toggleHeavyRainTestScenario() }
+                    .padding(horizontal = 9.dp, vertical = 4.dp)
+            ) {
+                Text(
+                    stringResource(R.string.weather_test_heavy_btn),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isHeavyTestActive) Color.White else Color(0xFFB91C1C)
+                )
+            }
             listOf(
                 WeatherCondition.CLEAR to R.string.weather_clear,
                 WeatherCondition.LIGHT_RAIN to R.string.weather_light,
-                WeatherCondition.MODERATE_RAIN to R.string.weather_moderate,
-                WeatherCondition.HEAVY_RAIN to R.string.weather_heavy
+                WeatherCondition.MODERATE_RAIN to R.string.weather_moderate
             ).forEach { (cond, labelRes) ->
                 val sel = vm.useSimulatedWeather && vm.simCondition == cond
                 MiniBannerPill(stringResource(labelRes), sel) { vm.selectWeatherScenario(cond) }

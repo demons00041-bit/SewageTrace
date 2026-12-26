@@ -155,4 +155,16 @@ class PassabilityEngineTest {
             assertTrue("Segment ${seg.id} should have curved OSM waypoints", seg.waypoints.size >= 10)
         }
     }
+
+    @Test fun heavyRainDemoScenario_flagsExposedPathsAvoidWhileKeepingCoveredPathsPassable() {
+        val heavy = WeatherService.simulated(WeatherCondition.HEAVY_RAIN, ForecastHorizon.NOW, now = 10_000_000L)
+        assertTrue(heavy.rainMmPerHour >= 30.0)
+        assertFalse(heavy.isLive)
+
+        val forecasts = PassabilityEngine.evaluateAll(heavy, emptyList(), now = 10_000_000L)
+        val exposedAvoid = forecasts.filter { !it.segment.hasCoveredWalkway && it.isAvoidRecommended }
+        val coveredPassable = forecasts.filter { it.segment.hasCoveredWalkway && it.isConvenient }
+        assertTrue("Expected >= 3 muddy/flooded open paths under Heavy Rain Test", exposedAvoid.size >= 3)
+        assertTrue("Expected >= 5 covered walkways passable under Heavy Rain Test", coveredPassable.size >= 5)
+    }
 }
