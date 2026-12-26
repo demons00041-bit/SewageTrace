@@ -18,22 +18,31 @@ import com.sewagetrace.app.data.AnalysisMode
 import com.sewagetrace.app.data.AppContextHolder
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.FallbackNotice
+import com.sewagetrace.app.data.PassabilityEngine
 import com.sewagetrace.app.data.ReportFlow
 import com.sewagetrace.app.data.Settings
 import com.sewagetrace.app.data.StatsService
 import com.sewagetrace.app.data.SubmitOutcome
 import com.sewagetrace.app.data.TicketService
+import com.sewagetrace.app.data.WeatherService
 import com.sewagetrace.app.data.defaultSceneForCity
 import com.sewagetrace.app.model.Agency
 import com.sewagetrace.app.model.AgencyType
 import com.sewagetrace.app.model.Booking
+import com.sewagetrace.app.model.CampusZone
+import com.sewagetrace.app.model.ForecastHorizon
 import com.sewagetrace.app.model.LeaderRow
 import com.sewagetrace.app.model.Report
+import com.sewagetrace.app.model.RoutePreference
+import com.sewagetrace.app.model.RouteRecommendation
+import com.sewagetrace.app.model.SegmentForecast
 import com.sewagetrace.app.model.SeverityLevel
 import com.sewagetrace.app.model.Ticket
 import com.sewagetrace.app.model.TicketLog
 import com.sewagetrace.app.model.TicketStage
 import com.sewagetrace.app.model.User
+import com.sewagetrace.app.model.WeatherCondition
+import com.sewagetrace.app.model.WeatherSnapshot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -144,8 +153,14 @@ class AppViewModel : ViewModel() {
     }
 
     private fun superLoadScene() {
-        // 进入首页时按用户城市预选一个示例场景
+        // 进入首页时按用户配置预选场景与默认出发校片区
         scene = user?.let { defaultSceneForCity(it.city) }
+        val homeZone = CampusZone.byId(user?.campusZone)
+        routeFrom = homeZone
+        if (routeTo == homeZone) {
+            routeTo = if (homeZone == CampusZone.LIBRARY) CampusZone.SCIENCE else CampusZone.LIBRARY
+        }
+        routePreferenceOverride = null
     }
 
     // ------------------------------------------------------------ 识别
@@ -490,7 +505,86 @@ class AppViewModel : ViewModel() {
         }
     }
 
-    // ------------------------------------------------------------ 地图 / 预约
+    // ------------------------------------------------------------ 天气与通行度预测 / 避泥路线
+    var weather by mutableStateOf(WeatherService.simulated(WeatherCondition.MODERATE_RAIN))
+        private set
+    var weatherLoading by mutableStateOf(false)
+        private set
+    var selectedHorizon by mutableStateOf(ForecastHorizon.NOW)
+        private set
+    var simCondition by mutableStateOf(WeatherCondition.MODERATE_RAIN)
+        private set
+    var useSimulatedWeather by mutableStateOf(true)
+        private set
+    var showSegmentsOnMap by mutableStateOf(true)
+    var routeFrom by mutableStateOf(CampusZone.FSKTM)
+    var routeTo by mutableStateOf(CampusZone.LIBRARY)
+    var routePreferenceOverride by mutableStateOf<RoutePreference?>(null)
+    var activeRouteSegmentIds by mutableStateOf<Set<String>>(emptySet())
+        private set
+
+    fun selectWeatherScenario(condition: WeatherCondition) {
+        useSimulatedWeather = true
+        simCondition = condition
+        weather = WeatherService.simulated(condition, selectedHorizon)
+        tick++
+    }
+
+    fun selectHorizon(horizon: ForecastHorizon) {
+        selectedHorizon = horizon
+        if (useSimulatedWeather) {
+            weather = WeatherService.simulated(simCondition, horizon)
+            tick++
+        } else {
+            refreshLiveWeather()
+        }
+    }
+
+    fun refreshLiveWeather() {
+        if (weatherLoading) return
+        weatherLoading = true
+        tick++
+        val targetHorizon = selectedHorizon
+        viewModelScope.launch {
+            val live = withContext(Dispatchers.IO) { WeatherService.fetchLive(targetHorizon) }
+            if (live != null) {
+                useSimulatedWeather = false
+                weather = live
+            } else {
+                useSimulatedWeather = true
+                weather = WeatherService.simulated(simCondition, targetHorizon)
+            }
+            weatherLoading = false
+            tick++
+        }
+    }
+
+    fun effectiveRoutePreference(): RoutePreference =
+        routePreferenceOverride ?: RoutePreference.byId(user?.routePreference)
+
+    fun segmentForecasts(): List<SegmentForecast> =
+        PassabilityEngine.evaluateAll(weather, DemoRepo.reports)
+
+    fun recommendedRoute(): RouteRecommendation = PassabilityEngine.recommendRoute(
+        from = routeFrom,
+        to = routeTo,
+        preference = effectiveRoutePreference(),
+        weather = weather,
+        reports = DemoRepo.reports
+    )
+
+    fun highlightActiveRoute(rec: RouteRecommendation) {
+        activeRouteSegmentIds = rec.recommendedSegments.map { it.segment.id }.toSet()
+        showSegmentsOnMap = true
+        tick++
+    }
+
+    fun clearActiveRoute() {
+        activeRouteSegmentIds = emptySet()
+        tick++
+    }
+
+    // ------------------------------------------------------------ 地图 / 避雨点
     var agencyFilter by mutableStateOf<AgencyType?>(null)
     var selectedAgencyId by mutableStateOf<String?>("um-shelter-fsktm")
     var showReportsOnMap by mutableStateOf(true)

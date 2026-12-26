@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,12 +26,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.AltRoute
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.material3.BottomSheetScaffold
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -70,14 +74,22 @@ import com.sewagetrace.app.data.TicketService
 import com.sewagetrace.app.map.MapConfig
 import com.sewagetrace.app.model.Agency
 import com.sewagetrace.app.model.AgencyType
+import com.sewagetrace.app.model.CampusZone
+import com.sewagetrace.app.model.ForecastHorizon
 import com.sewagetrace.app.model.Report
 import com.sewagetrace.app.model.ReportStatus
+import com.sewagetrace.app.model.RoutePreference
+import com.sewagetrace.app.model.RouteRecommendation
+import com.sewagetrace.app.model.SegmentForecast
 import com.sewagetrace.app.model.SeverityLevel
+import com.sewagetrace.app.model.WeatherCondition
+import com.sewagetrace.app.model.WeatherSnapshot
 import com.sewagetrace.app.ui.AppViewModel
 import com.sewagetrace.app.ui.Screen
 import com.sewagetrace.app.ui.components.CardBox
 import com.sewagetrace.app.ui.components.ManualLevelPicker
 import com.sewagetrace.app.ui.components.SceneDescriptionField
+import com.sewagetrace.app.ui.components.SeverityChip
 import com.sewagetrace.app.ui.components.levelName
 import com.sewagetrace.app.ui.theme.Water700
 import org.maplibre.android.camera.CameraPosition
@@ -98,6 +110,7 @@ import org.maplibre.android.style.layers.SymbolLayer
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.geojson.Feature
 import org.maplibre.geojson.FeatureCollection
+import org.maplibre.geojson.LineString
 import org.maplibre.geojson.Point
 import org.maplibre.geojson.Polygon
 import kotlin.math.PI
@@ -128,6 +141,7 @@ fun MapScreen(vm: AppViewModel) {
         (it.status != ReportStatus.DRAFT || it.userId == myId) &&
             (vm.levelFilter == null || it.effectiveLevel == vm.levelFilter)
     } else emptyList()
+    val forecasts = vm.segmentForecasts()
 
     var map by remember { mutableStateOf<MapLibreMap?>(null) }
     var styleReady by remember { mutableStateOf(false) }
@@ -135,6 +149,7 @@ fun MapScreen(vm: AppViewModel) {
     var is3d by remember { mutableStateOf(true) }
     var selected by remember { mutableStateOf<MapPin?>(null) }
     var didInitialFit by remember { mutableStateOf(false) }
+    var showRoutePlanner by remember { mutableStateOf(false) }
     /** 标记编辑表单：null = 关闭 */
     var editor by remember { mutableStateOf<MarkerDraft?>(null) }
     /** 正在移动位置的记录 id（准星模式） */
@@ -206,9 +221,18 @@ fun MapScreen(vm: AppViewModel) {
     }
 
     // ---- 数据 -> GeoJSON：每次数据变化只 setGeoJson，不重建图层 ----
-    LaunchedEffect(styleReady, agencies, reports, vm.locationPrecision, selected) {
+    LaunchedEffect(
+        styleReady, agencies, reports, forecasts, vm.showSegmentsOnMap,
+        vm.activeRouteSegmentIds, vm.locationPrecision, selected
+    ) {
         val style = map?.style ?: return@LaunchedEffect
         if (!styleReady) return@LaunchedEffect
+        style.getSourceAs<GeoJsonSource>(SRC_SEGMENTS)?.setGeoJson(
+            segmentsToGeoJson(if (vm.showSegmentsOnMap) forecasts else emptyList())
+        )
+        style.getSourceAs<GeoJsonSource>(SRC_ROUTE)?.setGeoJson(
+            routeToGeoJson(forecasts, vm.activeRouteSegmentIds)
+        )
         style.getSourceAs<GeoJsonSource>(SRC_PINS)?.setGeoJson(pinsToGeoJson(agencies.map { it.first }, reports, myId))
         style.getSourceAs<GeoJsonSource>(SRC_ME)?.setGeoJson(
             FeatureCollection.fromFeatures(listOf(Feature.fromGeometry(Point.fromLngLat(me.longitude, me.latitude))))
@@ -265,9 +289,14 @@ fun MapScreen(vm: AppViewModel) {
                 vm = vm,
                 agencies = agencies,
                 reports = reports,
+                forecasts = forecasts,
                 selected = selected,
                 onClearSelection = { selected = null },
                 onAgencyRow = { select(MapPin.AgencyPin(it.id)) },
+                onSegmentClick = { sf ->
+                    selected = null
+                    flyTo(LatLng(sf.segment.midLat, sf.segment.midLng), MapConfig.FOCUS_ZOOM)
+                },
                 myId = myId,
                 onEdit = { r ->
                     editor = MarkerDraft(
@@ -322,15 +351,24 @@ fun MapScreen(vm: AppViewModel) {
             )
 
             if (moving == null) {
-            // 顶部：分类筛选（悬浮胶囊，横向可滑）+ 等级筛选
+            // 顶部：天气与通行度预测条 + 分类筛选 + 等级筛选
             Column(Modifier.align(Alignment.TopStart).fillMaxWidth()) {
+            WeatherForecastBanner(
+                vm = vm,
+                forecasts = forecasts,
+                onOpenPlanner = { showRoutePlanner = true }
+            )
             Row(
                 Modifier
                     .fillMaxWidth()
                     .horizontalScroll(rememberScrollState())
-                    .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 6.dp),
+                    .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 5.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
+                MapChip(
+                    if (vm.showSegmentsOnMap) stringResource(R.string.map_hide_segments) else stringResource(R.string.map_show_segments),
+                    Color(0xFF06B6D4), vm.showSegmentsOnMap
+                ) { vm.showSegmentsOnMap = !vm.showSegmentsOnMap }
                 MapChip(stringResource(R.string.filter_all), null, vm.agencyFilter == null) { vm.agencyFilter = null }
                 MapChip(stringResource(R.string.filter_campus), typeColor(AgencyType.CAMPUS), vm.agencyFilter == AgencyType.CAMPUS) { vm.agencyFilter = AgencyType.CAMPUS }
                 MapChip(stringResource(R.string.filter_lab), typeColor(AgencyType.SHELTER), vm.agencyFilter == AgencyType.SHELTER) { vm.agencyFilter = AgencyType.SHELTER }
@@ -342,7 +380,7 @@ fun MapScreen(vm: AppViewModel) {
                     REPORT_COLOR, vm.showReportsOnMap
                 ) { vm.showReportsOnMap = !vm.showReportsOnMap }
             }
-            // MAP-03b：按污染等级筛选上报点位
+            // MAP-03b：按通行阻碍等级筛选上报点位
             if (vm.showReportsOnMap) {
                 Row(
                     Modifier
@@ -352,7 +390,7 @@ fun MapScreen(vm: AppViewModel) {
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     MapChip(stringResource(R.string.filter_level_all), null, vm.levelFilter == null) { vm.levelFilter = null }
-                    SeverityLevel.entries.forEach { lvl ->   // R4 → R0，重的在前
+                    SeverityLevel.entries.forEach { lvl ->   // P4 → P0，重的在前
                         MapChip(lvl.code + " · " + levelName(lvl), lvl.color, vm.levelFilter == lvl) {
                             vm.levelFilter = if (vm.levelFilter == lvl) null else lvl
                         }
@@ -465,6 +503,19 @@ fun MapScreen(vm: AppViewModel) {
         )
     }
 
+    // ---- 雨天避泥 / 遮雨路线规划器 ----
+    if (showRoutePlanner) {
+        RoutePlannerSheet(
+            vm = vm,
+            onDismiss = { showRoutePlanner = false },
+            onHighlight = { rec ->
+                vm.highlightActiveRoute(rec)
+                showRoutePlanner = false
+                fitAll(campusOnly = true)
+            }
+        )
+    }
+
     // ---- 删除确认 ----
     confirmDelete?.let { id ->
         androidx.compose.material3.AlertDialog(
@@ -495,14 +546,18 @@ private fun MapSheet(
     vm: AppViewModel,
     agencies: List<Pair<Agency, Int>>,
     reports: List<Report>,
+    forecasts: List<SegmentForecast>,
     selected: MapPin?,
     onClearSelection: () -> Unit,
     onAgencyRow: (Agency) -> Unit,
+    onSegmentClick: (SegmentForecast) -> Unit,
     myId: String?,
     onEdit: (Report) -> Unit,
     onMove: (Report) -> Unit,
     onDelete: (Report) -> Unit
 ) {
+    var sheetTab by remember { mutableStateOf(0) } // 0 = Road Forecast, 1 = Shelters & Units
+
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         when (selected) {
             is MapPin.AgencyPin -> agencies.firstOrNull { it.first.id == selected.id }
@@ -527,10 +582,23 @@ private fun MapSheet(
             }
         }
 
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 8.dp)) {
-            Text(stringResource(R.string.map_nearby), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.map_sorted, agencies.size), fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // 面板子切换：路段通行预测 / 避雨点与单位
+        Row(
+            Modifier.fillMaxWidth().padding(bottom = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            SheetTabPill(
+                label = stringResource(R.string.map_sheet_tab_roads) + " (${forecasts.size})",
+                selected = sheetTab == 0,
+                modifier = Modifier.weight(1f)
+            ) { sheetTab = 0 }
+            SheetTabPill(
+                label = stringResource(R.string.map_sheet_tab_places) + " (${agencies.size})",
+                selected = sheetTab == 1,
+                modifier = Modifier.weight(1f)
+            ) { sheetTab = 1 }
         }
+
         if (myId != null && selected == null) {
             Text(
                 "＋ " + stringResource(R.string.map_long_press_hint),
@@ -538,14 +606,454 @@ private fun MapSheet(
                 modifier = Modifier.padding(bottom = 8.dp)
             )
         }
-        LazyColumn(
-            Modifier.fillMaxWidth().heightIn(max = 520.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(agencies, key = { it.first.id }) { (a, dist) ->
-                AgencyRow(a, dist) { onAgencyRow(a) }
+
+        if (sheetTab == 0) {
+            val ordered = forecasts.sortedByDescending { it.index }
+            LazyColumn(
+                Modifier.fillMaxWidth().heightIn(max = 520.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(ordered, key = { it.segment.id }) { sf ->
+                    SegmentForecastRow(
+                        sf = sf,
+                        inActiveRoute = sf.segment.id in vm.activeRouteSegmentIds,
+                        onClick = { onSegmentClick(sf) }
+                    )
+                }
+                item { Spacer(Modifier.size(16.dp)) }
             }
-            item { Spacer(Modifier.size(16.dp)) }
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 8.dp)) {
+                Text(stringResource(R.string.map_nearby), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.map_sorted, agencies.size), fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            LazyColumn(
+                Modifier.fillMaxWidth().heightIn(max = 520.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(agencies, key = { it.first.id }) { (a, dist) ->
+                    AgencyRow(a, dist) { onAgencyRow(a) }
+                }
+                item { Spacer(Modifier.size(16.dp)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SheetTabPill(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Box(
+        modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(
+                if (selected) Water700.copy(alpha = 0.22f)
+                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+            )
+            .border(1.dp, if (selected) Water700 else Color.Transparent, RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            label, fontSize = 11.5.sp,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun SegmentForecastRow(
+    sf: SegmentForecast,
+    inActiveRoute: Boolean,
+    onClick: () -> Unit
+) {
+    val statusRes = when {
+        sf.isConvenient -> R.string.segment_passable
+        sf.isAvoidRecommended -> R.string.segment_avoid
+        else -> R.string.segment_caution
+    }
+    CardBox(
+        container = if (inActiveRoute) Water700.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surface
+    ) {
+        Row(
+            Modifier.fillMaxWidth().clickable(onClick = onClick).padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(11.dp))
+                    .background(sf.level.color.copy(alpha = 0.18f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    "${sf.index}",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = sf.level.color
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        sf.segment.name,
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Tag(
+                        stringResource(if (sf.segment.hasCoveredWalkway) R.string.segment_covered_tag else R.string.segment_open_tag),
+                        if (sf.segment.hasCoveredWalkway) Color(0xFF10B981) else Color(0xFF64748B)
+                    )
+                }
+                Spacer(Modifier.height(3.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        stringResource(statusRes),
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = sf.level.color
+                    )
+                    Text(
+                        "· ${sf.segment.walkMinutes} min",
+                        fontSize = 10.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (sf.nearbyReportCount > 0) {
+                        Text(
+                            "· " + stringResource(R.string.segment_reports_count, sf.nearbyReportCount),
+                            fontSize = 10.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.width(6.dp))
+            SeverityChip(sf.level, text = sf.level.code, small = true)
+        }
+    }
+}
+
+@Composable
+private fun WeatherForecastBanner(
+    vm: AppViewModel,
+    forecasts: List<SegmentForecast>,
+    onOpenPlanner: () -> Unit
+) {
+    val w = vm.weather
+    val weatherIcon = when (w.condition) {
+        WeatherCondition.CLEAR -> "☀"
+        WeatherCondition.LIGHT_RAIN -> "🌦"
+        WeatherCondition.MODERATE_RAIN -> "🌧"
+        WeatherCondition.HEAVY_RAIN -> "⛈"
+    }
+    val passableCount = forecasts.count { it.isConvenient }
+    val avoidCount = forecasts.count { it.isAvoidRecommended }
+    val cautionCount = (forecasts.size - passableCount - avoidCount).coerceAtLeast(0)
+
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 12.dp, end = 12.dp, top = 8.dp)
+            .shadow(4.dp, RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(16.dp))
+            .background(FloatBg.copy(alpha = 0.96f))
+            .padding(horizontal = 12.dp, vertical = 9.dp)
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(weatherIcon, fontSize = 19.sp)
+            Spacer(Modifier.width(7.dp))
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "UM %.1f°C".format(w.temperatureC),
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = FloatFg
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background((if (w.isLive) Color(0xFF10B981) else Water700).copy(alpha = 0.14f))
+                            .padding(horizontal = 5.dp, vertical = 1.dp)
+                    ) {
+                        Text(
+                            stringResource(if (w.isLive) R.string.weather_live else R.string.weather_sim),
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (w.isLive) Color(0xFF059669) else Water700
+                        )
+                    }
+                }
+                Text(
+                    stringResource(R.string.weather_rain_rate, w.rainMmPerHour, w.rainProbabilityPct),
+                    fontSize = 10.sp,
+                    color = Color(0xFF4B5563)
+                )
+            }
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(Water700)
+                    .clickable(onClick = onOpenPlanner)
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(Icons.AutoMirrored.Filled.AltRoute, null, tint = Color.White, modifier = Modifier.size(14.dp))
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    stringResource(R.string.route_planner_btn),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White
+                )
+            }
+        }
+
+        Spacer(Modifier.height(6.dp))
+
+        // 实时刷新 + 模拟降雨情景 + 预测时间窗口（Now / +1h / +3h）
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(if (!vm.useSimulatedWeather) Color(0xFF059669) else Color(0xFFF3F4F6))
+                    .clickable { vm.refreshLiveWeather() }
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (vm.weatherLoading) {
+                    CircularProgressIndicator(Modifier.size(10.dp), strokeWidth = 1.5.dp, color = Water700)
+                } else {
+                    Icon(
+                        Icons.Filled.Refresh, null,
+                        tint = if (!vm.useSimulatedWeather) Color.White else FloatFg,
+                        modifier = Modifier.size(11.dp)
+                    )
+                }
+                Spacer(Modifier.width(3.dp))
+                Text(
+                    stringResource(R.string.weather_refresh),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (!vm.useSimulatedWeather) Color.White else FloatFg
+                )
+            }
+            listOf(
+                WeatherCondition.CLEAR to R.string.weather_clear,
+                WeatherCondition.LIGHT_RAIN to R.string.weather_light,
+                WeatherCondition.MODERATE_RAIN to R.string.weather_moderate,
+                WeatherCondition.HEAVY_RAIN to R.string.weather_heavy
+            ).forEach { (cond, labelRes) ->
+                val sel = vm.useSimulatedWeather && vm.simCondition == cond
+                MiniBannerPill(stringResource(labelRes), sel) { vm.selectWeatherScenario(cond) }
+            }
+            Text("·", color = Color(0xFF9CA3AF), fontSize = 11.sp)
+            listOf(
+                ForecastHorizon.NOW to R.string.horizon_now,
+                ForecastHorizon.PLUS_1H to R.string.horizon_1h,
+                ForecastHorizon.PLUS_3H to R.string.horizon_3h
+            ).forEach { (h, labelRes) ->
+                MiniBannerPill(stringResource(labelRes), vm.selectedHorizon == h) { vm.selectHorizon(h) }
+            }
+        }
+
+        Spacer(Modifier.height(5.dp))
+
+        // 通行度汇总 + 已高亮路线快捷清除
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            SummaryDot(Color(0xFF22C55E), stringResource(R.string.passability_convenient_count, passableCount))
+            Spacer(Modifier.width(8.dp))
+            SummaryDot(Color(0xFFEAB308), stringResource(R.string.passability_caution_count, cautionCount))
+            Spacer(Modifier.width(8.dp))
+            SummaryDot(Color(0xFFDC2626), stringResource(R.string.passability_avoid_count, avoidCount))
+            Spacer(Modifier.weight(1f))
+            if (vm.activeRouteSegmentIds.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.route_clear_highlight) + " ✕",
+                    fontSize = 9.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Water700,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(Water700.copy(alpha = 0.12f))
+                        .clickable { vm.clearActiveRoute() }
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MiniBannerPill(label: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(if (selected) Water700 else Color(0xFFF3F4F6))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 4.dp)
+    ) {
+        Text(
+            label,
+            fontSize = 10.sp,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+            color = if (selected) Color.White else FloatFg
+        )
+    }
+}
+
+@Composable
+private fun SummaryDot(color: Color, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(7.dp).clip(CircleShape).background(color))
+        Spacer(Modifier.width(4.dp))
+        Text(text, fontSize = 9.5.sp, color = Color(0xFF374151), fontWeight = FontWeight.Medium)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RoutePlannerSheet(
+    vm: AppViewModel,
+    onDismiss: () -> Unit,
+    onHighlight: (RouteRecommendation) -> Unit
+) {
+    val sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val rec = vm.recommendedRoute()
+    val activePref = vm.effectiveRoutePreference()
+
+    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 26.dp)
+        ) {
+            Text(stringResource(R.string.route_planner_title), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(12.dp))
+
+            Text(stringResource(R.string.route_from), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                CampusZone.entries.forEach { z ->
+                    FilterChipMini(z.id, vm.routeFrom == z) { vm.routeFrom = z; vm.refresh() }
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+            Text(stringResource(R.string.route_to), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                CampusZone.entries.forEach { z ->
+                    FilterChipMini(z.id, vm.routeTo == z) { vm.routeTo = z; vm.refresh() }
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+            Text(stringResource(R.string.route_pref_label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(
+                    RoutePreference.COVERED to R.string.route_pref_covered,
+                    RoutePreference.AVOID_MUD to R.string.route_pref_avoid_mud,
+                    RoutePreference.BALANCED to R.string.route_pref_balanced
+                ).forEach { (pref, labelRes) ->
+                    FilterChipMini(stringResource(labelRes), activePref == pref) {
+                        vm.routePreferenceOverride = pref
+                        vm.refresh()
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(14.dp))
+            if (rec.recommendedSegments.isEmpty()) {
+                CardBox(container = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)) {
+                    Text(
+                        stringResource(R.string.route_same_zone),
+                        Modifier.padding(14.dp), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            } else {
+                CardBox(container = Water700.copy(alpha = 0.14f)) {
+                    Column(Modifier.padding(14.dp)) {
+                        Text(
+                            stringResource(R.string.route_recommended),
+                            fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            stringResource(R.string.route_summary_line, rec.totalMinutes, rec.coveredRatioPct, rec.worstLevel.code),
+                            fontSize = 11.5.sp, fontWeight = FontWeight.Medium
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        rec.recommendedSegments.forEachIndexed { idx, sf ->
+                            Row(
+                                Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    Modifier.size(20.dp).clip(CircleShape).background(Water700),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text("${idx + 1}", fontSize = 10.sp, color = Color.White, fontWeight = FontWeight.Bold)
+                                }
+                                Spacer(Modifier.width(8.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(sf.segment.name, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                                    Text(
+                                        stringResource(if (sf.segment.hasCoveredWalkway) R.string.segment_covered_tag else R.string.segment_open_tag) +
+                                            " · ${sf.segment.walkMinutes} min · ${sf.segment.surfaceType}",
+                                        fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                SeverityChip(sf.level, text = sf.level.code, small = true)
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                PrimaryPill(stringResource(R.string.route_highlight_on_map)) { onHighlight(rec) }
+            }
+
+            Spacer(Modifier.height(14.dp))
+            Text(stringResource(R.string.route_avoid_list), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            if (rec.avoidedSegments.isEmpty()) {
+                Text(
+                    stringResource(R.string.route_no_hazards),
+                    fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                rec.avoidedSegments.forEach { sf ->
+                    CardBox(container = Color(0xFFDC2626).copy(alpha = 0.08f)) {
+                        Row(
+                            Modifier.fillMaxWidth().padding(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(sf.segment.name, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                                Text(
+                                    "${sf.segment.surfaceType} · ${sf.index}/100",
+                                    fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            SeverityChip(sf.level, text = sf.level.code, small = true)
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                }
+            }
         }
     }
 }
@@ -847,6 +1355,8 @@ private const val SRC_ME = "st-me"
 private const val SRC_ACCURACY = "st-accuracy"
 private const val SRC_SELECTED = "st-selected"
 private const val SRC_CAMPUS = "st-campus"
+private const val SRC_SEGMENTS = "st-segments"
+private const val SRC_ROUTE = "st-route"
 
 /** 校园围栏半径换算成度（用于首次框选），赤道附近 1° ≈ 111 km */
 private const val RADIUS_DEG = Campus.RADIUS_M / 111_320.0
@@ -902,6 +1412,8 @@ private fun loadStyle(m: MapLibreMap, onReady: () -> Unit) {
 private fun addOverlayLayers(style: Style) {
     style.addSource(GeoJsonSource(SRC_CAMPUS))
     style.addSource(GeoJsonSource(SRC_ACCURACY))
+    style.addSource(GeoJsonSource(SRC_SEGMENTS))
+    style.addSource(GeoJsonSource(SRC_ROUTE))
     style.addSource(GeoJsonSource(SRC_PINS))
     style.addSource(GeoJsonSource(SRC_ME))
     style.addSource(GeoJsonSource(SRC_SELECTED))
@@ -934,6 +1446,37 @@ private fun addOverlayLayers(style: Style) {
             PropertyFactory.lineColor("#0891B2"),
             PropertyFactory.lineOpacity(0.6f),
             PropertyFactory.lineWidth(1.5f)
+        )
+    )
+
+    // UM 校园雨天路段通行度预测线（按 P0–P4 绿→黄→橙→红实时着色）
+    style.addLayer(
+        LineLayer("st-segments-line", SRC_SEGMENTS).withProperties(
+            PropertyFactory.lineColor(Expression.toColor(Expression.get(PROP_COLOR))),
+            PropertyFactory.lineWidth(5.5f),
+            PropertyFactory.lineOpacity(0.85f),
+            PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
+            PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND)
+        )
+    )
+
+    // 推荐避泥/遮雨路线高亮外框与主线
+    style.addLayer(
+        LineLayer("st-route-casing", SRC_ROUTE).withProperties(
+            PropertyFactory.lineColor("#0E7490"),
+            PropertyFactory.lineWidth(10f),
+            PropertyFactory.lineOpacity(0.95f),
+            PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
+            PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND)
+        )
+    )
+    style.addLayer(
+        LineLayer("st-route-line", SRC_ROUTE).withProperties(
+            PropertyFactory.lineColor("#22D3EE"),
+            PropertyFactory.lineWidth(5f),
+            PropertyFactory.lineOpacity(1f),
+            PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
+            PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND)
         )
     )
 
@@ -1004,6 +1547,40 @@ private fun addOverlayLayers(style: Style) {
 
 private const val PROP_MINE = "mine"
 private const val PROP_DRAFT = "draft"
+
+private fun segmentsToGeoJson(forecasts: List<SegmentForecast>): FeatureCollection {
+    val fs = forecasts.map { sf ->
+        val seg = sf.segment
+        val line = LineString.fromLngLats(
+            listOf(
+                Point.fromLngLat(seg.startLng, seg.startLat),
+                Point.fromLngLat(seg.endLng, seg.endLat)
+            )
+        )
+        Feature.fromGeometry(line).apply {
+            addStringProperty(PROP_ID, seg.id)
+            addStringProperty(PROP_COLOR, sf.level.color.hex())
+            addStringProperty(PROP_NAME, seg.name)
+        }
+    }
+    return FeatureCollection.fromFeatures(fs)
+}
+
+private fun routeToGeoJson(forecasts: List<SegmentForecast>, activeIds: Set<String>): FeatureCollection {
+    if (activeIds.isEmpty()) return FeatureCollection.fromFeatures(emptyList())
+    val fs = forecasts.filter { it.segment.id in activeIds }.map { sf ->
+        val seg = sf.segment
+        Feature.fromGeometry(
+            LineString.fromLngLats(
+                listOf(
+                    Point.fromLngLat(seg.startLng, seg.startLat),
+                    Point.fromLngLat(seg.endLng, seg.endLat)
+                )
+            )
+        ).apply { addStringProperty(PROP_ID, seg.id) }
+    }
+    return FeatureCollection.fromFeatures(fs)
+}
 
 private fun pinsToGeoJson(agencies: List<Agency>, reports: List<Report>, myId: String?): FeatureCollection {
     val fs = agencies.map { a ->
