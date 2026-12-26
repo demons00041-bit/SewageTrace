@@ -492,7 +492,7 @@ class AppViewModel : ViewModel() {
 
     // ------------------------------------------------------------ 地图 / 预约
     var agencyFilter by mutableStateOf<AgencyType?>(null)
-    var selectedAgencyId by mutableStateOf<String?>("lab-001")
+    var selectedAgencyId by mutableStateOf<String?>("um-shelter-fsktm")
     var showReportsOnMap by mutableStateOf(true)
 
     /** 地图按污染等级筛选（MAP-03b）；null = 全部等级。只作用于上报点位，不影响机构 */

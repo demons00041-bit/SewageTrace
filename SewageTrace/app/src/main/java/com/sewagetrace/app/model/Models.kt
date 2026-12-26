@@ -109,12 +109,16 @@ enum class ReportStatus(@StringRes val labelRes: Int) {
 }
 
 enum class AgencyType(@StringRes val labelRes: Int, val icon: String, val filterKey: String) {
-    GOVERNMENT(R.string.agency_type_gov, "🏛", "gov"),
-    WWTP(R.string.agency_type_plant, "🏭", "plant"),
-    STATION(R.string.agency_type_monitor, "📈", "monitor"),
-    LAB(R.string.agency_type_lab, "🔬", "lab"),
-    /** UM 校内职能部门（JPPHB、Sustainability Centre、宿舍管理处）：校内上报的第一受理方 */
-    CAMPUS(R.string.agency_type_campus, "🏫", "campus")
+    /** UM 校内维护与应急单位（JPPHB、校安、宿舍管理处）：校内路况的第一受理方 */
+    CAMPUS(R.string.agency_type_campus, "🏫", "campus"),
+    /** 校园遮雨连廊与避雨枢纽 */
+    SHELTER(R.string.agency_type_lab, "☂", "shelter"),
+    /** UM 校园巴士遮雨站点 */
+    SHUTTLE(R.string.agency_type_plant, "🚌", "shuttle"),
+    /** 易涝排水口 / 降雨监测点 */
+    DRAINAGE(R.string.agency_type_monitor, "🌧", "drainage"),
+    /** 外部市政与防涝应急单位（校外路段或校内重度受阻时协办） */
+    GOVERNMENT(R.string.agency_type_gov, "🏛", "gov")
 }
 
 enum class TicketStage(@StringRes val labelRes: Int) {

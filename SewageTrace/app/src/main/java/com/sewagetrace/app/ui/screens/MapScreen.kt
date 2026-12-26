@@ -333,10 +333,10 @@ fun MapScreen(vm: AppViewModel) {
             ) {
                 MapChip(stringResource(R.string.filter_all), null, vm.agencyFilter == null) { vm.agencyFilter = null }
                 MapChip(stringResource(R.string.filter_campus), typeColor(AgencyType.CAMPUS), vm.agencyFilter == AgencyType.CAMPUS) { vm.agencyFilter = AgencyType.CAMPUS }
+                MapChip(stringResource(R.string.filter_lab), typeColor(AgencyType.SHELTER), vm.agencyFilter == AgencyType.SHELTER) { vm.agencyFilter = AgencyType.SHELTER }
+                MapChip(stringResource(R.string.filter_wwtp), typeColor(AgencyType.SHUTTLE), vm.agencyFilter == AgencyType.SHUTTLE) { vm.agencyFilter = AgencyType.SHUTTLE }
+                MapChip(stringResource(R.string.filter_station), typeColor(AgencyType.DRAINAGE), vm.agencyFilter == AgencyType.DRAINAGE) { vm.agencyFilter = AgencyType.DRAINAGE }
                 MapChip(stringResource(R.string.filter_gov), typeColor(AgencyType.GOVERNMENT), vm.agencyFilter == AgencyType.GOVERNMENT) { vm.agencyFilter = AgencyType.GOVERNMENT }
-                MapChip(stringResource(R.string.filter_lab), typeColor(AgencyType.LAB), vm.agencyFilter == AgencyType.LAB) { vm.agencyFilter = AgencyType.LAB }
-                MapChip(stringResource(R.string.filter_wwtp), typeColor(AgencyType.WWTP), vm.agencyFilter == AgencyType.WWTP) { vm.agencyFilter = AgencyType.WWTP }
-                MapChip(stringResource(R.string.filter_station), typeColor(AgencyType.STATION), vm.agencyFilter == AgencyType.STATION) { vm.agencyFilter = AgencyType.STATION }
                 MapChip(
                     if (vm.showReportsOnMap) stringResource(R.string.map_hide_reports) else stringResource(R.string.map_show_reports),
                     REPORT_COLOR, vm.showReportsOnMap
@@ -574,7 +574,7 @@ private fun SelectedAgencyCard(a: Agency, dist: Int, onClose: () -> Unit, onOpen
             Text(a.hours, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             Spacer(Modifier.size(10.dp))
             PrimaryPill(
-                if (a.type == AgencyType.LAB) stringResource(R.string.agency_booking_title) else stringResource(R.string.map_view_details),
+                stringResource(R.string.map_view_details),
                 onOpen
             )
         }
@@ -1052,10 +1052,10 @@ private fun Color.hex(): String = String.format("#%06X", 0xFFFFFF and toArgb())
 
 private fun typeColor(t: AgencyType): Color = when (t) {
     AgencyType.CAMPUS -> Color(0xFFEC4899)
+    AgencyType.SHELTER -> Color(0xFF10B981)
+    AgencyType.SHUTTLE -> Color(0xFF8B5CF6)
+    AgencyType.DRAINAGE -> Color(0xFFF59E0B)
     AgencyType.GOVERNMENT -> Color(0xFF3B82F6)
-    AgencyType.LAB -> Color(0xFF10B981)
-    AgencyType.WWTP -> Color(0xFF8B5CF6)
-    AgencyType.STATION -> Color(0xFFF59E0B)
 }
 
 @Composable
@@ -1107,13 +1107,13 @@ fun AgencyRow(a: Agency, distMeters: Int, onClick: () -> Unit) {
                 ) { Text(stringResource(R.string.ticket_scope_campus), fontSize = 9.5.sp, color = typeColor(AgencyType.CAMPUS)) }
                 Spacer(Modifier.width(6.dp))
             }
-            if (a.type == AgencyType.LAB) {
+            if (a.type == AgencyType.SHELTER) {
                 Box(
                     Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(typeColor(AgencyType.LAB).copy(alpha = 0.15f))
+                        .background(typeColor(AgencyType.SHELTER).copy(alpha = 0.15f))
                         .padding(horizontal = 8.dp, vertical = 3.dp)
-                ) { Text(stringResource(R.string.agency_booking_title), fontSize = 9.5.sp, color = typeColor(AgencyType.LAB)) }
+                ) { Text(stringResource(R.string.agency_booking_title), fontSize = 9.5.sp, color = typeColor(AgencyType.SHELTER)) }
             } else {
                 Text("›", fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

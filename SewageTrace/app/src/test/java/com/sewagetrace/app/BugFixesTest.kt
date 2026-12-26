@@ -89,25 +89,25 @@ class BugFixesTest {
         DemoRepo.bookings.loadSilently(emptyList())
         DemoRepo.agencies.clear()
         DemoRepo.agencies += Agency(
-            id = "um-lab-sci", name = "Faculty of Science Water Teaching Lab",
-            localName = "Makmal Pengajaran Air", type = AgencyType.LAB,
-            address = "UM", phone = "03-0000-1004", hours = "Mon-Fri",
-            lat = 3.1238, lng = 101.6575,
-            tests = listOf("pH", "Turbidity", "Dissolved oxygen")
+            id = "um-shelter-fsktm", name = "FSKTM – Science Covered Walkway",
+            localName = "Laluan Berbumbung FSKTM", type = AgencyType.SHELTER,
+            address = "UM", phone = null, hours = "Open 24 h",
+            lat = 3.1260, lng = 101.6540,
+            tests = listOf("Covered walkway", "Non-slip tiles")
         )
-        val first = ReportFlow.book("u-1", "um-lab-sci", "Today", "09:00-10:00", listOf("pH"), listOf("Student card"), now = 1_000L)
-        val updated = ReportFlow.rescheduleBooking(first.id, "Tomorrow", "14:00-15:00", listOf("pH", "Turbidity"))
+        val first = ReportFlow.book("u-1", "um-shelter-fsktm", "Today", "09:00-10:00", listOf("Covered walkway"), listOf("Student card"), now = 1_000L)
+        val updated = ReportFlow.rescheduleBooking(first.id, "Tomorrow", "14:00-15:00", listOf("Covered walkway", "Non-slip tiles"))
         assertNotNull(updated)
         assertEquals(first.id, updated!!.id)
         assertEquals(first.code, updated.code)
         assertEquals("Tomorrow", updated.slotDate)
         assertEquals("14:00-15:00", updated.slotTime)
-        assertEquals(listOf("pH", "Turbidity"), updated.tests)
+        assertEquals(listOf("Covered walkway", "Non-slip tiles"), updated.tests)
         assertEquals(1, DemoRepo.bookings.size)
 
         ReportFlow.cancelBooking(first.id)
         assertEquals(BookingStatus.CANCELLED, DemoRepo.bookings.single().status)
-        assertNull(ReportFlow.rescheduleBooking(first.id, "Next Mon", "10:00-11:00", listOf("pH")))
+        assertNull(ReportFlow.rescheduleBooking(first.id, "Next Mon", "10:00-11:00", listOf("Covered walkway")))
     }
 
     @Test fun rankAndStats_respectManualUpgrade_andExcludeDrafts() {
