@@ -1,0 +1,115 @@
+package com.sewagetrace.app
+
+import com.sewagetrace.app.data.PassabilityEngine
+import com.sewagetrace.app.data.WeatherService
+import com.sewagetrace.app.model.CampusZone
+import com.sewagetrace.app.model.Confidence
+import com.sewagetrace.app.model.ForecastHorizon
+import com.sewagetrace.app.model.Report
+import com.sewagetrace.app.model.ReportStatus
+import com.sewagetrace.app.model.RoutePreference
+import com.sewagetrace.app.model.SeverityLevel
+import com.sewagetrace.app.model.SuspectedType
+import com.sewagetrace.app.model.WeatherCondition
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** 天气解析、道路通行度融合预测与避泥/遮雨路线推荐单元测试 */
+class PassabilityEngineTest {
+
+    @Test fun openMeteoJson_parsesCurrentAndFutureHorizons() {
+        val sampleJson = """
+            {
+              "current": {"precipitation": 16.4, "rain": 16.4, "temperature_2m": 25.8},
+              "hourly": {
+                "precipitation": [16.4, 8.2, 2.0, 0.2],
+                "precipitation_probability": [95, 82, 45, 15],
+                "temperature_2m": [25.8, 26.4, 27.9, 29.1]
+              }
+            }
+        """.trimIndent()
+
+        val nowSnap = WeatherService.parseOpenMeteoJson(sampleJson, ForecastHorizon.NOW, now = 1_000L)
+        assertNotNull(nowSnap)
+        assertEquals(WeatherCondition.HEAVY_RAIN, nowSnap!!.condition)
+        assertEquals(95, nowSnap.rainProbabilityPct)
+        assertTrue(nowSnap.isLive)
+
+        val plus1 = WeatherService.parseOpenMeteoJson(sampleJson, ForecastHorizon.PLUS_1H, now = 1_000L)!!
+        assertEquals(WeatherCondition.MODERATE_RAIN, plus1.condition)
+
+        val plus3 = WeatherService.parseOpenMeteoJson(sampleJson, ForecastHorizon.PLUS_3H, now = 1_000L)!!
+        assertEquals(WeatherCondition.CLEAR, plus3.condition)
+    }
+
+    @Test fun heavyRain_degradesExposedMudPath_whileCoveredWalkwayStaysConvenient() {
+        val now = 10_000_000L
+        val clear = WeatherService.simulated(WeatherCondition.CLEAR, ForecastHorizon.NOW, now)
+        val heavy = WeatherService.simulated(WeatherCondition.HEAVY_RAIN, ForecastHorizon.NOW, now)
+
+        val mudTrail = PassabilityEngine.segments.first { it.id == "seg-tasik-trail" }
+        val covered = PassabilityEngine.segments.first { it.id == "seg-science-lib" }
+
+        val trailClear = PassabilityEngine.evaluate(mudTrail, clear, emptyList(), now)
+        val trailHeavy = PassabilityEngine.evaluate(mudTrail, heavy, emptyList(), now)
+        val coveredHeavy = PassabilityEngine.evaluate(covered, heavy, emptyList(), now)
+
+        assertTrue(trailClear.isConvenient)
+        assertTrue(trailHeavy.index > trailClear.index + 35)
+        assertTrue(trailHeavy.isAvoidRecommended)
+        assertTrue(coveredHeavy.isConvenient)
+    }
+
+    @Test fun recentNearbyReports_elevatePredictedObstructionScore() {
+        val now = 10_000_000L
+        val light = WeatherService.simulated(WeatherCondition.LIGHT_RAIN, ForecastHorizon.NOW, now)
+        val fsktmSlope = PassabilityEngine.segments.first { it.id == "seg-fsktm-slope" }
+
+        val withoutReports = PassabilityEngine.evaluate(fsktmSlope, light, emptyList(), now)
+        val reports = listOf(
+            Report(
+                id = "r-1", userId = "u-1", waterbodyName = "FSKTM Slope",
+                lat = fsktmSlope.midLat, lng = fsktmSlope.midLng, precision = 30,
+                capturedAt = now - 3_600_000L, createdAt = now - 3_600_000L,
+                level = SeverityLevel.R4, index = 82, confidence = Confidence.HIGH,
+                suspectedType = SuspectedType.DOMESTIC, evidence = emptyList(),
+                note = "Muddy runoff", photoPath = "", status = ReportStatus.IN_TICKET, ticketId = "t-1"
+            ),
+            Report(
+                id = "r-2", userId = "u-2", waterbodyName = "FSKTM Slope",
+                lat = fsktmSlope.midLat, lng = fsktmSlope.midLng, precision = 30,
+                capturedAt = now - 1_800_000L, createdAt = now - 1_800_000L,
+                level = SeverityLevel.R3, index = 65, confidence = Confidence.HIGH,
+                suspectedType = SuspectedType.DOMESTIC, evidence = emptyList(),
+                note = "Blocked drain", photoPath = "", status = ReportStatus.IN_TICKET, ticketId = "t-2"
+            )
+        )
+        val withReports = PassabilityEngine.evaluate(fsktmSlope, light, reports, now)
+
+        assertEquals(2, withReports.nearbyReportCount)
+        assertTrue(withReports.index > withoutReports.index + 20)
+        assertTrue(withReports.isAvoidRecommended)
+    }
+
+    @Test fun routeRecommendation_avoidsMuddyShortcutUnderHeavyRain_andChoosesCoveredDetour() {
+        val now = 10_000_000L
+        val heavy = WeatherService.simulated(WeatherCondition.HEAVY_RAIN, ForecastHorizon.NOW, now)
+        val rec = PassabilityEngine.recommendRoute(
+            from = CampusZone.FSKTM,
+            to = CampusZone.LIBRARY,
+            preference = RoutePreference.COVERED,
+            weather = heavy,
+            reports = emptyList(),
+            now = now
+        )
+        val chosenIds = rec.recommendedSegments.map { it.segment.id }
+        assertFalse(chosenIds.contains("seg-fsktm-slope"))
+        assertEquals(listOf("seg-fsktm-covered", "seg-science-lib"), chosenIds)
+        assertEquals(100, rec.coveredRatioPct)
+        assertTrue(rec.isConvenientOverall)
+        assertTrue(rec.avoidedSegments.isNotEmpty())
+    }
+}
