@@ -387,7 +387,9 @@ object RankService {
                 accepted = stat.second,
                 resolved = stat.third,
                 badgeRes = badgeOf(stat.first, stat.third),
-                isMe = u.id == meId
+                isMe = u.id == meId,
+                avatarPath = u.avatarPath,
+                avatarPreset = u.avatarPreset
             )
         }
     }

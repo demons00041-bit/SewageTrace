@@ -45,7 +45,11 @@ data class UserEntity(
     val createdAt: Long,
     val isDemoUser: Boolean,
     val studentEmail: String,
-    val passwordHash: String = ""
+    val passwordHash: String = "",
+    val avatarPath: String = "",
+    val avatarPreset: String = "",
+    val campusZone: String = "FSKTM",
+    val routePreference: String = "covered"
 )
 
 @Entity(
@@ -184,7 +188,7 @@ interface AppDao {
 
 @Database(
     entities = [UserEntity::class, ReportEntity::class, TicketEntity::class, TicketLogEntity::class, BookingEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

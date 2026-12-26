@@ -104,7 +104,7 @@ fun AgencyScreen(vm: AppViewModel, id: String) {
                 }
             }
 
-            if (a.type == AgencyType.LAB) {
+            if (a.type == AgencyType.SHELTER) {
                 Spacer(Modifier.height(14.dp))
                 SectionTitle(stringResource(R.string.agency_booking_title))
                 Spacer(Modifier.height(8.dp))
@@ -121,19 +121,22 @@ fun AgencyScreen(vm: AppViewModel, id: String) {
                             }
                             Spacer(Modifier.height(10.dp))
                         }
-                        Text(
-                            stringResource(R.string.agency_tests),
-                            fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold
-                        )
-                        Spacer(Modifier.height(6.dp))
-                        FlowChips(a.tests) { it }
-                        Spacer(Modifier.height(12.dp))
-                        KV(stringResource(R.string.agency_fee), a.fee ?: stringResource(R.string.agency_quote))
-                        KV(
-                            stringResource(R.string.agency_materials),
-                            a.materials.joinToString(", ").ifBlank { "—" }
-                        )
-                        Spacer(Modifier.height(6.dp))
+                        if (a.tests.isNotEmpty()) {
+                            Text(
+                                stringResource(R.string.agency_tests),
+                                fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            FlowChips(a.tests) { it }
+                            Spacer(Modifier.height(12.dp))
+                        }
+                        if (a.materials.isNotEmpty()) {
+                            KV(
+                                stringResource(R.string.agency_materials),
+                                a.materials.joinToString(", ")
+                            )
+                            Spacer(Modifier.height(6.dp))
+                        }
                         Text(
                             stringResource(R.string.agency_booking_note),
                             fontSize = 10.sp, lineHeight = 15.sp,
@@ -141,7 +144,7 @@ fun AgencyScreen(vm: AppViewModel, id: String) {
                         )
                         Spacer(Modifier.height(12.dp))
                         Button(
-                            onClick = { vm.startBooking(a.id) },
+                            onClick = { vm.home(Tab.MAP) },
                             modifier = Modifier.fillMaxWidth().height(48.dp),
                             shape = RoundedCornerShape(14.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Water700)

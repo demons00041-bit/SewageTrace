@@ -184,110 +184,141 @@ object DemoRepo {
         val now = System.currentTimeMillis()
         val day = 86_400_000L
 
-        // 演示用户：UM 学生与校园社团（邮箱为示意学号）
-        users += User("u-demo", "Green Volunteer · FSKTM", "012****0001", "Kuala Lumpur", true, false, now - 200 * day, isDemoUser = true, studentEmail = "s2000001@siswa.um.edu.my")
-        users += User("u-lin", "Aisyah R. · KK12", "012****0002", "Kuala Lumpur", true, false, now - 180 * day, isDemoUser = true, studentEmail = "s2000002@siswa.um.edu.my")
-        users += User("u-wang", "UM Eco Club", "012****0003", "Kuala Lumpur", true, false, now - 150 * day, isDemoUser = true, studentEmail = "s2000003@siswa.um.edu.my")
-        users += User("u-chen", "Tan M. H. · Engineering", "012****0004", "Kuala Lumpur", true, true, now - 120 * day, isDemoUser = true, studentEmail = "s2000004@siswa.um.edu.my")
-        users += User("u-zhao", "Faizal A. · KK5", "012****0005", "Petaling Jaya", true, false, now - 90 * day, isDemoUser = true, studentEmail = "s2000005@siswa.um.edu.my")
+        // 演示用户：UM 师生与雨季互助志愿者（带默认校园常驻区与预设头像）
+        users += User(
+            "u-demo", "Green Commuter · FSKTM", "012****0001", "Kuala Lumpur",
+            true, false, now - 200 * day, isDemoUser = true,
+            studentEmail = "s2000001@siswa.um.edu.my",
+            avatarPreset = "umbrella", campusZone = "FSKTM", routePreference = "covered"
+        )
+        users += User(
+            "u-lin", "Aisyah R. · KK12", "012****0002", "Kuala Lumpur",
+            true, false, now - 180 * day, isDemoUser = true,
+            studentEmail = "s2000002@siswa.um.edu.my",
+            avatarPreset = "raindrop", campusZone = "KK12", routePreference = "covered"
+        )
+        users += User(
+            "u-wang", "UM Safety Volunteers", "012****0003", "Kuala Lumpur",
+            true, false, now - 150 * day, isDemoUser = true,
+            studentEmail = "s2000003@siswa.um.edu.my",
+            avatarPreset = "shield", campusZone = "SCIENCE", routePreference = "avoid_mud"
+        )
+        users += User(
+            "u-chen", "Tan M. H. · Engineering", "012****0004", "Kuala Lumpur",
+            true, true, now - 120 * day, isDemoUser = true,
+            studentEmail = "s2000004@siswa.um.edu.my",
+            avatarPreset = "leaf", campusZone = "ENGINEERING", routePreference = "balanced"
+        )
+        users += User(
+            "u-zhao", "Faizal A. · KK5", "012****0005", "Petaling Jaya",
+            true, false, now - 90 * day, isDemoUser = true,
+            studentEmail = "s2000005@siswa.um.edu.my",
+            avatarPreset = "shuttle", campusZone = "KK5", routePreference = "covered"
+        )
 
-        // ======= 他人上报（地图点位 + 工单动态 + 提级演示）=======
-        // 两条 Tasik Varsiti 上报在 72 h 内：演示用户再报一次同一水体 → 3 人印证 → 提级并移交外部机构
+        // ======= 他人上报（地图风险点 + 通行预测因子 + 提级演示）=======
+        // 两条 Tasik Varsiti / FSKTM 周边上报在 72 h 内：演示用户再报一次附近积水泥泞 → 3 人印证提级
         val seeds = listOf(
-            Seed("u-lin", "Tasik Varsiti · north bank", 3.1226, 101.6552, SeverityLevel.R2, 42, SuspectedType.BLACK_ODOROUS, 1, TicketStage.DISPATCHED),
-            Seed("u-wang", "Tasik Varsiti · boathouse", 3.1214, 101.6560, SeverityLevel.R3, 57, SuspectedType.BLACK_ODOROUS, 2, TicketStage.VERIFIED),
-            Seed("u-chen", "Cafeteria grease trap · FSKTM", 3.1278, 101.6498, SeverityLevel.R3, 55, SuspectedType.DOMESTIC, 6, TicketStage.TREATING),
-            Seed("u-zhao", "Residential college drain · KK5", 3.1168, 101.6522, SeverityLevel.R2, 36, SuspectedType.DOMESTIC, 9, TicketStage.FILED),
-            Seed("u-wang", "Klang River · Masjid Jamek reach", 3.1490, 101.6960, SeverityLevel.R3, 62, SuspectedType.DOMESTIC, 4, TicketStage.TREATING),
-            Seed("u-zhao", "Sungai Kerayong · Cheras", 3.1250, 101.7180, SeverityLevel.R3, 64, SuspectedType.BLACK_ODOROUS, 5, TicketStage.TREATING),
-            Seed("u-lin", "Gombak River · PWTC reach", 3.1700, 101.6940, SeverityLevel.R4, 74, SuspectedType.INDUSTRIAL, 7, TicketStage.TREATING)
+            Seed("u-lin", "Tasik Varsiti · lakeside mud trail", 3.1220, 101.6552, SeverityLevel.R2, 44, SuspectedType.BLACK_ODOROUS, 1, TicketStage.DISPATCHED),
+            Seed("u-wang", "FSKTM Slope · north storm drain", 3.1228, 101.6544, SeverityLevel.R3, 62, SuspectedType.DOMESTIC, 2, TicketStage.VERIFIED),
+            Seed("u-chen", "Library – Engineering lowland path", 3.1186, 101.6538, SeverityLevel.R3, 58, SuspectedType.CONSTRUCTION, 4, TicketStage.TREATING),
+            Seed("u-zhao", "KK5 hillside drain & walkway", 3.1267, 101.6589, SeverityLevel.R2, 38, SuspectedType.DOMESTIC, 6, TicketStage.FILED),
+            Seed("u-lin", "KK12 lowland road · muddy verge", 3.1246, 101.6602, SeverityLevel.R3, 54, SuspectedType.DUMPING, 5, TicketStage.VERIFIED),
+            Seed("u-wang", "Jalan Universiti · flooded crossing", 3.1225, 101.6380, SeverityLevel.R3, 64, SuspectedType.DOMESTIC, 4, TicketStage.TREATING),
+            Seed("u-zhao", "Lembah Pantai · storm drain overflow", 3.1060, 101.6680, SeverityLevel.R4, 76, SuspectedType.INDUSTRIAL, 3, TicketStage.TREATING)
         )
         seeds.forEachIndexed { idx, sd -> seedReport(idx, sd, now) }
     }
 
-    /** 校内部门 + 外部机构（两层受理，规则见 [Campus]） */
+    /** UM 校园雨季设施与维护单位 + 外部市政应急（两层受理，规则见 [Campus]） */
     private fun seedAgencies() {
-        // ======= 第一层：UM 校内单位（校内上报的首个受理方）=======
-        // 部门名称参照 UM 实际设置，电话为占位值；坐标为校园内示意位置。
+        // ======= 第一层：UM 校内维护与安全单位（校内路况的首个受理方）=======
         agencies += Agency(
             id = "um-jpphb", name = "UM Development & Estate Maintenance (JPPHB)",
             localName = "Jabatan Pembangunan dan Penyelenggaraan Harta Bina",
             type = AgencyType.CAMPUS, address = "Universiti Malaya, Kuala Lumpur",
-            phone = "03-0000-1001", hours = "Mon–Fri 08:00–17:00 · emergencies 24 h",
+            phone = "03-7967-3500", hours = "Mon–Fri 08:00–17:00 · storm emergencies 24 h",
             lat = 3.1216, lng = 101.6562, standardRes = R.string.std_drainage
         )
         agencies += Agency(
-            id = "um-sustain", name = "UM Sustainability Centre",
-            localName = "Pusat Kelestarian UM",
-            type = AgencyType.CAMPUS, address = "Universiti Malaya, Kuala Lumpur",
-            phone = "03-0000-1002", hours = "Mon–Fri 08:30–17:00",
-            lat = 3.1230, lng = 101.6528, standardRes = R.string.std_river
+            id = "um-security", name = "UM Security & Flood Response",
+            localName = "Pejabat Keselamatan Universiti Malaya",
+            type = AgencyType.CAMPUS, address = "Main Campus Gate, Universiti Malaya",
+            phone = "03-7967-7070", hours = "24 h campus emergency hotline",
+            lat = 3.1202, lng = 101.6558, standardRes = R.string.std_river
         )
         agencies += Agency(
             id = "um-kk-office", name = "Residential College Management Office",
             localName = "Pejabat Pengurusan Kolej Kediaman",
-            type = AgencyType.CAMPUS, address = "Kolej Kediaman, Universiti Malaya",
-            phone = "03-0000-1003", hours = "Mon–Fri 08:00–17:00 · college office after hours",
-            lat = 3.1176, lng = 101.6500, standardRes = R.string.std_drainage
-        )
-        agencies += Agency(
-            id = "um-lab-sci", name = "Faculty of Science Water Teaching Lab",
-            localName = "Makmal Pengajaran Air, Fakulti Sains",
-            type = AgencyType.LAB, address = "Faculty of Science, Universiti Malaya",
-            phone = "03-0000-1004", hours = "Mon–Fri 09:00–16:00 · by appointment",
-            lat = 3.1238, lng = 101.6575, accredited = false,
-            fee = "Free for UM students (screening only)",
-            tests = listOf("pH", "Turbidity", "Dissolved oxygen", "Ammoniacal nitrogen"),
-            materials = listOf("UM student card", "Sample ≥ 250 mL")
+            type = AgencyType.CAMPUS, address = "Kolej Kediaman 12 & 5, Universiti Malaya",
+            phone = "03-7967-3200", hours = "Mon–Fri 08:00–17:00 · college fellow on duty",
+            lat = 3.1258, lng = 101.6598, standardRes = R.string.std_drainage
         )
 
-        // ======= 第二层：外部机构（校外上报直接受理；校内工单需要时移交协办）=======
-        // 虚构名称，坐标为吉隆坡示意位置，不指向任何真实建筑
+        // ======= 校内雨天出行基础设施：遮雨连廊 / 避雨点 / 校巴站 / 易涝监测点 =======
         agencies += Agency(
-            id = "gov-kl-001", name = "KL Federal Environment Agency",
-            localName = "Jabatan Alam Sekitar Wilayah",
-            type = AgencyType.GOVERNMENT, address = "Federal Government Precinct, Kuala Lumpur",
-            phone = "03-8000-0100", hours = "Mon–Fri 08:30–17:00",
-            lat = 3.1578, lng = 101.7118, standardRes = R.string.std_eqa
+            id = "um-shelter-lib", name = "Central Library – Perdanasiswa Covered Hub",
+            localName = "Laluan Berbumbung Perpustakaan Utama",
+            type = AgencyType.SHELTER, address = "Central Library, Universiti Malaya",
+            phone = null, hours = "Open 24 h · dry sheltered transit spine",
+            lat = 3.1204, lng = 101.6541, accredited = true,
+            tests = listOf("Full roof cover", "Elevated concrete floor", "Dry seating & lighting"),
+            materials = listOf("Connects Faculty of Science, DTC & Main Library")
         )
         agencies += Agency(
-            id = "gov-kl-002", name = "KL City Enforcement Office",
-            localName = "Pejabat Penguatkuasaan DBKL",
+            id = "um-shelter-fsktm", name = "FSKTM – Science Covered Walkway",
+            localName = "Laluan Berbumbung FSKTM – Fakulti Sains",
+            type = AgencyType.SHELTER, address = "FSKTM to Faculty of Science, UM",
+            phone = null, hours = "Open 24 h · avoids muddy FSKTM west slope",
+            lat = 3.1252, lng = 101.6530, accredited = true,
+            tests = listOf("Covered walkway", "Non-slip tiles", "Good storm drainage"),
+            materials = listOf("Recommended dry detour during heavy rain")
+        )
+        agencies += Agency(
+            id = "um-shelter-kk", name = "KK12 – KK5 Sheltered Arcade",
+            localName = "Laluan Berbumbung KK12 – KK5",
+            type = AgencyType.SHELTER, address = "Kolej Kediaman 12 & 5, UM",
+            phone = null, hours = "Open 24 h · hostel sheltered link",
+            lat = 3.1260, lng = 101.6600, accredited = true,
+            tests = listOf("Covered path", "Elevated kerb", "Bypasses lowland mud"),
+            materials = listOf("Links KK12 hostels to KK5 & Faculty of Science")
+        )
+        agencies += Agency(
+            id = "um-shuttle-central", name = "UM Shuttle Central Stop (DTC / Library)",
+            localName = "Hentian Bas Kampus UM (DTC)",
+            type = AgencyType.SHUTTLE, address = "Lingkungan Budi, Universiti Malaya",
+            phone = null, hours = "Mon–Fri 07:30–21:00 · Routes AB / C / D",
+            lat = 3.1215, lng = 101.6566, standardRes = R.string.std_sewage
+        )
+        agencies += Agency(
+            id = "um-shuttle-kk12", name = "KK12 Covered Shuttle Stop",
+            localName = "Hentian Bas Kolej Kediaman 12",
+            type = AgencyType.SHUTTLE, address = "Kolej Kediaman 12, Universiti Malaya",
+            phone = null, hours = "Mon–Fri 07:30–21:00 · sheltered waiting bay",
+            lat = 3.1246, lng = 101.6603, standardRes = R.string.std_sewage
+        )
+        agencies += Agency(
+            id = "um-watch-tasik", name = "Tasik Varsiti Flood & Drain Watchpoint",
+            localName = "Titik Pantauan Banjir Kilat Tasik Varsiti",
+            type = AgencyType.DRAINAGE, address = "Tasik Varsiti Lowland Path, UM",
+            phone = null, hours = "24 h storm runoff hotspot",
+            lat = 3.1195, lng = 101.6568, standardRes = R.string.std_river
+        )
+
+        // ======= 第二层：外部市政与防涝部门（校外路段直接受理；校内 P4 / 多人印证协办）=======
+        agencies += Agency(
+            id = "gov-kl-001", name = "DBKL Drainage & Road Engineering",
+            localName = "Jabatan Kejuruteraan Awam & Saliran DBKL",
             type = AgencyType.GOVERNMENT, address = "Jalan Raja Laut, Kuala Lumpur",
-            phone = "03-8000-0200", hours = "Mon–Fri 08:00–16:30",
-            lat = 3.1660, lng = 101.6950, standardRes = R.string.std_drainage
+            phone = "1-800-88-3255", hours = "24 h storm & road hazard hotline",
+            lat = 3.1578, lng = 101.6950, standardRes = R.string.std_eqa
         )
         agencies += Agency(
-            id = "wwtp-001", name = "Pantai Dalam Treatment Works",
-            localName = "Loji Rawatan Air Sisa Pantai Dalam",
-            type = AgencyType.WWTP, address = "Pantai Dalam, Kuala Lumpur",
-            phone = "03-8000-0300", hours = "Operates 24 h · visits by appointment",
-            lat = 3.0960, lng = 101.6730, standardRes = R.string.std_sewage
-        )
-        agencies += Agency(
-            id = "station-001", name = "Klang River Monitoring Station 07",
-            localName = "Stesen Pemantauan Sungai Klang 07",
-            type = AgencyType.STATION, address = "Klang River bank, Chow Kit",
-            phone = null, hours = "Automatic · not open to public",
-            lat = 3.1720, lng = 101.6980, standardRes = R.string.std_river
-        )
-        agencies += Agency(
-            id = "lab-001", name = "KL Water Assurance Laboratory",
-            localName = "Makmal Jaminan Air KL",
-            type = AgencyType.LAB, address = "Jalan Bangsar, Kuala Lumpur",
-            phone = "03-8000-0401", hours = "Mon–Fri 09:00–16:30",
-            lat = 3.1290, lng = 101.6860, accredited = true,
-            tests = listOf("pH", "COD", "Ammoniacal nitrogen", "Total phosphorus", "Dissolved oxygen", "Heavy metals"),
-            materials = listOf("ID document", "Sample ≥ 500 mL", "Sampling note")
-        )
-        agencies += Agency(
-            id = "lab-002", name = "Central Valley Water Testing",
-            localName = "Makmal Ujian Air Tengah Lembah",
-            type = AgencyType.LAB, address = "Jalan Cheras, Kuala Lumpur",
-            phone = "03-8000-0402", hours = "Mon–Sat 08:30–18:00",
-            lat = 3.1240, lng = 101.7280, accredited = true,
-            tests = listOf("pH", "COD", "Ammoniacal nitrogen", "Total phosphorus", "Dissolved oxygen"),
-            materials = listOf("ID document", "Sample ≥ 500 mL, chilled")
+            id = "gov-kl-002", name = "KL Flood & Civil Defence Response",
+            localName = "Bilik Gerakan Banjir Kuala Lumpur",
+            type = AgencyType.GOVERNMENT, address = "Lembah Pantai / Bangsar, Kuala Lumpur",
+            phone = "999", hours = "24 h emergency dispatch",
+            lat = 3.1120, lng = 101.6710, standardRes = R.string.std_drainage
         )
     }
 

@@ -60,7 +60,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
     var ready by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         if (DemoRepo.currentUserId != null && vm.screen is Screen.Auth) {
-            vm.home(Tab.DETECT)
+            vm.home(Tab.MAP)
         }
         ready = true
     }

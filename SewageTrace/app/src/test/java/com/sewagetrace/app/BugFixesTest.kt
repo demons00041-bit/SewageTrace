@@ -1,5 +1,6 @@
 package com.sewagetrace.app
 
+import com.sewagetrace.app.data.AvatarStore
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.EvidenceNote
 import com.sewagetrace.app.data.FallbackNotice
@@ -89,25 +90,25 @@ class BugFixesTest {
         DemoRepo.bookings.loadSilently(emptyList())
         DemoRepo.agencies.clear()
         DemoRepo.agencies += Agency(
-            id = "um-lab-sci", name = "Faculty of Science Water Teaching Lab",
-            localName = "Makmal Pengajaran Air", type = AgencyType.LAB,
-            address = "UM", phone = "03-0000-1004", hours = "Mon-Fri",
-            lat = 3.1238, lng = 101.6575,
-            tests = listOf("pH", "Turbidity", "Dissolved oxygen")
+            id = "um-shelter-fsktm", name = "FSKTM – Science Covered Walkway",
+            localName = "Laluan Berbumbung FSKTM", type = AgencyType.SHELTER,
+            address = "UM", phone = null, hours = "Open 24 h",
+            lat = 3.1260, lng = 101.6540,
+            tests = listOf("Covered walkway", "Non-slip tiles")
         )
-        val first = ReportFlow.book("u-1", "um-lab-sci", "Today", "09:00-10:00", listOf("pH"), listOf("Student card"), now = 1_000L)
-        val updated = ReportFlow.rescheduleBooking(first.id, "Tomorrow", "14:00-15:00", listOf("pH", "Turbidity"))
+        val first = ReportFlow.book("u-1", "um-shelter-fsktm", "Today", "09:00-10:00", listOf("Covered walkway"), listOf("Student card"), now = 1_000L)
+        val updated = ReportFlow.rescheduleBooking(first.id, "Tomorrow", "14:00-15:00", listOf("Covered walkway", "Non-slip tiles"))
         assertNotNull(updated)
         assertEquals(first.id, updated!!.id)
         assertEquals(first.code, updated.code)
         assertEquals("Tomorrow", updated.slotDate)
         assertEquals("14:00-15:00", updated.slotTime)
-        assertEquals(listOf("pH", "Turbidity"), updated.tests)
+        assertEquals(listOf("Covered walkway", "Non-slip tiles"), updated.tests)
         assertEquals(1, DemoRepo.bookings.size)
 
         ReportFlow.cancelBooking(first.id)
         assertEquals(BookingStatus.CANCELLED, DemoRepo.bookings.single().status)
-        assertNull(ReportFlow.rescheduleBooking(first.id, "Next Mon", "10:00-11:00", listOf("pH")))
+        assertNull(ReportFlow.rescheduleBooking(first.id, "Next Mon", "10:00-11:00", listOf("Covered walkway")))
     }
 
     @Test fun rankAndStats_respectManualUpgrade_andExcludeDrafts() {
@@ -173,5 +174,51 @@ class BugFixesTest {
 
         val external = GoogleAuthHelper.validateGoogleAccount("someone@gmail.com", "External", "tok")
         assertEquals(GoogleSignInResult.RejectedDomain("someone@gmail.com"), external)
+    }
+
+    @Test fun passabilityModels_parseCodesAndPersistUserCustomizations() {
+        assertEquals("P4", SeverityLevel.R4.code)
+        assertEquals("P0", SeverityLevel.R0.code)
+        assertEquals(SeverityLevel.R3, SeverityLevel.parseCode("P3"))
+        assertEquals(SeverityLevel.R2, SeverityLevel.parseCode("r2"))
+        assertNull(SeverityLevel.parseCode("X9"))
+
+        val customized = com.sewagetrace.app.model.User(
+            id = "u-custom", nickname = "Zimao", phone = "24216617", city = "Kuala Lumpur",
+            realName = true, anonymous = false, createdAt = 200L, isDemoUser = false,
+            studentEmail = "24216617@siswa.um.edu.my", passwordHash = "hash",
+            avatarPath = "/files/avatars/u-custom.jpg", avatarPreset = "umbrella",
+            campusZone = "KK12", routePreference = "avoid_mud"
+        )
+        assertEquals(customized, customized.toEntity().toModel())
+    }
+
+    @Test fun avatarStoreAndProfileCustomizations_workAndPropagateToUser() {
+        assertEquals(6, AvatarStore.presets.size)
+        assertEquals(6, AvatarStore.presets.map { it.id }.distinct().size)
+        assertNotNull(AvatarStore.presetById("umbrella"))
+        assertNotNull(AvatarStore.presetById("compass"))
+        assertNull(AvatarStore.presetById("nonexistent"))
+
+        val base = com.sewagetrace.app.model.User(
+            id = "u-av", nickname = "Commuter", phone = "24216617", city = "Kuala Lumpur",
+            realName = true, anonymous = false, createdAt = 500L, isDemoUser = false,
+            studentEmail = "24216617@siswa.um.edu.my"
+        )
+        DemoRepo.users.loadSilently(listOf(base))
+        val updated = base.copy(
+            nickname = "Xu Zimao",
+            avatarPath = "/data/avatars/avatar_u-av.jpg",
+            avatarPreset = "",
+            campusZone = "SCIENCE",
+            routePreference = "avoid_mud"
+        )
+        DemoRepo.updateUser(updated)
+        val stored = DemoRepo.users.single()
+        assertEquals("Xu Zimao", stored.nickname)
+        assertEquals("/data/avatars/avatar_u-av.jpg", stored.avatarPath)
+        assertEquals("SCIENCE", stored.campusZone)
+        assertEquals("avoid_mud", stored.routePreference)
+        assertEquals(stored, stored.toEntity().toModel())
     }
 }

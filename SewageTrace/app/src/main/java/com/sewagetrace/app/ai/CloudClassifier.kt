@@ -248,8 +248,8 @@ class CloudClassifier(
         if (idx.isNaN() || idx < 0) throw CloudException("bad_index", "index missing")
         val index = idx.toInt().coerceIn(0, 100)
 
-        val level = runCatching { SeverityLevel.valueOf(o.optString("level", "").uppercase()) }
-            .getOrElse { SeverityLevel.of(index) }
+        val level = SeverityLevel.parseCode(o.optString("level", ""))
+            ?: SeverityLevel.of(index)
 
         val confidence = when (o.optString("confidence", "medium").lowercase()) {
             "high" -> Confidence.HIGH
@@ -281,15 +281,20 @@ class CloudClassifier(
             )
         }
 
-        // 非水体：保留结果但标记 isNonWater，由 ReportFlow 阻止上报
+        // 非道路/户外场景：保留结果但标记 isNonWater，由 ReportFlow 阻止上报
+        val validScene = when {
+            o.has("is_road") -> o.optBoolean("is_road", true)
+            o.has("is_water") -> o.optBoolean("is_water", true)
+            else -> true
+        }
         return AnalysisResult(
             index = index,
-            level = if (o.has("is_water") && !o.optBoolean("is_water", true)) SeverityLevel.R0 else level,
+            level = if (!validScene) SeverityLevel.R0 else level,
             confidence = confidence,
             suspectedType = suspected,
             evidence = evidence.sortedByDescending { it.weight }.take(5),
             modelVersion = model,
-            isNonWater = o.has("is_water") && !o.optBoolean("is_water", true),
+            isNonWater = !validScene,
             elapsedMs = elapsed,
             engine = Report.ENGINE_CLOUD
         )
@@ -350,38 +355,40 @@ class CloudClassifier(
 
     companion object {
         /**
-         * 提示词：要求“只输出 JSON”，并把六维权重、R0–R4 阈值写进去，
-         * 保证云端与本机引擎的等级口径一致（等级规则不因引擎而变）。
+         * 提示词：针对 UM 校园雨季道路泥泞、积水、排水口堵塞与倒树隐患输出 JSON，
+         * 六维权重与 P0–P4 阈值和本机规则引擎完全一致。
          */
         val PROMPT = """
-You are a river water observation assistant. Look at the photo and describe only what is
-visible about the water body. Never claim a lab test result or a legal compliance verdict.
+You are a campus rainy-day walkway and road passability assistant for Universiti Malaya.
+Look at the photo and describe only what is visible on the path, road, or roadside drain.
+Never claim an official meteorological or traffic authority verdict.
 
 Score these six dimensions from 0 to 100:
-  color        colour and turbidity (black, grey, green, brown, milky, opaque)
-  floatables   floating debris, rubbish, scum
-  foam_oil     persistent foam, oil film, iridescent sheen
-  state        water surface condition, bank wash marks, discharge pipes, stagnant look
-  eutrophication  algal film, bloom, dense green mat
-  quality      how much the photo limits your certainty (0 = crisp, 100 = useless)
+  color          muddy runoff, brown/murky standing water, soil wash over the walkway
+  floatables     fallen leaves, branches, litter, or debris blocking the path or storm drain
+  foam_oil       reflective deep puddle sheen, slippery wet surface glare, or murky runoff foam
+  state          standing floodwater coverage, submerged kerbs, impassable bottleneck, blocked drain
+  eutrophication moss, wet algae slick, or soft muddy earth verge prone to slipping
+  quality        how much the photo limits your certainty (0 = crisp, 100 = useless)
 
 Then compute index = round(0.25*color + 0.20*floatables + 0.15*foam_oil
                               + 0.20*state + 0.10*eutrophication + 0.10*(100-quality))
-Grade: R4 >= 70, R3 50-69, R2 30-49, R1 15-29, R0 < 15.
-confidence: "high" only when the surface is crisp with a bank or object for scale and good
-light; "low" when blurry, night, extreme close-up, glare, or the water is not identifiable.
+Grade: P4 >= 70 (impassable/flooded), P3 50-69 (heavy mud/puddles), P2 30-49 (caution/muddy),
+P1 15-29 (damp but passable), P0 < 15 (dry & clear).
+confidence: "high" only when the road/walkway surface is clear with scale reference and decent
+light; "low" when blurry, dark night, extreme close-up, screen photo, or not an outdoor path/road.
 
 Reply with ONE json object and nothing else:
 {
- "is_water": true|false,
+ "is_road": true|false,
  "index": int 0-100,
- "level": "R0"|"R1"|"R2"|"R3"|"R4",
+ "level": "P0"|"P1"|"P2"|"P3"|"P4",
  "confidence": "high"|"medium"|"low",
  "suspected_type": "domestic"|"industrial"|"livestock"|"blackodorous"|"dumping"|"construction"|"oil"|"unknown",
  "summary": "one sentence, <= 120 chars",
  "evidence": [
-   {"dimension":"color","observation":"what you actually see","score":int},
-   {"dimension":"floatables","observation":"...","score":int}
+   {"dimension":"color","observation":"what you actually see on the path","score":int},
+   {"dimension":"state","observation":"...","score":int}
  ]
 }
 Write observations in the language named by the caller (see the text line above); default to English.

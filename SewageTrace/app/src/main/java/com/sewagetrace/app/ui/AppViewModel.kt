@@ -18,22 +18,33 @@ import com.sewagetrace.app.data.AnalysisMode
 import com.sewagetrace.app.data.AppContextHolder
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.FallbackNotice
+import com.sewagetrace.app.data.OsmRoadService
+import com.sewagetrace.app.data.PassabilityEngine
 import com.sewagetrace.app.data.ReportFlow
 import com.sewagetrace.app.data.Settings
 import com.sewagetrace.app.data.StatsService
 import com.sewagetrace.app.data.SubmitOutcome
 import com.sewagetrace.app.data.TicketService
+import com.sewagetrace.app.data.WeatherService
 import com.sewagetrace.app.data.defaultSceneForCity
 import com.sewagetrace.app.model.Agency
 import com.sewagetrace.app.model.AgencyType
 import com.sewagetrace.app.model.Booking
+import com.sewagetrace.app.model.CampusZone
+import com.sewagetrace.app.model.ForecastHorizon
+import com.sewagetrace.app.model.GeoPoint
 import com.sewagetrace.app.model.LeaderRow
 import com.sewagetrace.app.model.Report
+import com.sewagetrace.app.model.RoutePreference
+import com.sewagetrace.app.model.RouteRecommendation
+import com.sewagetrace.app.model.SegmentForecast
 import com.sewagetrace.app.model.SeverityLevel
 import com.sewagetrace.app.model.Ticket
 import com.sewagetrace.app.model.TicketLog
 import com.sewagetrace.app.model.TicketStage
 import com.sewagetrace.app.model.User
+import com.sewagetrace.app.model.WeatherCondition
+import com.sewagetrace.app.model.WeatherSnapshot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -91,7 +102,7 @@ class AppViewModel : ViewModel() {
     fun login(userId: String) {
         DemoRepo.login(userId)
         superLoadScene()
-        screen = Screen.Home(Tab.DETECT)
+        screen = Screen.Home(Tab.MAP)
         stack = emptyList()
         tick++
     }
@@ -99,7 +110,7 @@ class AppViewModel : ViewModel() {
     fun register(nickname: String, studentEmail: String, city: String, password: String = "") {
         DemoRepo.register(nickname, studentEmail, city, password)
         superLoadScene()
-        screen = Screen.Home(Tab.DETECT)
+        screen = Screen.Home(Tab.MAP)
         stack = emptyList()
         tick++
     }
@@ -143,9 +154,48 @@ class AppViewModel : ViewModel() {
         tick++
     }
 
+    fun updateUserAvatar(path: String, preset: String) {
+        val u = user ?: return
+        DemoRepo.updateUser(u.copy(avatarPath = path, avatarPreset = preset))
+        tick++
+    }
+
+    fun updateUserNickname(nickname: String) {
+        val clean = nickname.trim().take(24)
+        if (clean.isBlank()) return
+        val u = user ?: return
+        DemoRepo.updateUser(u.copy(nickname = clean))
+        tick++
+    }
+
+    fun updateUserCampusZone(zoneId: String) {
+        val u = user ?: return
+        val zone = CampusZone.byId(zoneId)
+        DemoRepo.updateUser(u.copy(campusZone = zone.id))
+        routeFrom = zone
+        if (routeTo == zone) {
+            routeTo = if (zone == CampusZone.LIBRARY) CampusZone.SCIENCE else CampusZone.LIBRARY
+        }
+        tick++
+    }
+
+    fun updateUserRoutePreference(prefId: String) {
+        val u = user ?: return
+        val pref = RoutePreference.byId(prefId)
+        DemoRepo.updateUser(u.copy(routePreference = pref.id))
+        routePreferenceOverride = null
+        tick++
+    }
+
     private fun superLoadScene() {
-        // 进入首页时按用户城市预选一个示例场景
+        // 进入首页时按用户配置预选场景与默认出发校片区
         scene = user?.let { defaultSceneForCity(it.city) }
+        val homeZone = CampusZone.byId(user?.campusZone)
+        routeFrom = homeZone
+        if (routeTo == homeZone) {
+            routeTo = if (homeZone == CampusZone.LIBRARY) CampusZone.SCIENCE else CampusZone.LIBRARY
+        }
+        routePreferenceOverride = null
     }
 
     // ------------------------------------------------------------ 识别
@@ -187,6 +237,16 @@ class AppViewModel : ViewModel() {
     /** 是否启用设备真实 GPS 定位 */
     var useRealGps by mutableStateOf(Settings.useRealGps)
         private set
+
+    /** 是否开启强降雨道路泥泞预警提醒 */
+    var heavyRainAlert by mutableStateOf(Settings.heavyRainAlert)
+        private set
+
+    fun updateHeavyRainAlert(v: Boolean) {
+        heavyRainAlert = v
+        Settings.heavyRainAlert = v
+        tick++
+    }
 
     fun updateAutoReport(v: Boolean) {
         autoReport = v
@@ -490,9 +550,139 @@ class AppViewModel : ViewModel() {
         }
     }
 
-    // ------------------------------------------------------------ 地图 / 预约
+    // ------------------------------------------------------------ 天气与通行度预测 / 避泥路线
+    /** 默认启用实时联网天气（每 1 分钟自动同步一次 Open-Meteo）；演示需要时可一键切到「暴雨测试」场景 */
+    var weather by mutableStateOf(WeatherService.simulated(WeatherCondition.CLEAR))
+        private set
+    var weatherLoading by mutableStateOf(false)
+        private set
+    var weatherSyncedOnce by mutableStateOf(false)
+        private set
+    var weatherSyncFailed by mutableStateOf(false)
+        private set
+    var weatherLastSyncedTime by mutableStateOf("")
+        private set
+    var selectedHorizon by mutableStateOf(ForecastHorizon.NOW)
+        private set
+    var simCondition by mutableStateOf(WeatherCondition.HEAVY_RAIN)
+        private set
+    var useSimulatedWeather by mutableStateOf(false)
+        private set
+    var showSegmentsOnMap by mutableStateOf(true)
+    var routeFrom by mutableStateOf(CampusZone.FSKTM)
+    var routeTo by mutableStateOf(CampusZone.LIBRARY)
+    var routePreferenceOverride by mutableStateOf<RoutePreference?>(null)
+    var activeRouteSegmentIds by mutableStateOf<Set<String>>(emptySet())
+        private set
+
+    /** 联网实时从 OpenStreetMap 步行路网拉取的道路几何（未拉取或离线时平滑回退到 CampusSegment.waypoints） */
+    var liveRoadGeometries by mutableStateOf<Map<String, List<GeoPoint>>>(emptyMap())
+        private set
+    private var liveRoadsRequested = false
+
+    fun ensureLiveOsmRoads() {
+        if (liveRoadsRequested) return
+        liveRoadsRequested = true
+        viewModelScope.launch {
+            val fetched = withContext(Dispatchers.IO) {
+                OsmRoadService.fetchAllLiveGeometries(PassabilityEngine.segments)
+            }
+            if (fetched.isNotEmpty()) {
+                liveRoadGeometries = fetched
+                tick++
+            }
+        }
+    }
+
+    fun selectWeatherScenario(condition: WeatherCondition) {
+        useSimulatedWeather = true
+        simCondition = condition
+        weatherSyncFailed = false
+        weather = WeatherService.simulated(condition, selectedHorizon)
+        tick++
+    }
+
+    /** 一键开关「暴雨演示测试场景」：开启时模拟 32mm/h 暴雨并暂停实时同步，再点切回实时联网 */
+    fun toggleHeavyRainTestScenario() {
+        if (useSimulatedWeather && simCondition == WeatherCondition.HEAVY_RAIN) {
+            enableLiveWeatherMode()
+        } else {
+            selectWeatherScenario(WeatherCondition.HEAVY_RAIN)
+        }
+    }
+
+    /** 切换回实时联网模式并立即同步一次 UM 最新天气 */
+    fun enableLiveWeatherMode() {
+        useSimulatedWeather = false
+        weatherSyncFailed = false
+        tick++
+        refreshLiveWeather(force = true)
+    }
+
+    fun selectHorizon(horizon: ForecastHorizon) {
+        selectedHorizon = horizon
+        if (useSimulatedWeather) {
+            weather = WeatherService.simulated(simCondition, horizon)
+            tick++
+        } else {
+            refreshLiveWeather(force = true)
+        }
+    }
+
+    fun refreshLiveWeather(force: Boolean = false) {
+        if (weatherLoading) return
+        if (!force && useSimulatedWeather) return
+        weatherLoading = true
+        tick++
+        val targetHorizon = selectedHorizon
+        viewModelScope.launch {
+            val live = withContext(Dispatchers.IO) { WeatherService.fetchLive(targetHorizon) }
+            // 若请求返回前用户已主动切入测试场景，不要覆盖用户的测试状态
+            if (force || !useSimulatedWeather) {
+                if (live != null) {
+                    useSimulatedWeather = false
+                    weather = live
+                    weatherSyncedOnce = true
+                    weatherSyncFailed = false
+                    weatherLastSyncedTime = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault())
+                        .format(java.util.Date(live.updatedAt))
+                } else {
+                    weatherSyncFailed = true
+                }
+            }
+            weatherLoading = false
+            tick++
+        }
+    }
+
+    fun effectiveRoutePreference(): RoutePreference =
+        routePreferenceOverride ?: RoutePreference.byId(user?.routePreference)
+
+    fun segmentForecasts(): List<SegmentForecast> =
+        PassabilityEngine.evaluateAll(weather, DemoRepo.reports)
+
+    fun recommendedRoute(): RouteRecommendation = PassabilityEngine.recommendRoute(
+        from = routeFrom,
+        to = routeTo,
+        preference = effectiveRoutePreference(),
+        weather = weather,
+        reports = DemoRepo.reports
+    )
+
+    fun highlightActiveRoute(rec: RouteRecommendation) {
+        activeRouteSegmentIds = rec.recommendedSegments.map { it.segment.id }.toSet()
+        showSegmentsOnMap = true
+        tick++
+    }
+
+    fun clearActiveRoute() {
+        activeRouteSegmentIds = emptySet()
+        tick++
+    }
+
+    // ------------------------------------------------------------ 地图 / 避雨点
     var agencyFilter by mutableStateOf<AgencyType?>(null)
-    var selectedAgencyId by mutableStateOf<String?>("lab-001")
+    var selectedAgencyId by mutableStateOf<String?>("um-shelter-fsktm")
     var showReportsOnMap by mutableStateOf(true)
 
     /** 地图按污染等级筛选（MAP-03b）；null = 全部等级。只作用于上报点位，不影响机构 */
@@ -719,16 +909,16 @@ class AppViewModel : ViewModel() {
     val cloudEngineName: String get() = Settings.MODEL
 
     /** 本机引擎显示名 */
-    val localEngineName: String get() = "rule-engine-1.1.0"
+    val localEngineName: String get() = "rain-rule-2.0.0"
 
     /** 应用版本名（从 PackageManager 动态读取，与 build.gradle.kts 保持一致） */
     val appVersionName: String
         get() = runCatching {
             val ctx = AppContextHolder.ctx
             ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
-        }.getOrNull().orEmpty().ifBlank { "1.2-demo" }
+        }.getOrNull().orEmpty().ifBlank { "2.0-demo" }
 
     /** 关于页技术栈一行 */
-    val engineLine: String get() = "SewageTrace $appVersionName · " + Settings.MODEL + " / rule-engine-1.1.0"
+    val engineLine: String get() = "UM RainPath $appVersionName · " + Settings.MODEL + " / rain-rule-2.0.0"
 
 }

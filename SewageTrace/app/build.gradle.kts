@@ -25,8 +25,8 @@ android {
         applicationId = "com.sewagetrace.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.2-demo"
+        versionCode = 4
+        versionName = "2.0-demo"
         resValue("string", "google_web_client_id", googleWebClientId)
     }
 

@@ -50,6 +50,8 @@ import com.sewagetrace.app.data.EvidenceNote
 import com.sewagetrace.app.data.resolveEvidenceNote
 import com.sewagetrace.app.model.Confidence
 import com.sewagetrace.app.model.ReportStatus
+import com.sewagetrace.app.model.Severity
+import com.sewagetrace.app.model.SeverityLevel
 import com.sewagetrace.app.model.TicketStage
 import com.sewagetrace.app.ui.AppViewModel
 import com.sewagetrace.app.ui.Screen
@@ -58,6 +60,7 @@ import com.sewagetrace.app.ui.components.Divider2
 import com.sewagetrace.app.ui.components.KV
 import com.sewagetrace.app.ui.components.ProgressBar
 import com.sewagetrace.app.ui.components.SectionTitle
+import com.sewagetrace.app.ui.components.SeverityChip
 import com.sewagetrace.app.ui.components.levelName
 import com.sewagetrace.app.ui.theme.Water300
 import com.sewagetrace.app.ui.theme.Water700
@@ -629,29 +632,40 @@ fun TicketDetailScreen(vm: AppViewModel, ticketId: String) {
     }
 }
 
+/** UM 雨天避险与应急联络指南（原 StandardsScreen 演进） */
 @Composable
 fun StandardsScreen(vm: AppViewModel) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     Column(Modifier.fillMaxSize()) {
-        TopBar(stringResource(R.string.about_standards)) { vm.back() }
+        TopBar(stringResource(R.string.safety_guide_title)) { vm.back() }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+            CardBox(container = Water700.copy(alpha = 0.14f)) {
+                Text(
+                    stringResource(R.string.safety_guide_banner),
+                    Modifier.padding(14.dp), fontSize = 11.sp, lineHeight = 16.5.sp, color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+            Spacer(Modifier.height(10.dp))
             CardBox(container = Color(0xFFF59E0B).copy(alpha = 0.10f)) {
                 Text(
                     stringResource(R.string.standards_warning),
                     Modifier.padding(14.dp), fontSize = 10.5.sp, lineHeight = 16.sp, color = Color(0xFFF59E0B)
                 )
             }
-            Spacer(Modifier.height(12.dp))
+
+            Spacer(Modifier.height(14.dp))
+            SectionTitle(stringResource(R.string.safety_hotlines_title))
+            Spacer(Modifier.height(8.dp))
             listOf(
-                Triple("MSMA / EQA 1974", "Environmental Quality Act 1974 (Malaysia)", R.string.std_msma_desc),
-                Triple("INWQS", "Interim National Water Quality Standards", R.string.std_inwqs_desc),
-                Triple("Std A / B", "Sewage & Industrial Effluent Regulations 2009", R.string.std_sewage_desc),
-                Triple("DOE", "Department of Environment, Malaysia", R.string.std_doe_desc)
-            ).forEach { (code, name, desc) ->
+                Triple("03-7967-7070", "UM Campus Security (24h)", R.string.std_msma_desc),
+                Triple("03-7967-3500", "UM JPPHB Estate Maintenance", R.string.std_inwqs_desc),
+                Triple("03-7967-3200", "UM Residential College Office", R.string.std_sewage_desc),
+                Triple("1-800-88-3255 / 999", "DBKL Drainage & Civil Defence", R.string.std_doe_desc)
+            ).forEach { (phone, name, desc) ->
                 CardBox {
                     Column(Modifier.padding(14.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(code, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                            Text(phone, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Water300)
                             Spacer(Modifier.width(8.dp))
                             Box(
                                 Modifier.clip(RoundedCornerShape(5.dp))
@@ -664,7 +678,7 @@ fun StandardsScreen(vm: AppViewModel) {
                                 )
                             }
                         }
-                        Text(name, fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(name, fontSize = 11.5.sp, fontWeight = FontWeight.Medium)
                         Spacer(Modifier.height(4.dp))
                         Text(
                             ctx.getString(desc), fontSize = 10.sp, lineHeight = 15.sp,
@@ -674,14 +688,72 @@ fun StandardsScreen(vm: AppViewModel) {
                 }
                 Spacer(Modifier.height(8.dp))
             }
+
             Spacer(Modifier.height(8.dp))
+            SectionTitle(stringResource(R.string.safety_levels_title))
+            Spacer(Modifier.height(8.dp))
+            CardBox {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SeverityLevel.ascending().forEach { lvl ->
+                        Row(verticalAlignment = Alignment.Top) {
+                            SeverityChip(lvl, small = true)
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                stringResource(Severity.of(lvl).adviceRes),
+                                fontSize = 10.5.sp, lineHeight = 15.5.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(12.dp))
+            SectionTitle(stringResource(R.string.safety_tips_title))
+            Spacer(Modifier.height(8.dp))
+            CardBox {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(
+                        R.string.safety_tip_1,
+                        R.string.safety_tip_2,
+                        R.string.safety_tip_3,
+                        R.string.safety_tip_4
+                    ).forEach { tipRes ->
+                        Row {
+                            Text("• ", fontSize = 11.sp, color = Water300, fontWeight = FontWeight.Bold)
+                            Text(
+                                stringResource(tipRes),
+                                fontSize = 10.5.sp, lineHeight = 16.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(12.dp))
             CardBox(container = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)) {
                 Column(Modifier.padding(14.dp)) {
                     Text(
-                        stringResource(R.string.why_no_ratio_title),
+                        stringResource(R.string.safety_fusion_title),
                         fontSize = 12.sp, fontWeight = FontWeight.SemiBold
                     )
                     Spacer(Modifier.height(6.dp))
+                    Text(
+                        stringResource(R.string.safety_fusion_desc),
+                        fontSize = 10.sp, lineHeight = 15.5.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Divider2()
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        stringResource(R.string.why_no_ratio_title),
+                        fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(Modifier.height(4.dp))
                     Text(
                         stringResource(R.string.why_no_ratio_desc),
                         fontSize = 10.sp, lineHeight = 15.5.sp,

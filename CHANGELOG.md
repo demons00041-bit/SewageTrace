@@ -1,7 +1,48 @@
 # 更新日志
 
-本文件记录 SewageTrace 各版本的对外变化。每个版本的 APK 与源码包挂在
+本文件记录 UM RainPath（原 SewageTrace）各版本的对外变化。历史版本的 APK 与源码包挂在
 [Releases](https://github.com/demons00041-bit/SewageTrace/releases)。
+
+---
+
+## v2.0.0 — 2026-12-26（versionName `2.0-demo`，versionCode 4）
+
+项目主题由「SDG 6 校园污水治理（SewageTrace）」正式演进为 **「SDG 13 马大雨季道路通行预测与互助应用（UM RainPath / 马大雨行）」**。在保留底层 UM 认证（含真实 Google OAuth）、MapLibre 2D/3D 矢量地图、Room 持久化、双引擎视觉识别与反代网关底座的前提下，分阶段完成以下重构与新增功能：
+
+### 1. 领域模型升级与 Room v3 数据库
+
+- 严重度编码由 `R0–R4` 切换为道路通行阻碍等级 **`P0–P4`**（保留底层枚举名兼容历史映射，新增 `SeverityLevel.parseCode()` 同时兼容 `P0–P4` 与 `R0–R4`）。
+- 新增气象与路网领域模型：`WeatherCondition`、`ForecastHorizon`、`WeatherSnapshot`、`RoutePreference`、`CampusZone`、`CampusSegment`、`SegmentForecast`、`RouteRecommendation`。
+- 扩展 `User` / `UserEntity` 与 `LeaderRow` 字段，新增 `avatarPath`、`avatarPreset`、`campusZone`、`routePreference`，Room 数据库升级至 **version 3**。
+
+### 2. 天气驱动通行度预测与真实 OSM 避泥/遮雨路网
+
+- 新增 `data/WeatherService.kt`：默认启用免 Key 公开气象接口 **Open-Meteo**（按 UM 主校区坐标 `3.1209, 101.6538` 拉取当前及未来 +1h / +3h 降雨量与概率），地图页每 **1 分钟自动同步**，同时在顶部提供一键 **「⛈ 暴雨测试」** 演示场景（方便晴天演示时展示泥泞/积水预警与遮雨绕行）。
+- 新增 `data/OsmRoadService.kt` 与 `data/UmOsmWaypoints.kt`：接入 OpenStreetMap 步行路网路由接口（`routing.openstreetmap.de` / `router.project-osrm.org`），全校 7 个区域对齐 OSM 实景坐标，10 条校园路段与推荐路线均沿真实弯曲道路多节点渲染（10–31 个拐点，离线同样贴合底图）。
+- 新增 `data/PassabilityEngine.kt`：按 `40% 天气降雨 + 35% 近 72h/320m 众包上报（时间衰减 + 多人印证加权）+ 25% 路段固有风险` 实时计算 P0–P4 通行阻碍指数（遮雨连廊降雨因子 0.30 折减），并实现基于 Dijkstra 的 `recommendRoute()` 避泥/遮雨路线规划。
+
+### 3. UM 校园设施、演示路况与双引擎 AI 适配
+
+- 重构 `AgencyType` 与 `DemoRepo` / `agencies.json`：聚焦 UM 校内维护单位（JPPHB、UM Security `03-7967-7070`、宿舍管理处）、3 处遮雨连廊枢纽、2 处 UM 遮雨校巴站、易涝排水监测点与 DBKL 市政应急；预置 7 条 UM 雨季路况上报（保留 2 条 72h 内近距上报，保证 3 人印证提级演示可用）。
+- 升级 `CloudClassifier` Prompt 与 `OnDeviceClassifier`（`rain-rule-2.0.0`）为路面泥泞、积水、堵沟、倒树与青苔识别；更新 `DemoPhotoFactory` 7 个演示场景为透视雨天步道合成图与降雨/水深/泥泞覆盖模拟遥测值。
+
+### 4. 品牌重塑、默认地图首页与雨天交互升级
+
+- 品牌重命名为 **UM RainPath**（中文：**马大雨行**）；保持包名 `com.sewagetrace.app` 以保障 Google OAuth SHA-1 零破坏。
+- 调整底部导航栏顺序，将 **路况预测地图（Forecast）** 设为登录后默认首页。
+- 地图页新增顶部天气与通行度预测条（Live UM 刷新、晴/小/中/暴雨情景、Now/+1h/+3h 预测、畅通/谨慎/避行汇总）、MapLibre 动态 P0–P4 路段线与推荐路线高亮图层、**雨天避泥/遮雨路线规划器**弹窗，以及底部「路段通行预测 / 避雨点与单位」双视图切换。
+- 下线与雨季通行无关的水质送检预约与污水排放标准页，替换为 **「UM 雨天避险与应急联络指南」**。
+- 完成中英双语全量文案迁移（`values/strings.xml` 与 `values-zh/strings.xml` 各 **728 条**，1:1 精确对齐，0 缺失 0 重复）。
+
+### 5. 自定义用户头像与个人雨天出行偏好
+
+- 新增 `data/AvatarStore.kt` 与可复用 `UserAvatar` 组件：支持从相册选图、调用相机拍照（自动居中裁切为 256×256 JPEG 存入应用私有目录）、选择 6 款 UM 雨季主题预设徽章或一键恢复默认首字头像；个人主页与社区贡献榜同步显示。
+- 个人页新增昵称修改弹窗、**UM 校园常驻区**选择（FSKTM / KK12 / KK5 / Library / Science / Engineering / Tasik Varsiti）、**默认雨天出行偏好**（遮雨连廊优先 / 避泥避涝优先 / 耗时均衡）与**强降雨泥泞预警提醒**开关（联动地图顶部强降雨告警高亮）。
+
+### 验证记录（2026-12-26）
+
+- `./gradlew :app:testDebugUnitTest`：**38 项单元测试全部通过**（`MarkerAndCampusTest`、`PersistenceMappingTest`、`BugFixesTest`、`PassabilityEngineTest`）。
+- `./gradlew :app:assembleDebug`：**BUILD SUCCESSFUL**，生成可安装 Debug APK（`versionName = 2.0-demo`，`versionCode = 4`）。
 
 ---
 
