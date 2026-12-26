@@ -385,20 +385,23 @@ enum class RoutePreference(val id: String) {
     }
 }
 
-/** 马来亚大学核心学院 / 宿舍区节点（用于常驻区与避泥路线起终点） */
+/** 地理坐标点（用于真实 OSM 道路折线节点与路由锚点） */
+data class GeoPoint(val lat: Double, val lng: Double)
+
+/** 马来亚大学核心学院 / 宿舍区节点（坐标对齐 OpenStreetMap 实景建筑位置） */
 enum class CampusZone(
     val id: String,
     val displayName: String,
     val lat: Double,
     val lng: Double
 ) {
-    FSKTM("FSKTM", "FSKTM (Computer Science)", 3.1282, 101.6506),
-    KK12("KK12", "Kolej Kediaman 12 (KK12)", 3.1178, 101.6498),
-    KK5("KK5", "Kolej Kediaman 5 (KK5)", 3.1170, 101.6524),
-    LIBRARY("LIBRARY", "UM Central Library", 3.1205, 101.6537),
-    SCIENCE("SCIENCE", "Faculty of Science", 3.1238, 101.6572),
-    ENGINEERING("ENGINEERING", "Faculty of Engineering", 3.1178, 101.6562),
-    TASIK_VARSITI("TASIK", "Tasik Varsiti & DTC", 3.1219, 101.6556);
+    FSKTM("FSKTM", "FSKTM (Computer Science)", 3.1282, 101.6505),
+    KK12("KK12", "Kolej Kediaman 12 (KK12)", 3.1252, 101.6606),
+    KK5("KK5", "Kolej Kediaman 5 (KK5)", 3.1268, 101.6594),
+    LIBRARY("LIBRARY", "UM Central Library", 3.1204, 101.6541),
+    SCIENCE("SCIENCE", "Faculty of Science", 3.1232, 101.6539),
+    ENGINEERING("ENGINEERING", "Faculty of Engineering", 3.1178, 101.6551),
+    TASIK_VARSITI("TASIK", "Tasik Varsiti & DTC", 3.1205, 101.6570);
 
     companion object {
         fun byId(id: String?): CampusZone =
@@ -406,7 +409,7 @@ enum class CampusZone(
     }
 }
 
-/** 校园步行/通勤路段定义 */
+/** 校园步行/通勤路段定义（包含真实 OpenStreetMap 道路多节点折线与实时路由锚点） */
 data class CampusSegment(
     val id: String,
     val name: String,
@@ -420,10 +423,14 @@ data class CampusSegment(
     /** 0–100 路段固有易涝/泥泞先验风险（土路/低洼高，遮雨硬化连廊低） */
     val intrinsicRisk: Int,
     val walkMinutes: Int,
-    val surfaceType: String
+    val surfaceType: String,
+    /** 供 OsmRoadService 实时向 OpenStreetMap 步行路网请求几何的锚点（起点 → 可选途径点 → 终点） */
+    val routingAnchors: List<GeoPoint> = listOf(GeoPoint(startLat, startLng), GeoPoint(endLat, endLng)),
+    /** 贴合 OpenStreetMap 真实校园道路的多节点折线（首帧与离线兜底） */
+    val waypoints: List<GeoPoint> = listOf(GeoPoint(startLat, startLng), GeoPoint(endLat, endLng))
 ) {
-    val midLat: Double get() = (startLat + endLat) / 2.0
-    val midLng: Double get() = (startLng + endLng) / 2.0
+    val midLat: Double get() = waypoints.getOrNull(waypoints.size / 2)?.lat ?: ((startLat + endLat) / 2.0)
+    val midLng: Double get() = waypoints.getOrNull(waypoints.size / 2)?.lng ?: ((startLng + endLng) / 2.0)
 }
 
 /** 单个路段在当前天气 + 众包上报下的实时通行度预测 */

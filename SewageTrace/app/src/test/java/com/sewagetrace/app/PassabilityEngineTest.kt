@@ -1,5 +1,6 @@
 package com.sewagetrace.app
 
+import com.sewagetrace.app.data.OsmRoadService
 import com.sewagetrace.app.data.PassabilityEngine
 import com.sewagetrace.app.data.WeatherService
 import com.sewagetrace.app.model.CampusZone
@@ -121,5 +122,37 @@ class PassabilityEngineTest {
         val distToFsktm = com.sewagetrace.app.data.TicketService.distMeters(scene.lat, scene.lng, 3.1228, 101.6544)
         assertTrue(distToTasik <= 300.0)
         assertTrue(distToFsktm <= 300.0)
+    }
+
+    @Test fun osmRoadService_parsesCurvedGeoJson_andAllSegmentsFollowRealOsmPaths() {
+        val sampleOsrm = """
+            {
+              "code": "Ok",
+              "routes": [{
+                "distance": 420.5,
+                "duration": 310.0,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [101.6505, 3.1282],
+                    [101.6512, 3.1271],
+                    [101.6524, 3.1255],
+                    [101.6539, 3.1232]
+                  ]
+                }
+              }]
+            }
+        """.trimIndent()
+        val parsed = OsmRoadService.parseRouteCoordinates(sampleOsrm)
+        assertNotNull(parsed)
+        assertEquals(4, parsed!!.size)
+        assertEquals(3.1282, parsed.first().lat, 0.0001)
+        assertEquals(101.6539, parsed.last().lng, 0.0001)
+
+        // 所有 10 条 UM 路段均应具备真实多节点 OSM 道路折线（>= 10 个拐点，而非 2 点直线）
+        assertEquals(10, PassabilityEngine.segments.size)
+        PassabilityEngine.segments.forEach { seg ->
+            assertTrue("Segment ${seg.id} should have curved OSM waypoints", seg.waypoints.size >= 10)
+        }
     }
 }

@@ -18,6 +18,7 @@ import com.sewagetrace.app.data.AnalysisMode
 import com.sewagetrace.app.data.AppContextHolder
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.FallbackNotice
+import com.sewagetrace.app.data.OsmRoadService
 import com.sewagetrace.app.data.PassabilityEngine
 import com.sewagetrace.app.data.ReportFlow
 import com.sewagetrace.app.data.Settings
@@ -31,6 +32,7 @@ import com.sewagetrace.app.model.AgencyType
 import com.sewagetrace.app.model.Booking
 import com.sewagetrace.app.model.CampusZone
 import com.sewagetrace.app.model.ForecastHorizon
+import com.sewagetrace.app.model.GeoPoint
 import com.sewagetrace.app.model.LeaderRow
 import com.sewagetrace.app.model.Report
 import com.sewagetrace.app.model.RoutePreference
@@ -565,6 +567,25 @@ class AppViewModel : ViewModel() {
     var routePreferenceOverride by mutableStateOf<RoutePreference?>(null)
     var activeRouteSegmentIds by mutableStateOf<Set<String>>(emptySet())
         private set
+
+    /** 联网实时从 OpenStreetMap 步行路网拉取的道路几何（未拉取或离线时平滑回退到 CampusSegment.waypoints） */
+    var liveRoadGeometries by mutableStateOf<Map<String, List<GeoPoint>>>(emptyMap())
+        private set
+    private var liveRoadsRequested = false
+
+    fun ensureLiveOsmRoads() {
+        if (liveRoadsRequested) return
+        liveRoadsRequested = true
+        viewModelScope.launch {
+            val fetched = withContext(Dispatchers.IO) {
+                OsmRoadService.fetchAllLiveGeometries(PassabilityEngine.segments)
+            }
+            if (fetched.isNotEmpty()) {
+                liveRoadGeometries = fetched
+                tick++
+            }
+        }
+    }
 
     fun selectWeatherScenario(condition: WeatherCondition) {
         useSimulatedWeather = true

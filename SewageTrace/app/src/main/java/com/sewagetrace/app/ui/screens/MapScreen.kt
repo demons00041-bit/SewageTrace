@@ -76,6 +76,7 @@ import com.sewagetrace.app.model.Agency
 import com.sewagetrace.app.model.AgencyType
 import com.sewagetrace.app.model.CampusZone
 import com.sewagetrace.app.model.ForecastHorizon
+import com.sewagetrace.app.model.GeoPoint
 import com.sewagetrace.app.model.Report
 import com.sewagetrace.app.model.ReportStatus
 import com.sewagetrace.app.model.RoutePreference
@@ -220,18 +221,23 @@ fun MapScreen(vm: AppViewModel) {
         flyTo(LatLng(r.lat, r.lng), MapConfig.FOCUS_ZOOM, bottomPad = 0.0)
     }
 
+    // 首次进入地图时联网向 OpenStreetMap 步行路网拉取最新实时道路折线
+    LaunchedEffect(Unit) {
+        vm.ensureLiveOsmRoads()
+    }
+
     // ---- 数据 -> GeoJSON：每次数据变化只 setGeoJson，不重建图层 ----
     LaunchedEffect(
         styleReady, agencies, reports, forecasts, vm.showSegmentsOnMap,
-        vm.activeRouteSegmentIds, vm.locationPrecision, selected
+        vm.activeRouteSegmentIds, vm.liveRoadGeometries, vm.locationPrecision, selected
     ) {
         val style = map?.style ?: return@LaunchedEffect
         if (!styleReady) return@LaunchedEffect
         style.getSourceAs<GeoJsonSource>(SRC_SEGMENTS)?.setGeoJson(
-            segmentsToGeoJson(if (vm.showSegmentsOnMap) forecasts else emptyList())
+            segmentsToGeoJson(if (vm.showSegmentsOnMap) forecasts else emptyList(), vm.liveRoadGeometries)
         )
         style.getSourceAs<GeoJsonSource>(SRC_ROUTE)?.setGeoJson(
-            routeToGeoJson(forecasts, vm.activeRouteSegmentIds)
+            routeToGeoJson(forecasts, vm.activeRouteSegmentIds, vm.liveRoadGeometries)
         )
         style.getSourceAs<GeoJsonSource>(SRC_PINS)?.setGeoJson(pinsToGeoJson(agencies.map { it.first }, reports, myId))
         style.getSourceAs<GeoJsonSource>(SRC_ME)?.setGeoJson(
@@ -1455,12 +1461,21 @@ private fun addOverlayLayers(style: Style) {
         )
     )
 
-    // UM 校园雨天路段通行度预测线（按 P0–P4 绿→黄→橙→红实时着色）
+    // UM 校园雨天路段通行度预测线（沿真实 OSM 道路贴合渲染，白底描边增强可读性）
+    style.addLayer(
+        LineLayer("st-segments-casing", SRC_SEGMENTS).withProperties(
+            PropertyFactory.lineColor("#FFFFFF"),
+            PropertyFactory.lineWidth(7.5f),
+            PropertyFactory.lineOpacity(0.72f),
+            PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
+            PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND)
+        )
+    )
     style.addLayer(
         LineLayer("st-segments-line", SRC_SEGMENTS).withProperties(
             PropertyFactory.lineColor(Expression.toColor(Expression.get(PROP_COLOR))),
-            PropertyFactory.lineWidth(5.5f),
-            PropertyFactory.lineOpacity(0.85f),
+            PropertyFactory.lineWidth(4.8f),
+            PropertyFactory.lineOpacity(0.92f),
             PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
             PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND)
         )
@@ -1554,15 +1569,14 @@ private fun addOverlayLayers(style: Style) {
 private const val PROP_MINE = "mine"
 private const val PROP_DRAFT = "draft"
 
-private fun segmentsToGeoJson(forecasts: List<SegmentForecast>): FeatureCollection {
+private fun segmentsToGeoJson(
+    forecasts: List<SegmentForecast>,
+    liveGeometries: Map<String, List<GeoPoint>>
+): FeatureCollection {
     val fs = forecasts.map { sf ->
         val seg = sf.segment
-        val line = LineString.fromLngLats(
-            listOf(
-                Point.fromLngLat(seg.startLng, seg.startLat),
-                Point.fromLngLat(seg.endLng, seg.endLat)
-            )
-        )
+        val pts = liveGeometries[seg.id]?.takeIf { it.size >= 2 } ?: seg.waypoints
+        val line = LineString.fromLngLats(pts.map { Point.fromLngLat(it.lng, it.lat) })
         Feature.fromGeometry(line).apply {
             addStringProperty(PROP_ID, seg.id)
             addStringProperty(PROP_COLOR, sf.level.color.hex())
@@ -1572,17 +1586,17 @@ private fun segmentsToGeoJson(forecasts: List<SegmentForecast>): FeatureCollecti
     return FeatureCollection.fromFeatures(fs)
 }
 
-private fun routeToGeoJson(forecasts: List<SegmentForecast>, activeIds: Set<String>): FeatureCollection {
+private fun routeToGeoJson(
+    forecasts: List<SegmentForecast>,
+    activeIds: Set<String>,
+    liveGeometries: Map<String, List<GeoPoint>>
+): FeatureCollection {
     if (activeIds.isEmpty()) return FeatureCollection.fromFeatures(emptyList())
     val fs = forecasts.filter { it.segment.id in activeIds }.map { sf ->
         val seg = sf.segment
+        val pts = liveGeometries[seg.id]?.takeIf { it.size >= 2 } ?: seg.waypoints
         Feature.fromGeometry(
-            LineString.fromLngLats(
-                listOf(
-                    Point.fromLngLat(seg.startLng, seg.startLat),
-                    Point.fromLngLat(seg.endLng, seg.endLat)
-                )
-            )
+            LineString.fromLngLats(pts.map { Point.fromLngLat(it.lng, it.lat) })
         ).apply { addStringProperty(PROP_ID, seg.id) }
     }
     return FeatureCollection.fromFeatures(fs)

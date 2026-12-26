@@ -221,9 +221,9 @@ object DemoRepo {
         val seeds = listOf(
             Seed("u-lin", "Tasik Varsiti · lakeside mud trail", 3.1220, 101.6552, SeverityLevel.R2, 44, SuspectedType.BLACK_ODOROUS, 1, TicketStage.DISPATCHED),
             Seed("u-wang", "FSKTM Slope · north storm drain", 3.1228, 101.6544, SeverityLevel.R3, 62, SuspectedType.DOMESTIC, 2, TicketStage.VERIFIED),
-            Seed("u-chen", "Library – Engineering lowland path", 3.1190, 101.6549, SeverityLevel.R3, 58, SuspectedType.CONSTRUCTION, 4, TicketStage.TREATING),
-            Seed("u-zhao", "KK5 hillside drain & walkway", 3.1172, 101.6520, SeverityLevel.R2, 38, SuspectedType.DOMESTIC, 6, TicketStage.FILED),
-            Seed("u-lin", "KK12 shuttle verge · muddy path", 3.1184, 101.6502, SeverityLevel.R3, 54, SuspectedType.DUMPING, 5, TicketStage.VERIFIED),
+            Seed("u-chen", "Library – Engineering lowland path", 3.1186, 101.6538, SeverityLevel.R3, 58, SuspectedType.CONSTRUCTION, 4, TicketStage.TREATING),
+            Seed("u-zhao", "KK5 hillside drain & walkway", 3.1267, 101.6589, SeverityLevel.R2, 38, SuspectedType.DOMESTIC, 6, TicketStage.FILED),
+            Seed("u-lin", "KK12 lowland road · muddy verge", 3.1246, 101.6602, SeverityLevel.R3, 54, SuspectedType.DUMPING, 5, TicketStage.VERIFIED),
             Seed("u-wang", "Jalan Universiti · flooded crossing", 3.1225, 101.6380, SeverityLevel.R3, 64, SuspectedType.DOMESTIC, 4, TicketStage.TREATING),
             Seed("u-zhao", "Lembah Pantai · storm drain overflow", 3.1060, 101.6680, SeverityLevel.R4, 76, SuspectedType.INDUSTRIAL, 3, TicketStage.TREATING)
         )
@@ -250,9 +250,9 @@ object DemoRepo {
         agencies += Agency(
             id = "um-kk-office", name = "Residential College Management Office",
             localName = "Pejabat Pengurusan Kolej Kediaman",
-            type = AgencyType.CAMPUS, address = "Kolej Kediaman, Universiti Malaya",
+            type = AgencyType.CAMPUS, address = "Kolej Kediaman 12 & 5, Universiti Malaya",
             phone = "03-7967-3200", hours = "Mon–Fri 08:00–17:00 · college fellow on duty",
-            lat = 3.1176, lng = 101.6500, standardRes = R.string.std_drainage
+            lat = 3.1258, lng = 101.6598, standardRes = R.string.std_drainage
         )
 
         // ======= 校内雨天出行基础设施：遮雨连廊 / 避雨点 / 校巴站 / 易涝监测点 =======
@@ -261,16 +261,16 @@ object DemoRepo {
             localName = "Laluan Berbumbung Perpustakaan Utama",
             type = AgencyType.SHELTER, address = "Central Library, Universiti Malaya",
             phone = null, hours = "Open 24 h · dry sheltered transit spine",
-            lat = 3.1205, lng = 101.6537, accredited = true,
+            lat = 3.1204, lng = 101.6541, accredited = true,
             tests = listOf("Full roof cover", "Elevated concrete floor", "Dry seating & lighting"),
-            materials = listOf("Connects KK5, Science & Main Library")
+            materials = listOf("Connects Faculty of Science, DTC & Main Library")
         )
         agencies += Agency(
             id = "um-shelter-fsktm", name = "FSKTM – Science Covered Walkway",
             localName = "Laluan Berbumbung FSKTM – Fakulti Sains",
             type = AgencyType.SHELTER, address = "FSKTM to Faculty of Science, UM",
-            phone = null, hours = "Open 24 h · avoids muddy FSKTM slope",
-            lat = 3.1260, lng = 101.6540, accredited = true,
+            phone = null, hours = "Open 24 h · avoids muddy FSKTM west slope",
+            lat = 3.1252, lng = 101.6530, accredited = true,
             tests = listOf("Covered walkway", "Non-slip tiles", "Good storm drainage"),
             materials = listOf("Recommended dry detour during heavy rain")
         )
@@ -279,30 +279,30 @@ object DemoRepo {
             localName = "Laluan Berbumbung KK12 – KK5",
             type = AgencyType.SHELTER, address = "Kolej Kediaman 12 & 5, UM",
             phone = null, hours = "Open 24 h · hostel sheltered link",
-            lat = 3.1174, lng = 101.6512, accredited = true,
-            tests = listOf("Covered path", "Elevated kerb", "Bypasses hillside mud"),
-            materials = listOf("Links KK12 hostels to KK5 & Central Library")
+            lat = 3.1260, lng = 101.6600, accredited = true,
+            tests = listOf("Covered path", "Elevated kerb", "Bypasses lowland mud"),
+            materials = listOf("Links KK12 hostels to KK5 & Faculty of Science")
         )
         agencies += Agency(
             id = "um-shuttle-central", name = "UM Shuttle Central Stop (DTC / Library)",
             localName = "Hentian Bas Kampus UM (DTC)",
             type = AgencyType.SHUTTLE, address = "Lingkungan Budi, Universiti Malaya",
             phone = null, hours = "Mon–Fri 07:30–21:00 · Routes AB / C / D",
-            lat = 3.1212, lng = 101.6542, standardRes = R.string.std_sewage
+            lat = 3.1215, lng = 101.6566, standardRes = R.string.std_sewage
         )
         agencies += Agency(
             id = "um-shuttle-kk12", name = "KK12 Covered Shuttle Stop",
             localName = "Hentian Bas Kolej Kediaman 12",
             type = AgencyType.SHUTTLE, address = "Kolej Kediaman 12, Universiti Malaya",
             phone = null, hours = "Mon–Fri 07:30–21:00 · sheltered waiting bay",
-            lat = 3.1180, lng = 101.6496, standardRes = R.string.std_sewage
+            lat = 3.1246, lng = 101.6603, standardRes = R.string.std_sewage
         )
         agencies += Agency(
             id = "um-watch-tasik", name = "Tasik Varsiti Flood & Drain Watchpoint",
             localName = "Titik Pantauan Banjir Kilat Tasik Varsiti",
             type = AgencyType.DRAINAGE, address = "Tasik Varsiti Lowland Path, UM",
             phone = null, hours = "24 h storm runoff hotspot",
-            lat = 3.1219, lng = 101.6556, standardRes = R.string.std_river
+            lat = 3.1195, lng = 101.6568, standardRes = R.string.std_river
         )
 
         // ======= 第二层：外部市政与防涝部门（校外路段直接受理；校内 P4 / 多人印证协办）=======
