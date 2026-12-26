@@ -9,10 +9,10 @@ import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.sewagetrace.app.R
 
-/** 四个主导航：识别污水 / 地图与预约 / 排行榜与反馈 / 我的 */
+/** 四个主导航：路况预测地图（默认首页） / 路况上报 / 社区与反馈 / 我的 */
 enum class Tab(@StringRes val labelRes: Int, val icon: ImageVector) {
-    DETECT(R.string.tab_detect, Icons.Filled.PhotoCamera),
     MAP(R.string.tab_map, Icons.Filled.Map),
+    DETECT(R.string.tab_detect, Icons.Filled.PhotoCamera),
     RANK(R.string.tab_feedback, Icons.Filled.Leaderboard),
     PROFILE(R.string.tab_profile, Icons.Filled.Person)
 }
@@ -20,7 +20,7 @@ enum class Tab(@StringRes val labelRes: Int, val icon: ImageVector) {
 /** 全局页面栈（演示版用一个 sealed class 表示路由） */
 sealed class Screen {
     data object Auth : Screen()
-    data class Home(val tab: Tab = Tab.DETECT) : Screen()
+    data class Home(val tab: Tab = Tab.MAP) : Screen()
     data class ReportResult(val reportId: String) : Screen()
     data class TicketDetail(val ticketId: String) : Screen()
     data class AgencyDetail(val agencyId: String) : Screen()

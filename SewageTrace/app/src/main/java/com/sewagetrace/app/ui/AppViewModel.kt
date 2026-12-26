@@ -91,7 +91,7 @@ class AppViewModel : ViewModel() {
     fun login(userId: String) {
         DemoRepo.login(userId)
         superLoadScene()
-        screen = Screen.Home(Tab.DETECT)
+        screen = Screen.Home(Tab.MAP)
         stack = emptyList()
         tick++
     }
@@ -99,7 +99,7 @@ class AppViewModel : ViewModel() {
     fun register(nickname: String, studentEmail: String, city: String, password: String = "") {
         DemoRepo.register(nickname, studentEmail, city, password)
         superLoadScene()
-        screen = Screen.Home(Tab.DETECT)
+        screen = Screen.Home(Tab.MAP)
         stack = emptyList()
         tick++
     }

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App -->
-    <string name="app_name" translatable="false">SewageTrace</string>
-    <string name="app_title">SewageTrace</string>
-    <string name="app_tagline">Photograph sewage, classify its severity, report it, and track the clean-up.</string>
+    <string name="app_name">UM RainPath</string>
+    <string name="app_title">UM RainPath</string>
+    <string name="app_tagline">Predict rainy-day campus road passability, avoid muddy routes, and report hazards in UM.</string>
 
     <!-- Auth -->
     <string name="sign_in">Sign in</string>
@@ -20,7 +20,7 @@
     <string name="auth_google_signin">Sign in with Google</string>
     <string name="auth_google_sub">Use your UM Google account (@siswa.um.edu.my or @um.edu.my)</string>
     <string name="auth_google_dialog_title">Choose a UM Google account</string>
-    <string name="auth_google_dialog_sub">Accounts under siswa.um.edu.my or um.edu.my can continue. This is a demo — no real Google sign-in happens.</string>
+    <string name="auth_google_dialog_sub">Accounts under siswa.um.edu.my or um.edu.my can continue. Demo fallback dialog when Google OAuth is not configured.</string>
     <string name="auth_google_demo_account">a12345678@siswa.um.edu.my</string>
     <string name="auth_google_demo_name">Aisyah Rahman</string>
     <string name="auth_email_label">UM email</string>
@@ -34,17 +34,17 @@
     <string name="auth_signup_note">Registration is limited to UM student (@siswa.um.edu.my) and staff (@um.edu.my) email addresses.</string>
     <string name="password_mismatch">The two passwords do not match</string>
     <string name="password_too_short">Password must be at least 6 characters</string>
-    <string name="demo_login">Continue with demo account “Green Volunteer · FSKTM”</string>
+    <string name="demo_login">Continue with demo account “Green Commuter · FSKTM”</string>
     <string name="about_app">About this app</string>
-    <string name="disclaimer_title">This app is a reporting and visualisation tool.</string>
-    <string name="disclaimer_body">A photo-based pollution index describes visible river conditions only. It cannot replace a laboratory water test, does not establish compliance with an effluent standard, and is not a substitute for the official complaint channel.
+    <string name="disclaimer_title">Advisory rainy-day passability &amp; hazard reporting tool.</string>
+    <string name="disclaimer_body">Passability predictions combine weather forecasts, recent campus reports, and walkway surface characteristics for advisory guidance only. Always judge on-site footing and flood depth yourself, especially during sudden tropical storms.
 
-Automatic reports create a record in this system; routing and handling times are indicative. The treatment conclusion is always the authority’s.</string>
-    <string name="disclaimer_short">Indicative only · not a legal water test</string>
+Automatic hazard reports create a maintenance ticket in this demo system; routing and response times are indicative and do not replace official UM Security or JPPHB emergency hotlines.</string>
+    <string name="disclaimer_short">Advisory forecast · always check footing on site</string>
 
     <!-- Tabs -->
+    <string name="tab_map">Forecast</string>
     <string name="tab_detect">Report</string>
-    <string name="tab_map">Map</string>
     <string name="tab_feedback">Community</string>
     <string name="tab_profile">Me</string>
 
@@ -54,52 +54,52 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="analyzing">Analysing…</string>
     <string name="analyze">Analyse photo</string>
     <string name="reanalyze">Re-analyse</string>
-    <string name="post_report">Report to authority</string>
+    <string name="post_report">Report to campus unit</string>
     <string name="report_saved">Saved locally</string>
-    <string name="pollution_index">Pollution index</string>
-    <string name="grade">Severity</string>
+    <string name="pollution_index">Obstruction index</string>
+    <string name="grade">Passability</string>
     <string name="confidence">Confidence</string>
-    <string name="suspected_type">Suspected source</string>
+    <string name="suspected_type">Hazard type</string>
     <string name="evidence">Visual evidence</string>
     <string name="evidence_breakdown">Evidence breakdown</string>
     <string name="engine_on_device">On-device engine</string>
     <string name="engine_cloud">Cloud AI</string>
     <string name="engine_cloud_model">Cloud AI · deepseek-flash</string>
-    <string name="engine_offline_note">Offline — analysed with the on-device engine.</string>
+    <string name="engine_offline_note">Offline — analysed with the on-device road engine.</string>
     <string name="engine_cloud_note">Analysed with DeepSeek vision.</string>
-    <string name="detect_hint_title">Point at the water, not the sky</string>
-    <string name="detect_hint_body">Include a bank, pipe or object for scale, keep the sun behind you, and fill the frame with the water surface.</string>
+    <string name="detect_hint_title">Point at the walkway or road surface</string>
+    <string name="detect_hint_body">Include a kerb, drain grate or path edge for scale, avoid strong glare, and fill the frame with the muddy or flooded section.</string>
     <string name="not_run">Photo not analysed yet</string>
 
-    <!-- Grade names -->
-    <string name="grade_r0">No obvious pollution</string>
-    <string name="grade_r1">Slight</string>
-    <string name="grade_r2">Moderate</string>
-    <string name="grade_r3">Heavy</string>
-    <string name="grade_r4">Severe</string>
-    <string name="grade_r0_advice">No obvious pollution. Keep an eye on the stream and report again if it changes.</string>
-    <string name="grade_r1_advice">Slight signs of pollution. Saved as a record; it is not escalated on its own.</string>
-    <string name="grade_r2_advice">Moderate pollution. This will be filed with the local authority for review.</string>
-    <string name="grade_r3_advice">Heavy pollution. Filed with the authority and flagged for survey.</string>
-    <string name="grade_r4_advice">Severe pollution. Filed immediately and flagged as high priority. If there is an active discharge, call the national hotline as well.</string>
+    <!-- Grade names (P0-P4 road passability) -->
+    <string name="grade_r0">Dry &amp; passable</string>
+    <string name="grade_r1">Damp</string>
+    <string name="grade_r2">Muddy / caution</string>
+    <string name="grade_r3">Flooded / difficult</string>
+    <string name="grade_r4">Impassable</string>
+    <string name="grade_r0_advice">Walkway looks dry and convenient to pass. No maintenance ticket needed.</string>
+    <string name="grade_r1_advice">Slightly damp or minor splash spots. Saved locally as a reference record.</string>
+    <string name="grade_r2_advice">Muddy or shallow puddles observed. Filed to alert fellow commuters and notify UM maintenance.</string>
+    <string name="grade_r3_advice">Deep puddles, heavy mud, or blocked drainage. Filed with JPPHB and flagged to avoid in route recommendations.</string>
+    <string name="grade_r4_advice">Severely flooded, washed out, or blocked by a fallen tree. Filed as high priority; call UM Security (03-7967-7070) if dangerous.</string>
 
     <!-- Confidence -->
     <string name="conf_high">High</string>
     <string name="conf_medium">Medium</string>
     <string name="conf_low">Low</string>
-    <string name="conf_high_desc">Clear water surface, good light, a bank or object for scale.</string>
-    <string name="conf_medium_desc">Usable, but distance, glare or a close framing limit the read.</string>
-    <string name="conf_low_desc">Not enough information or the shot is obstructed. Treat the result as indicative only.</string>
+    <string name="conf_high_desc">Clear road surface, good lighting, kerb or landmark visible for scale.</string>
+    <string name="conf_medium_desc">Usable, though rain glare, distance or tight framing limits detail.</string>
+    <string name="conf_low_desc">Too blurry, dark, or obstructed. Result is indicative only.</string>
 
     <!-- Blocked -->
     <string name="blocked_title">Not filed</string>
-    <string name="blocked_low_conf">Confidence is low, so the report was not filed, to avoid a false alarm. It has been kept as a local record. Please retake the photo with a bank reference, good light and the water surface clearly in frame.</string>
-    <string name="blocked_not_water">The photo does not look like a water body. Please retake it aimed at the water surface.</string>
-    <string name="blocked_low_grade">No obvious pollution was found, so nothing was filed. The photo is kept in your history.</string>
-    <string name="blocked_offline_queue">You are offline. The report is queued and will be sent automatically once you are back online.</string>
+    <string name="blocked_low_conf">Confidence is low, so no maintenance ticket was opened to prevent false alerts. It is saved locally — retake with better lighting and a kerb or drain in frame.</string>
+    <string name="blocked_not_water">The photo does not appear to show a campus road or walkway. Please retake aimed at the ground surface.</string>
+    <string name="blocked_low_grade">The path looks clear and passable (P0/P1), so no hazard ticket was filed. Kept in your local history.</string>
+    <string name="blocked_offline_queue">You are offline. The hazard report is queued and will sync once connected.</string>
 
     <!-- Report flow -->
-    <string name="report_filed">Report filed</string>
+    <string name="report_filed">Hazard reported</string>
     <string name="ticket_number">Ticket</string>
     <string name="assigned_to">Assigned to</string>
     <string name="location">Location</string>
@@ -108,104 +108,104 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="done">Done</string>
 
     <!-- Progress -->
-    <string name="progress_title">Treatment progress</string>
-    <string name="stage_log">Task log</string>
+    <string name="progress_title">Clearance progress</string>
+    <string name="stage_log">Maintenance log</string>
     <string name="no_log_yet">No updates yet.</string>
-    <string name="percent_treated">treated</string>
-    <string name="stage_1">Filed</string>
-    <string name="stage_2">Authenticity check</string>
-    <string name="stage_3">Assigned</string>
-    <string name="stage_4">On-site survey</string>
-    <string name="stage_5">Plan approved</string>
-    <string name="stage_6">Works in progress</string>
-    <string name="stage_7">Re-testing</string>
-    <string name="stage_8">Closed</string>
+    <string name="percent_treated">cleared</string>
+    <string name="stage_1">Reported</string>
+    <string name="stage_2">Verification check</string>
+    <string name="stage_3">Dispatched</string>
+    <string name="stage_4">Site inspection</string>
+    <string name="stage_5">Work order set</string>
+    <string name="stage_6">Clearing &amp; repair</string>
+    <string name="stage_7">Passability re-check</string>
+    <string name="stage_8">Reopened</string>
     <string name="escalated">Escalated</string>
-    <string name="escalation_note">Three or more independent reports within 1 km in 72 hours</string>
+    <string name="escalation_note">Three or more independent UM reports within 1 km in 72 hours</string>
 
     <!-- Map -->
     <string name="filter_all">All</string>
-    <string name="filter_gov">Government</string>
-    <string name="filter_lab">Testing</string>
-    <string name="filter_plant">Treatment works</string>
-    <string name="filter_monitor">Monitoring</string>
-    <string name="map_offline">Basemap unavailable — showing schematic map.</string>
+    <string name="filter_gov">Municipal</string>
+    <string name="filter_lab">Shelters</string>
+    <string name="filter_plant">Shuttle</string>
+    <string name="filter_monitor">Watchpoints</string>
+    <string name="map_offline">Basemap unavailable — showing schematic view.</string>
     <string name="map_attribution">© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors</string>
     <string name="map_legend">Legend</string>
     <string name="nearby">Nearby</string>
     <string name="distance_m">%1$d m</string>
     <string name="distance_km">%1$.1f km</string>
-    <string name="book_test">Book a water test</string>
-    <string name="agency_type_gov">Government environment office</string>
-    <string name="agency_type_lab">Water testing laboratory</string>
-    <string name="agency_type_plant">Sewage treatment works</string>
-    <string name="agency_type_monitor">Water quality monitoring station</string>
-    <string name="accreditation_note">Demonstration data. Agency names are fictional and accreditation shown is illustrative.</string>
+    <string name="book_test">View on map</string>
+    <string name="agency_type_gov">Municipal drainage / emergency</string>
+    <string name="agency_type_lab">Covered walkway / rain shelter</string>
+    <string name="agency_type_plant">UM Shuttle rain stop</string>
+    <string name="agency_type_monitor">Flood &amp; rain watchpoint</string>
+    <string name="accreditation_note">Demonstration campus data for Universiti Malaya. Locations and hotlines are illustrative.</string>
 
-    <!-- Booking -->
-    <string name="booking_title">Book a water test</string>
-    <string name="booking_slot">Time slot</string>
-    <string name="booking_items">Test items</string>
-    <string name="booking_fee">Fee</string>
-    <string name="booking_fee_value">Quoted on site</string>
-    <string name="booking_materials">Bring</string>
-    <string name="booking_materials_value">500 mL sample in a clean bottle, plus photo and location</string>
-    <string name="booking_confirm">Confirm booking</string>
-    <string name="booking_created">Booking confirmed</string>
-    <string name="booking_number">Booking number</string>
+    <!-- Booking (legacy keys retained for compatibility, repurposed for Shelter details) -->
+    <string name="booking_title">Shelter &amp; route info</string>
+    <string name="booking_slot">Hours</string>
+    <string name="booking_items">Features</string>
+    <string name="booking_fee">Access</string>
+    <string name="booking_fee_value">Free for UM community</string>
+    <string name="booking_materials">Tips</string>
+    <string name="booking_materials_value">Connected covered walkway with slip-resistant paving</string>
+    <string name="booking_confirm">Confirm</string>
+    <string name="booking_created">Confirmed</string>
+    <string name="booking_number">Reference</string>
     <string name="booking_cancel">Cancel</string>
-    <string name="booking_reschedule">Reschedule</string>
-    <string name="booking_cancelled">Booking cancelled</string>
-    <string name="booking_rescheduled">Booking rescheduled</string>
-    <string name="booking_none">No bookings yet</string>
-    <string name="booking_status_booked">Booked</string>
+    <string name="booking_reschedule">Update</string>
+    <string name="booking_cancelled">Cancelled</string>
+    <string name="booking_rescheduled">Updated</string>
+    <string name="booking_none">No saved items</string>
+    <string name="booking_status_booked">Active</string>
     <string name="booking_status_cancelled">Cancelled</string>
-    <string name="booking_status_done">Report issued</string>
-    <string name="report_ready">Test report available</string>
+    <string name="booking_status_done">Completed</string>
+    <string name="report_ready">Condition update available</string>
     <string name="report_match">Matches your photo assessment</string>
     <string name="report_mismatch">Differs from your photo assessment</string>
 
     <!-- Leaderboard -->
-    <string name="leaderboard_title">Leaderboard</string>
-    <string name="leaderboard_city">City</string>
-    <string name="leaderboard_country">National</string>
-    <string name="leaderboard_hidden">Fewer than 5 active reporters in this city, so the city board is hidden to protect identities.</string>
-    <string name="leaderboard_metric">Valid finds</string>
+    <string name="leaderboard_title">Campus Contributors</string>
+    <string name="leaderboard_city">UM Campus</string>
+    <string name="leaderboard_country">All Zones</string>
+    <string name="leaderboard_hidden">Fewer than 5 active contributors here, so the board is hidden to protect privacy.</string>
+    <string name="leaderboard_metric">Verified alerts</string>
     <string name="leaderboard_you">You</string>
     <string name="leaderboard_rank">#%1$d</string>
-    <string name="leaderboard_newcomer">Under 5 reports — not ranked yet</string>
-    <string name="leaderboard_rules">Only valid, de-duplicated reports count. Anonymous reports are not ranked.</string>
+    <string name="leaderboard_newcomer">Under 5 alerts — not ranked yet</string>
+    <string name="leaderboard_rules">Only verified, de-duplicated road hazard reports (P2+) count. Anonymous reports are not ranked.</string>
 
     <!-- Feedback -->
-    <string name="feedback_title">Task feedback</string>
+    <string name="feedback_title">Clearance feed</string>
     <string name="my_reports">Submitted</string>
-    <string name="in_progress">In progress</string>
-    <string name="closed">Closed</string>
+    <string name="in_progress">Clearing</string>
+    <string name="closed">Reopened</string>
     <string name="avg_response">Avg. response</string>
     <string name="hours">%1$.1f h</string>
-    <string name="feed_title">All ticket activity</string>
-    <string name="confirm_treated">Confirm it has been treated</string>
-    <string name="dispute_treated">Dispute</string>
-    <string name="confirmed_thanks">Thanks — your confirmation has been recorded.</string>
-    <string name="disputed_thanks">Dispute filed. The case will be re-inspected.</string>
+    <string name="feed_title">All campus road tickets</string>
+    <string name="confirm_treated">Confirm path is clear</string>
+    <string name="dispute_treated">Still obstructed</string>
+    <string name="confirmed_thanks">Thanks — your passability confirmation was recorded.</string>
+    <string name="disputed_thanks">Feedback submitted. The road spot will be re-inspected.</string>
     <string name="authority_on_time">On-time rate</string>
     <string name="authority_transparency">Transparency</string>
 
     <!-- Profile / settings -->
-    <string name="my_finds">Valid finds</string>
+    <string name="my_finds">Valid alerts</string>
     <string name="open_cases">Open</string>
-    <string name="closed_cases">Closed</string>
+    <string name="closed_cases">Cleared</string>
     <string name="avg_progress">Avg. progress</string>
-    <string name="my_reports_title">My reports</string>
-    <string name="my_bookings_title">My bookings</string>
+    <string name="my_reports_title">My road reports</string>
+    <string name="my_bookings_title">Saved items</string>
     <string name="settings">Settings</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_zh">中文</string>
-    <string name="settings_auto_report">Auto-file reports</string>
-    <string name="settings_auto_report_desc">File reports automatically when severity is moderate or above</string>
+    <string name="settings_auto_report">Auto-file road alerts</string>
+    <string name="settings_auto_report_desc">File a maintenance ticket automatically when road condition is P2 (Muddy) or worse</string>
     <string name="settings_anonymous">Stay anonymous on leaderboards</string>
-    <string name="settings_anonymous_desc">Your reports still count, but your name is hidden</string>
+    <string name="settings_anonymous_desc">Your alerts still help route predictions, but your nickname is hidden</string>
     <string name="settings_location">Location precision</string>
     <string name="settings_location_1000">Coarse — 1 km</string>
     <string name="settings_location_500">Medium — 500 m</string>
@@ -228,115 +228,115 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
     <string name="delete_local_data">Delete local data</string>
-    <string name="delete_local_data_desc">Removes photos, reports and bookings stored on this device</string>
+    <string name="delete_local_data_desc">Removes photos, road reports and preferences stored on this device</string>
 
-    <!-- Suspected source -->
-    <string name="type_domestic">Untreated domestic discharge</string>
-    <string name="type_industrial">Industrial wastewater</string>
-    <string name="type_livestock">Farm / livestock runoff</string>
-    <string name="type_black_odorous">Black, odorous or green water</string>
-    <string name="type_dumping">Waste dumping</string>
-    <string name="type_construction">Construction silt</string>
-    <string name="type_oil">Oil or fuel film</string>
-    <string name="type_unknown">Unclear</string>
+    <!-- Suspected road hazard types -->
+    <string name="type_domestic">Standing puddle / poor drainage</string>
+    <string name="type_industrial">Deep flash flood / submerged path</string>
+    <string name="type_livestock">Muddy footpath / clay runoff</string>
+    <string name="type_black_odorous">Slippery moss &amp; wet leaves</string>
+    <string name="type_dumping">Blocked storm drain / fallen branch</string>
+    <string name="type_construction">Construction mud &amp; gravel wash</string>
+    <string name="type_oil">Slippery road film / oil sheen</string>
+    <string name="type_unknown">Unclear surface hazard</string>
 
     <!-- Evidence dimensions -->
-    <string name="dim_color">Colour and turbidity</string>
-    <string name="dim_floatables">Floating debris</string>
-    <string name="dim_foam_oil">Foam and oil film</string>
-    <string name="dim_state">Water surface and bank</string>
-    <string name="dim_eutro">Algal growth</string>
+    <string name="dim_color">Mud &amp; standing water</string>
+    <string name="dim_floatables">Fallen branches &amp; debris</string>
+    <string name="dim_foam_oil">Runoff &amp; slippery sheen</string>
+    <string name="dim_state">Walkway &amp; drain state</string>
+    <string name="dim_eutro">Moss &amp; wet foliage</string>
     <string name="dim_quality">Photo quality</string>
 
     <!-- Log text -->
-    <string name="log_submitted">Ticket opened and queued for pooling.</string>
-    <string name="log_pooled">Passed the photo authenticity and duplicate check (perceptual hash).</string>
-    <string name="log_dispatched">Dispatched to %1$s by administrative area.</string>
-    <string name="log_verified">An officer attended and confirmed the pollution on site; evidence photographed.</string>
-    <string name="log_filed">A clean-up plan and responsible unit have been agreed; added to this quarter’s programme.</string>
-    <string name="log_treating">Interception works and dredging started.</string>
-    <string name="log_treating_progress">Interception pipes are complete; dredging and ecological restoration are under way.</string>
-    <string name="log_treating_done">Main works complete; awaiting a re-test.</string>
-    <string name="log_retest">A third-party sampling re-test has been arranged.</string>
-    <string name="log_closed">Re-test shows improvement. Accepted and the ticket is closed.</string>
-    <string name="log_dispute">Reporter disagreed: %1$s. The ticket was returned to “%2$s” for a second inspection.</string>
-    <string name="log_urge">Progress is below 25% with no update for 7 days, so an automatic reminder was issued and copied to the supervising office.</string>
-    <string name="log_escalate">%1$d different users reported the same water body nearby within 72 hours. The ticket was escalated and dispatched with priority.</string>
-    <string name="role_platform">Platform</string>
-    <string name="role_authority">Authority</string>
-    <string name="role_operator">Works operator</string>
-    <string name="role_lab">Laboratory</string>
-    <string name="role_user">Reporter</string>
+    <string name="log_submitted">Road hazard ticket opened and queued for verification.</string>
+    <string name="log_pooled">Passed photo authenticity and duplicate check (perceptual hash).</string>
+    <string name="log_dispatched">Dispatched to %1$s for campus inspection.</string>
+    <string name="log_verified">Maintenance crew inspected the path and confirmed muddy/flooded conditions on site.</string>
+    <string name="log_filed">Drain clearing and surface repair work order scheduled.</string>
+    <string name="log_treating">Drain unblocking, silt removal, and anti-slip treatment started.</string>
+    <string name="log_treating_progress">Storm drains cleared; re-graveling and surface washing under way.</string>
+    <string name="log_treating_done">Clearance work complete; awaiting dry-path passability check.</string>
+    <string name="log_retest">Follow-up inspection after rain scheduled.</string>
+    <string name="log_closed">Path verified passable and safe. Ticket closed.</string>
+    <string name="log_dispute">Student feedback: %1$s. Ticket returned to “%2$s” for re-inspection.</string>
+    <string name="log_urge">Progress is below 25% with no update for 7 days; automatic reminder sent to campus management.</string>
+    <string name="log_escalate">%1$d UM commuters independently reported this road section within 72 hours. Ticket escalated with priority.</string>
+    <string name="role_platform">UM RainPath</string>
+    <string name="role_authority">Maintenance</string>
+    <string name="role_operator">Grounds crew</string>
+    <string name="role_lab">Field check</string>
+    <string name="role_user">Commuter</string>
 
     <!-- Badges -->
-    <string name="badge_guardian">River guardian</string>
-    <string name="badge_observer">River observer</string>
-    <string name="badge_driver">Clean-up driver</string>
-    <string name="badge_streak">7-day river patrol</string>
+    <string name="badge_guardian">RainPath Guardian</string>
+    <string name="badge_observer">Campus Scout</string>
+    <string name="badge_driver">Clear-Path Helper</string>
+    <string name="badge_streak">7-day rain watch</string>
 
     <!-- Sample evidence statements (translatable history) -->
-    <string name="ev_heavy_color">Water is deep black with greyish-white foam; a discharge pipe is visible on the bank.</string>
-    <string name="ev_moderate_color">Green algal film covers the surface, with dense persistent foam.</string>
-    <string name="ev_mild_color">Water is yellowish and turbid, with household debris collecting at the edge.</string>
-    <string name="ev_clean_color">Surface is clear; submerged structure and reflections are visible.</string>
-    <string name="ev_blurred">The frame is out of focus, so the surface cannot be read reliably.</string>
-    <string name="ev_night">Light is too low; the surface detail is unreliable.</string>
-    <string name="ev_screenshot">The image appears to be a photo of a screen.</string>
-    <string name="ev_demo_note">A persistent discharge enters the river at the bank.</string>
+    <string name="ev_heavy_color">Deep muddy brown floodwater submerges the walkway, with fallen branches blocking the storm drain.</string>
+    <string name="ev_moderate_color">Thick muddy runoff and slippery wet moss patches cover most of the sloped path.</string>
+    <string name="ev_mild_color">Shallow rainwater puddles and washed-in leaves narrow the pedestrian kerb.</string>
+    <string name="ev_clean_color">Covered concrete walkway is dry, clean, and unobstructed.</string>
+    <string name="ev_blurred">The frame is out of focus, so surface mud or water depth cannot be judged reliably.</string>
+    <string name="ev_night">Lighting is too low to inspect the pavement condition reliably.</string>
+    <string name="ev_screenshot">The image appears to be a photo of a screen rather than a live campus road.</string>
+    <string name="ev_demo_note">Heavy afternoon downpour caused muddy slope runoff across the pedestrian path.</string>
 
-    <!-- Standard references (illustrative only) -->
-    <string name="std_eqa">Environmental Quality Act 1974 · regulations shown for illustration</string>
-    <string name="std_drainage">Drainage and local-authority by-laws · illustrative</string>
-    <string name="std_sewage">Sewage works guidance · illustrative</string>
-    <string name="std_river">River water quality classification · illustrative</string>
+    <!-- Standard references (campus rain guidelines) -->
+    <string name="std_eqa">UM Campus Emergency &amp; JPPHB Facility Maintenance SOP · illustrative</string>
+    <string name="std_drainage">DBKL Stormwater &amp; Flash Flood Response Guidelines · illustrative</string>
+    <string name="std_sewage">UM Safe Campus Covered Walkway Network · illustrative</string>
+    <string name="std_river">MET Malaysia Heavy Rain &amp; Thunderstorm Advisories · illustrative</string>
 
     <!-- On-device evidence notes -->
-    <string name="note_color_dark">Large parts of the water are black; light penetration is clearly reduced.</string>
-    <string name="note_color_green">The water is distinctly green, suggesting algal growth or stagnant sewage.</string>
-    <string name="note_color_murky">The water is turbid, with visible suspended solids and low clarity.</string>
-    <string name="note_float_many">Sheets of floating debris and household waste are clearly visible.</string>
-    <string name="note_float_some">Scattered floating objects are visible in places.</string>
-    <string name="note_foam">Persistent foam or a reflective oil film is visible on the surface.</string>
-    <string name="note_state">Wash marks on the bank; the water looks stagnant.</string>
-    <string name="note_eutro">A green algal film or bloom is forming on the surface.</string>
-    <string name="note_quality">Shot quality limits confidence in the result.</string>
-    <string name="note_clean">No clear abnormality in colour, floating matter or foam.</string>
+    <string name="note_color_dark">Large dark puddles or submerged asphalt detected across the frame.</string>
+    <string name="note_color_green">Slippery wet moss or leaf litter covers portions of the walkway.</string>
+    <string name="note_color_murky">Muddy brown clay runoff and turbid puddles obscure the paving.</string>
+    <string name="note_float_many">Fallen branches, washed litter, or gravel debris obstruct the path.</string>
+    <string name="note_float_some">Scattered twigs and wet leaves visible along the curb.</string>
+    <string name="note_foam">Surface runoff sheen or standing puddle reflection detected.</string>
+    <string name="note_state">Drain overflow marks and soggy shoulders along the path edge.</string>
+    <string name="note_eutro">Damp moss patches increase slip risk after rainfall.</string>
+    <string name="note_quality">Photo quality limits confidence in passability grading.</string>
+    <string name="note_clean">No obvious mud, deep puddles, or obstacles detected on the walkway.</string>
 
     <!-- Demo scenes -->
-    <string name="scene_heavy_title">Heavy · industrial black water</string>
-    <string name="scene_heavy_sub">A black discharge running from a pipe on the bank</string>
-    <string name="scene_heavy_note">Water is deep black with greyish-white foam; a discharge pipe is visible on the bank.</string>
-    <string name="scene_moderate_title">Moderate · algae and foam</string>
-    <string name="scene_moderate_sub">Campus lake · green algae mats with persistent foam</string>
-    <string name="scene_moderate_note">Green algal film covers the surface, with dense persistent foam.</string>
-    <string name="scene_mild_title">Slight · turbid with debris</string>
-    <string name="scene_mild_sub">College drain · yellowish, turbid water carrying litter</string>
-    <string name="scene_mild_note">Water is yellowish and turbid, with household debris collecting at the edge.</string>
-    <string name="scene_clean_title">No obvious pollution · clear surface</string>
-    <string name="scene_clean_sub">Campus stream · an ordinary clear reach</string>
-    <string name="scene_clean_note">Surface is clear; submerged structure and reflections are visible.</string>
+    <string name="scene_heavy_title">P4 Impassable · flash flood &amp; blocked drain</string>
+    <string name="scene_heavy_sub">Tasik Varsiti low path · ankle-deep muddy water &amp; fallen branch</string>
+    <string name="scene_heavy_note">Deep muddy brown floodwater submerges the walkway, with fallen branches blocking the storm drain.</string>
+    <string name="scene_moderate_title">P3 Difficult · muddy slope &amp; slippery moss</string>
+    <string name="scene_moderate_sub">FSKTM side slope · clay mud runoff &amp; slick moss</string>
+    <string name="scene_moderate_note">Thick muddy runoff and slippery wet moss patches cover most of the sloped path.</string>
+    <string name="scene_mild_title">P2 Caution · puddles &amp; wet debris</string>
+    <string name="scene_mild_sub">KK12 walkway · shallow puddles and leaves at the curb</string>
+    <string name="scene_mild_note">Shallow rainwater puddles and washed-in leaves narrow the pedestrian kerb.</string>
+    <string name="scene_clean_title">P0 Passable · dry covered corridor</string>
+    <string name="scene_clean_sub">UM Central Library · sheltered paved walkway</string>
+    <string name="scene_clean_note">Covered concrete walkway is dry, clean, and unobstructed.</string>
     <string name="scene_blurred_title">Low confidence · out of focus</string>
-    <string name="scene_blurred_sub">A photo that failed to focus</string>
+    <string name="scene_blurred_sub">Motion blur while walking in rain</string>
     <string name="scene_screenshot_title">Low confidence · photo of a screen</string>
     <string name="scene_screenshot_sub">Re-photographed from a display</string>
-    <string name="scene_night_title">Low confidence · shot at night</string>
-    <string name="scene_night_sub">Insufficient light on the water</string>
+    <string name="scene_night_title">Low confidence · dark unlit path</string>
+    <string name="scene_night_sub">Too dark to inspect pavement condition</string>
 
     <!-- Mock capture -->
     <string name="mock_camera">Demo capture</string>
-    <string name="mock_camera_note">The emulator has no real camera; this generates a synthetic photo with the selected visual features.</string>
+    <string name="mock_camera_note">The emulator has no real camera; this generates a synthetic UM campus road photo for testing.</string>
     <string name="gallery_note">Choosing from the gallery opens the system picker.</string>
 
     <!-- Engine fallback notices -->
-    <string name="fallback_no_key">No DeepSeek key configured, so the on-device engine was used.</string>
-    <string name="fallback_no_network">No network, so the on-device engine was used.</string>
+    <string name="fallback_no_key">No DeepSeek key configured, so the on-device road engine was used.</string>
+    <string name="fallback_no_network">No network, so the on-device road engine was used.</string>
     <string name="fallback_forced_local">Recognition engine is set to on-device only.</string>
     <string name="fallback_cloud_failed">Cloud recognition failed (%1$s); the on-device engine was used instead.</string>
 
     <!-- API key screen -->
     <string name="settings_api_key">Cloud AI credential</string>
     <string name="api_key_title">How the credential works</string>
-    <string name="api_key_body">Use a gateway token (st:…) issued by your own proxy gateway. The real model key never leaves the server, so unpacking the APK reveals nothing usable. Without a credential the app still works — every photo is analysed by the on-device engine.</string>
+    <string name="api_key_body">Use a gateway token (st:…) issued by your own proxy gateway. The real model key never leaves the server, so unpacking the APK reveals nothing usable. Without a credential the app still works — every road photo is analysed by the on-device engine.</string>
     <string name="api_key_label">API key</string>
     <string name="api_key_storage">Encrypted with an Android Keystore AES-GCM key before it touches disk, and sent only to the gateway you configure. This does not defend against a memory dump on a live device, but it does stop plain-text leaks through file copies, backups or adb.</string>
     <string name="api_key_test">Connection test</string>
@@ -346,45 +346,45 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="api_key_failed">Test failed.</string>
     <string name="api_key_clear">Clear key</string>
     <string name="api_key_usage">What gets sent</string>
-    <string name="api_key_usage_body">A downscaled copy of the photo (longest side 1280 px) plus a fixed instruction prompt. No account name, phone number or precise address is included. Every result screen shows whether the answer came from the on-device engine, the gateway or a direct call.</string>
+    <string name="api_key_usage_body">A downscaled copy of the road photo (longest side 1280 px) plus a fixed prompt. No account name, phone number or precise home address is included. Every result screen shows whether the answer came from the on-device engine, the gateway or a direct call.</string>
 
     <!-- Ticket log actors and texts -->
-    <string name="role_treatment_org">Treatment unit</string>
-    <string name="log_created">Ticket created and waiting to enter the review pool.</string>
-    <string name="log_treating_start">Interception works and dredging started.</string>
-    <string name="log_treating_mid">Interception pipes completed; dredging and ecological restoration under way.</string>
+    <string name="role_treatment_org">Maintenance crew</string>
+    <string name="log_created">Road hazard ticket created and waiting for verification.</string>
+    <string name="log_treating_start">Drain clearing and mud removal started.</string>
+    <string name="log_treating_mid">Storm drain unblocked; path hosing and anti-slip gravel work under way.</string>
     <string name="log_generic">Status updated.</string>
-    <string name="log_urged">Progress stayed below 25% with no new log for 7 days, so an automatic reminder was raised and copied to the supervising department.</string>
-    <string name="log_escalated">%1$s different users reported the same water body nearby within 72 hours, so the ticket was escalated and prioritised.</string>
+    <string name="log_urged">Progress stayed below 25% with no update for 7 days; automatic reminder sent to UM facility supervision.</string>
+    <string name="log_escalated">%1$s different UM users reported the same flooded/muddy spot within 72 hours, so the ticket was escalated and prioritised.</string>
 
     <!-- Rank badges -->
-    <string name="badge_river_guardian">River Guardian</string>
-    <string name="badge_river_watcher">River Watcher</string>
+    <string name="badge_river_guardian">RainPath Guardian</string>
+    <string name="badge_river_watcher">Campus Scout</string>
 
-    <!-- Agency detail / booking -->
-    <string name="agency_address">Address</string>
+    <!-- Agency detail / shelter details -->
+    <string name="agency_address">Location</string>
     <string name="agency_distance">Distance</string>
-    <string name="agency_phone">Phone</string>
-    <string name="agency_hours">Opening hours</string>
-    <string name="agency_standard">Reporting standard</string>
-    <string name="agency_demo_data">This entry is demonstration data and has not been verified by the authority. A production build must show the data source and the date it was last confirmed.</string>
-    <string name="agency_booking_title">Sample drop-off</string>
-    <string name="agency_accredited">Accredited lab (demo declaration)</string>
-    <string name="agency_tests">Test items</string>
-    <string name="agency_fee">Reference fee</string>
-    <string name="agency_quote">Quote on request</string>
-    <string name="agency_materials">What to bring</string>
-    <string name="agency_booking_note">A booking only reserves a slot. Fees and test items are confirmed by the lab on site. The lab issues the report and it is attached to your ticket for the visual-vs-measured comparison.</string>
-    <string name="agency_book_slot">Book a drop-off slot</string>
-    <string name="agency_gov_channel">Official complaint channels for water pollution remain the authority hotlines. A report filed here is a lead, not a statutory complaint, and does not open an enforcement case.</string>
-    <string name="booking_success">Booked</string>
-    <string name="booking_code">Booking code</string>
-    <string name="booking_agency">Lab</string>
-    <string name="booking_tests">Test items</string>
-    <string name="booking_reminder">Bring your sample (≥500 mL, kept cold) and an ID to the front desk and quote the booking code. You can cancel from Profile → My bookings up to 4 hours before the slot.</string>
+    <string name="agency_phone">Hotline / Contact</string>
+    <string name="agency_hours">Hours</string>
+    <string name="agency_standard">Guideline</string>
+    <string name="agency_demo_data">Campus demonstration data for Universiti Malaya. Verify live schedules or emergency numbers with official UM notices.</string>
+    <string name="agency_booking_title">Covered Shelter &amp; Walkway Info</string>
+    <string name="agency_accredited">Verified sheltered access (demo)</string>
+    <string name="agency_tests">Available amenities</string>
+    <string name="agency_fee">Access</string>
+    <string name="agency_quote">Free for UM community</string>
+    <string name="agency_materials">Commuter tips</string>
+    <string name="agency_booking_note">Covered walkway hubs keep commuters dry between faculties during heavy rain and connect directly to safe-route paths on the Forecast map.</string>
+    <string name="agency_book_slot">Back to Forecast Map</string>
+    <string name="agency_gov_channel">For urgent campus hazards (fallen trees, power lines, deep flash floods), call UM Security (03-7967-7070) or JPPHB directly. App tickets complement, not replace, emergency dispatch.</string>
+    <string name="booking_success">Confirmed</string>
+    <string name="booking_code">Reference</string>
+    <string name="booking_agency">Facility</string>
+    <string name="booking_tests">Amenities</string>
+    <string name="booking_reminder">Check live weather updates on the Forecast map before heading out.</string>
     <string name="booking_pick_date">Pick a date</string>
     <string name="booking_pick_slot">Pick a slot</string>
-    <string name="booking_pick_tests">Test items</string>
+    <string name="booking_pick_tests">Amenities</string>
     <string name="booking_multi">Multiple allowed</string>
     <string name="day_today">Today</string>
     <string name="day_tomorrow">Tomorrow</string>
@@ -393,251 +393,251 @@ Automatic reports create a record in this system; routing and handling times are
 
     <!-- Misc -->
     <string name="offline">Offline</string>
-    <string name="permission_camera_denied">Camera permission denied — you can still choose a photo from the gallery.</string>
+    <string name="permission_camera_denied">Camera permission denied — you can still choose a road photo from the gallery.</string>
     <string name="demo_notice">Demonstration build · data stays on this device</string>
 
     <!-- Detail screens -->
     <string name="not_found">Record not found</string>
-    <string name="report_detail">Report detail</string>
+    <string name="report_detail">Hazard report detail</string>
     <string name="accuracy_short">accuracy %1$dm</string>
-    <string name="waterbody">Water body</string>
+    <string name="waterbody">Road / walkway</string>
     <string name="report_status">Report status</string>
     <string name="confidence_label">Confidence</string>
     <string name="extra_note">Additional note</string>
-    <string name="low_conf_note">Low-confidence records are not filed and do not count towards the leaderboard. Please retake the photo with a bank-side reference object in frame and avoid backlight or heavy glare.</string>
-    <string name="manual_submit">Submit this record manually</string>
-    <string name="linked_ticket">Linked ticket</string>
-    <string name="view_task_log">View treatment task log</string>
-    <string name="calibration_title">Visual result vs lab measurement</string>
-    <string name="calibration_desc">For quantitative data, book a sample drop-off from the Map tab. Once the lab fills in the report it appears here and joins the model calibration set.</string>
-    <string name="calibration_demo">(Demonstration values, not a real test result)</string>
-    <string name="ticket_title">Treatment task ticket</string>
-    <string name="created_at">Created</string>
-    <string name="sla_deadline">Committed deadline</string>
-    <string name="joint_reports">Joint reports</string>
-    <string name="people_count">%1$d people</string>
+    <string name="low_conf_note">Low-confidence records are not filed and do not affect passability forecasts. Please retake the photo with good lighting and the walkway clearly in frame.</string>
+    <string name="manual_submit">Submit this road alert manually</string>
+    <string name="linked_ticket">Linked maintenance ticket</string>
+    <string name="view_task_log">View clearance log</string>
+    <string name="calibration_title">Simulated road &amp; weather telemetry</string>
+    <string name="calibration_desc">Estimated rainfall, puddle depth, mud coverage, and drainage flow correlated with this photo\'s obstruction score.</string>
+    <string name="calibration_demo">(Demonstration telemetry values for academic prototype)</string>
+    <string name="ticket_title">Road clearance ticket</string>
+    <string name="created_at">Reported</string>
+    <string name="sla_deadline">Target clearance</string>
+    <string name="joint_reports">Corroborations</string>
+    <string name="people_count">%1$d commuters</string>
     <string name="urged_label">Reminder</string>
-    <string name="urged_value">Auto-reminded (progress &lt;25% and no log for 7 days)</string>
-    <string name="overdue_tip">Overdue by %1$d day(s) — you may raise a dispute to request an explanation.</string>
-    <string name="stage_progress">Stage progress</string>
-    <string name="server_computed">Computed server-side; the client is read-only</string>
-    <string name="task_log">Task log</string>
+    <string name="urged_value">Auto-reminded (progress &lt;25% and no update for 7 days)</string>
+    <string name="overdue_tip">Overdue by %1$d day(s) — you may report that the path is still obstructed.</string>
+    <string name="stage_progress">Clearance stages</string>
+    <string name="server_computed">Computed from verified workflow stages</string>
+    <string name="task_log">Maintenance log</string>
     <string name="entry_count">%1$d entries</string>
-    <string name="my_feedback">My feedback</string>
-    <string name="dispute_btn">Treated / dispute</string>
-    <string name="thank_btn">Confirm outcome</string>
+    <string name="my_feedback">My verification</string>
+    <string name="dispute_btn">Still muddy / dispute</string>
+    <string name="thank_btn">Confirm passable</string>
     <string name="thanked">Confirmed</string>
-    <string name="verify_title">Re-check with a fresh photo</string>
+    <string name="verify_title">Re-check path with a fresh photo</string>
     <string name="verify_sub">Local vision engine, no upload</string>
-    <string name="verify_desc">Take a new photo of the same spot to check whether the pollution is actually gone. The engine runs on this device; if the result clears the site the ticket is marked for closing.</string>
+    <string name="verify_desc">Take a new photo of the same walkway after rain subsides or clearing finishes. If the path scores below P2, clearance progress advances automatically.</string>
     <string name="verify_btn">Open camera and re-check</string>
     <string name="verify_running">Analysing…</string>
-    <string name="verify_result_cleared">Looks treated</string>
-    <string name="verify_result_pending">Still polluted</string>
+    <string name="verify_result_cleared">Path looks clear</string>
+    <string name="verify_result_pending">Still muddy / wet</string>
     <string name="verify_result_detail">Index %1$d · grade %2$s · confidence %3$d%%</string>
     <string name="verify_result_engine">Engine: %1$s</string>
-    <string name="simulate_advance">Simulate next government stage (demo)</string>
-    <string name="dispute_dialog_title">Submit feedback</string>
-    <string name="dispute_dialog_desc">Describe what you actually see (for example "cleared already" or "only the litter was removed, the outfall was not checked"). The ticket returns to On-site verification and progress is recomputed from the new stage.</string>
-    <string name="dispute_hint">Your feedback (optional)</string>
-    <string name="dispute_default">On-site condition does not match the reported status</string>
+    <string name="simulate_advance">Simulate next clearance stage (demo)</string>
+    <string name="dispute_dialog_title">Report path still obstructed</string>
+    <string name="dispute_dialog_desc">Describe what you still see on site (e.g. "puddle returned after afternoon rain" or "mud still slippery near stairs"). The ticket returns to Site inspection.</string>
+    <string name="dispute_hint">Your on-site update (optional)</string>
+    <string name="dispute_default">Walkway is still muddy or flooded on site</string>
     <string name="submit">Submit</string>
-    <string name="standards_warning">Every limit value on this page is currently marked "to be verified". Before release each value must be taken from the source standard text and written into assets/standards.json together with the clause number and the applicable version.</string>
-    <string name="std_msma_desc">Malaysia\'s principal water pollution legislation; licence conditions and effluent limits for premises discharging into inland waters.</string>
-    <string name="std_inwqs_desc">Class I–V water quality classes and parameter limits used to judge what a receiving water body must meet.</string>
-    <string name="std_sewage_desc">Standard A and Standard B effluent limits for sewage and industrial effluent discharge.</string>
-    <string name="std_doe_desc">The authority that receives pollution reports and issues enforcement action in Malaysia.</string>
-    <string name="limit_pending">Limit to be verified</string>
-    <string name="why_no_ratio_title">Why doesn\'t the app report an "exceedance ratio"?</string>
-    <string name="why_no_ratio_desc">A photograph cannot measure dissolved oxygen, ammonia nitrogen or heavy metals, so any "exceedance ratio" derived from an image is pseudo-quantitative. This app only produces a visual anomaly index that is independent of any standard; a legally valid conclusion requires on-site sampling by an accredited laboratory.</string>
+    <string name="standards_warning">Emergency contacts and drainage advisories below are prepared for Universiti Malaya campus commuters. In life-threatening floods or landslides, always dial 999 immediately.</string>
+    <string name="std_msma_desc">24/7 Universiti Malaya Campus Security hotline (03-7967-7070) for fallen trees, flash floods, or urgent student assistance.</string>
+    <string name="std_inwqs_desc">UM Development &amp; Estate Maintenance Department (JPPHB, 03-7967-3500) for blocked campus storm drains, muddy slopes, and damaged paving.</string>
+    <string name="std_sewage_desc">Residential College Management Office (03-7967-3200) for KK1–KK12 walkways, sheltered links, and hostel access paths.</string>
+    <string name="std_doe_desc">DBKL Drainage &amp; Civil Defence (1-800-88-3255 / 999) for major perimeter road flooding along Jalan Universiti and Pantai Valley.</string>
+    <string name="limit_pending">Emergency contact</string>
+    <string name="why_no_ratio_title">Why are passability predictions advisory?</string>
+    <string name="why_no_ratio_desc">Tropical storms in Kuala Lumpur can intensify within minutes, and blocked drains can pool water rapidly. UM RainPath combines weather forecasts, recent student reports, and walkway surface data to highlight convenient vs muddy routes — always exercise caution on site.</string>
     <string name="about_title">About &amp; privacy</string>
     <string name="about_engine_line">Engine: %1$s</string>
     <string name="data_handling_title">How your data is handled</string>
-    <string name="data_1">Detection runs on this device — photos and pixel data never leave the phone unless you enable cloud AI</string>
-    <string name="data_2">A report only uploads a compressed photo, capture time, location (accuracy can be reduced to 1 km) and the detection result</string>
-    <string name="data_3">Faces, plates and house numbers are blurred before upload</string>
-    <string name="data_4">Location accuracy can be downgraded; anonymous reports are excluded from the leaderboard</string>
-    <string name="data_5">You can delete all local records and account data at any time; the server keeps ticket records that it is required to retain</string>
+    <string name="data_1">Road hazard detection runs on this device — photos stay local unless you enable Cloud AI</string>
+    <string name="data_2">Submitted alerts store a compressed road photo, timestamp, location (adjustable up to 1 km coarseness), and P0–P4 grade</string>
+    <string name="data_3">Avoid capturing student faces or vehicle plates; location precision can be downgraded anytime</string>
+    <string name="data_4">Live weather uses keyless Open-Meteo coordinates for UM campus only, without sending personal identifiers</string>
+    <string name="data_5">Your custom avatar and preferences stay in app-private storage on this device and can be reset anytime</string>
     <string name="logout_clear">Log out and clear session</string>
 
     <!-- Detect screen -->
-    <string name="detect_result_title">Detection result</string>
-    <string name="detect_result_sub">Review the AI reading, then send it to the authority</string>
+    <string name="detect_result_title">Road condition result</string>
+    <string name="detect_result_sub">Review the AI passability reading, confirm grade, then submit</string>
     <string name="retake">Retake</string>
-    <string name="analyzing_steps">Colour &amp; turbidity · floatables · foam &amp; oil film · bank condition · eutrophication</string>
-    <string name="start_detect">Start detection</string>
-    <string name="report_params">Report settings</string>
-    <string name="auto_report_gov">Auto-report to the authority</string>
-    <string name="auto_report_gov_desc">Only R2 and above trigger a report; R0/R1 are kept as local drafts</string>
+    <string name="analyzing_steps">Mud &amp; puddles · fallen debris · wet runoff · drain state · moss slip risk</string>
+    <string name="start_detect">Start analysis</string>
+    <string name="report_params">Hazard report details</string>
+    <string name="auto_report_gov">Auto-file to campus maintenance</string>
+    <string name="auto_report_gov_desc">P2 (Muddy) and above trigger a road alert &amp; ticket; P0/P1 stay as local records</string>
     <string name="loc_precision">Location accuracy</string>
     <string name="prec_1km">1 km (most private)</string>
     <string name="prec_500m">500 m</string>
     <string name="prec_50m">50 m (default)</string>
-    <string name="confirm_and_report">Confirm and auto-report</string>
-    <string name="confirm_save_local">Confirm and save locally only</string>
-    <string name="captured_frame">Captured frame</string>
+    <string name="confirm_and_report">Confirm &amp; report hazard</string>
+    <string name="confirm_save_local">Confirm &amp; save locally only</string>
+    <string name="captured_frame">Captured road frame</string>
     <string name="scene_sample_tag">%1$s · sample shot</string>
     <string name="real_photo_tag">Camera photo</string>
     <string name="watermark_hint">Watermark: time · location (accuracy %1$dm)</string>
-    <string name="index_explainer">Note: the index is a weighted score of how abnormal the scene looks. It is unrelated to any statutory limit and cannot be converted into a pollutant concentration.</string>
+    <string name="index_explainer">Note: the obstruction index (0–100) estimates how muddy, flooded, or slippery the walkway looks, feeding directly into UM RainPath passability predictions.</string>
     <string name="model_line">Model: %1$s</string>
-    <string name="outcome_escalated">Reported and escalated</string>
-    <string name="outcome_reported">Reported</string>
-    <string name="platform_pool">the platform pool</string>
-    <string name="outcome_reported_body">Ticket %1$s was created and dispatched to %2$s.</string>
-    <string name="outcome_escalated_tail"> Because three or more users reported the same water body within 72 hours, it was escalated automatically.</string>
+    <string name="outcome_escalated">Reported &amp; escalated</string>
+    <string name="outcome_reported">Road alert filed</string>
+    <string name="platform_pool">UM RainPath pool</string>
+    <string name="outcome_reported_body">Ticket %1$s was created and routed to %2$s, and now updates nearby route predictions.</string>
+    <string name="outcome_escalated_tail"> Because three or more UM commuters reported this spot within 72 hours, it was escalated automatically.</string>
     <string name="outcome_blocked">Not filed</string>
     <string name="outcome_draft">Saved as a local record</string>
     <string name="outcome_failed">Submission rejected</string>
-    <string name="view_report_and_ticket">View report and ticket</string>
+    <string name="view_report_and_ticket">View report &amp; clearance ticket</string>
     <string name="back_to_retake">Back to retake</string>
-    <string name="detect_idle_sub">Take a photo of the water surface — the AI assigns a pollution grade</string>
-    <string name="detect_cta">Take a photo</string>
-    <string name="detect_cta_sub">Opens the camera to photograph the water\nPhotos stay on this device by default</string>
+    <string name="detect_idle_sub">Photograph a muddy or flooded UM walkway — AI grades passability (P0–P4)</string>
+    <string name="detect_cta">Report road hazard</string>
+    <string name="detect_cta_sub">Open camera to capture mud, puddles or blocked drains\nPhotos stay on this device by default</string>
     <string name="detect_gallery">Choose from gallery</string>
-    <string name="detect_demo_title">Or try a demo scene</string>
+    <string name="detect_demo_title">Or try a UM rain demo scene</string>
     <string name="permission_needed_title">Camera permission needed</string>
-    <string name="permission_needed_body">SewageTrace needs the camera to photograph the water. You can also pick an existing photo from the gallery.</string>
+    <string name="permission_needed_body">UM RainPath needs the camera to photograph campus road conditions. You can also pick an existing photo from the gallery.</string>
     <string name="permission_open_settings">Open app settings</string>
     <string name="camera_unavailable">No camera app found on this device. Pick a photo from the gallery instead.</string>
     <string name="capture_failed">The photo was not saved. Please try again.</string>
-    <string name="waterbody_unnamed">Unnamed water body</string>
-    <string name="waterbody_hint">e.g. Tasik Varsiti · north bank</string>
+    <string name="waterbody_unnamed">Unnamed campus path</string>
+    <string name="waterbody_hint">e.g. FSKTM side slope · near KK12 gate</string>
     <string name="cloud_add_key">Cloud AI is not configured yet — add an API key</string>
-    <string name="pick_scene">Pick a capture scene</string>
-    <string name="pick_scene_sub">Demo only: simulates different water conditions</string>
-    <string name="did_you_know">Did you know</string>
-    <string name="did_you_know_body">Clear, colourless, odourless water can still carry heavy metals or pathogens — a normal appearance does not prove the water is safe. For quantitative data, book a sample drop-off from the Map tab.</string>
+    <string name="pick_scene">Pick a road scene</string>
+    <string name="pick_scene_sub">Demo only: simulates rainy-day UM campus paths</string>
+    <string name="did_you_know">Rain commuting tip</string>
+    <string name="did_you_know_body">Your P2–P4 photo reports immediately raise the obstruction score on nearby campus segments for 72 hours, helping fellow UM students detour onto covered walkways.</string>
     <string name="shoot_arrow">Capture ›</string>
     <string name="engine_mode_local">Engine: on-device · offline</string>
     <string name="engine_mode_cloud">Engine: cloud AI ready</string>
     <string name="engine_mode_auto">Engine: auto (cloud, falls back on-device)</string>
-    <string name="engine_hint_cloud_ready">Detection sends a compressed photo to the configured cloud model and returns a graded result.</string>
-    <string name="engine_hint_cloud_missing">No API key configured — detection falls back to the on-device engine.</string>
+    <string name="engine_hint_cloud_ready">Detection sends a compressed road photo to the configured cloud model and returns a P0–P4 grade.</string>
+    <string name="engine_hint_cloud_missing">No API key configured — detection uses the on-device road engine.</string>
     <string name="engine_hint_local">Runs fully offline on this device. No pixel data leaves the phone.</string>
     <string name="api_key_cleared">API key cleared — falling back to the on-device engine</string>
     <string name="api_key_saved">API key saved</string>
-    <string name="evidence_title">Detection evidence</string>
+    <string name="evidence_title">Visual evidence</string>
 
     <string name="hint_cloud_ready">Online · deepseek-flash</string>
-    <string name="hint_no_key">On-device engine · add an API key to use online AI</string>
-    <string name="hint_local_forced">On-device engine · online AI is turned off</string>
+    <string name="hint_no_key">On-device road engine · add an API key for online AI</string>
+    <string name="hint_local_forced">On-device road engine · online AI is turned off</string>
     <string name="mode_auto">Auto</string>
     <string name="mode_cloud">Online AI</string>
     <string name="mode_local">On-device</string>
 
     <string name="key_configured">Key configured</string>
     <string name="key_missing">No key</string>
-    <string name="realname_demo">Demo user</string>
+    <string name="realname_demo">UM verified (demo)</string>
 
-    <string name="level_r4">Heavy</string>
-    <string name="level_r3">Moderate</string>
-    <string name="level_r2">Mild</string>
-    <string name="level_r1">Slight</string>
-    <string name="level_r0">No obvious pollution</string>
+    <string name="level_r4">Impassable</string>
+    <string name="level_r3">Flooded</string>
+    <string name="level_r2">Muddy</string>
+    <string name="level_r1">Damp</string>
+    <string name="level_r0">Dry &amp; passable</string>
 
     <string name="prec_1km_short">1 km</string>
     <string name="prec_500m_short">500 m</string>
     <string name="prec_50m_short">50 m</string>
-    <string name="loc_precision_note">A coarser accuracy hides your position from the map and the ticket.</string>
+    <string name="loc_precision_note">A coarser accuracy hides your exact position on the map and ticket.</string>
     <string name="loc_precision_with">Position accuracy: %1$s</string>
 
-    <string name="progress_formula">The percentage is computed on the server from completed workflow stages; the client cannot change it.</string>
+    <string name="progress_formula">Percentage is computed from verified clearance workflow stages.</string>
 
-    <string name="stat_valid">Valid findings</string>
+    <string name="stat_valid">Valid alerts</string>
     <string name="stat_open">Open tickets</string>
-    <string name="stat_closed">Closed</string>
+    <string name="stat_closed">Cleared</string>
     <string name="stat_avg">Avg. progress</string>
 
     <string name="setting_language">Language</string>
     <string name="setting_engine">Recognition engine</string>
-    <string name="setting_engine_desc">Auto uses the online model when a key is configured and the network is available, otherwise the on-device engine.</string>
-    <string name="setting_auto_report">Auto-report</string>
-    <string name="setting_auto_report_desc">When a photo scores R2 or above the lead is filed to the ticket pool automatically.</string>
+    <string name="setting_engine_desc">Auto uses the online model when a key is configured and the network is available, otherwise the on-device road engine.</string>
+    <string name="setting_auto_report">Auto-file alerts</string>
+    <string name="setting_auto_report_desc">When a road photo scores P2 (Muddy) or above, an alert ticket is filed automatically.</string>
     <string name="setting_anon">Anonymous in leaderboards</string>
-    <string name="setting_anon_desc">Your nickname is replaced by you in public rankings.</string>
+    <string name="setting_anon_desc">Your nickname is replaced by You in campus rankings.</string>
 
-    <string name="menu_standards">Standards referenced</string>
-    <string name="menu_standards_sub">What each grading level is compared against</string>
+    <string name="menu_standards">Rain safety &amp; emergency guide</string>
+    <string name="menu_standards_sub">UM hotlines, P0–P4 scale &amp; monsoon commuting tips</string>
     <string name="menu_privacy">Privacy &amp; data handling</string>
     <string name="menu_privacy_sub">Photos, location and what leaves your phone</string>
     <string name="menu_about">Disclaimer &amp; about</string>
-    <string name="menu_about_sub">What this app can and cannot do</string>
+    <string name="menu_about_sub">How UM RainPath predicts road passability</string>
     <string name="menu_api_key">API key</string>
     <string name="menu_api_key_ok">Configured</string>
     <string name="menu_api_key_none">Not configured</string>
     <string name="logout">Sign out</string>
 
-    <string name="my_bookings">My sample-dropoff bookings</string>
-    <string name="no_bookings">No bookings yet</string>
-    <string name="no_reports">No reports yet</string>
-    <string name="no_reports_sub">Photograph a river or drain to create your first lead.</string>
-    <string name="cancel_booking">Cancel booking</string>
-    <string name="reschedule">Reschedule</string>
-    <string name="booking_code_line">Booking code %1$s</string>
+    <string name="my_bookings">Saved items</string>
+    <string name="no_bookings">No saved items</string>
+    <string name="no_reports">No road reports yet</string>
+    <string name="no_reports_sub">Photograph a muddy or flooded UM walkway to alert fellow commuters.</string>
+    <string name="cancel_booking">Cancel</string>
+    <string name="reschedule">Update</string>
+    <string name="booking_code_line">Ref %1$s</string>
 
-    <string name="about_standards">Environmental Quality Act 1974 (Malaysia) · INWQS (Water Quality Index) · MSMA Stormwater Manual · Indah Water effluent standards</string>
-        <string name="footer_demo">Demo build · all agencies and tickets are fictional</string>
-    <string name="filter_wwtp">Plant</string>
-    <string name="filter_station">Station</string>
-    <string name="legend_gov">Government agency</string>
-    <string name="legend_lab">Accredited lab</string>
-    <string name="legend_wwtp">Treatment works</string>
-    <string name="legend_station">Monitoring station</string>
-    <string name="legend_reports">Pollution reports</string>
-    <string name="map_hide_reports">Hide pollution pins</string>
-    <string name="map_show_reports">Show pollution pins</string>
-    <string name="map_basemap_note">Schematic basemap - the production build uses OpenStreetMap (c) OpenStreetMap contributors, ODbL</string>
-    <string name="map_nearby">Nearby authorities and labs</string>
-    <string name="map_sorted">Sorted by distance - %1$d places</string>
+    <string name="about_standards">UM Rain Safety &amp; Emergency Guide</string>
+    <string name="footer_demo">UM RainPath v2.0 · SDG 13 Climate-Resilient Campus Prototype</string>
+    <string name="filter_wwtp">Shuttle</string>
+    <string name="filter_station">Watchpoints</string>
+    <string name="legend_gov">Municipal emergency</string>
+    <string name="legend_lab">Covered shelter</string>
+    <string name="legend_wwtp">UM Shuttle stop</string>
+    <string name="legend_station">Flood watchpoint</string>
+    <string name="legend_reports">Hazard reports</string>
+    <string name="map_hide_reports">Hide hazards</string>
+    <string name="map_show_reports">Show hazards</string>
+    <string name="map_basemap_note">Schematic basemap - uses OpenStreetMap (c) OpenStreetMap contributors, ODbL</string>
+    <string name="map_nearby">Nearby shelters, shuttles &amp; units</string>
+    <string name="map_sorted">Sorted by distance · %1$d places</string>
     <string name="repstatus_draft">Draft</string>
     <string name="repstatus_reported">Reported</string>
     <string name="repstatus_rejected">Rejected</string>
     <string name="repstatus_inticket">In ticket</string>
-    <string name="rank_page_title">Rankings &amp; Feedback</string>
-    <string name="rank_tab_board">Rankings</string>
-    <string name="rank_tab_feedback">Task feedback</string>
-    <string name="rank_city">City</string>
-    <string name="rank_nation">National</string>
+    <string name="rank_page_title">Community &amp; Clearance</string>
+    <string name="rank_tab_board">Contributors</string>
+    <string name="rank_tab_feedback">Clearance feed</string>
+    <string name="rank_city">UM Campus</string>
+    <string name="rank_nation">All Zones</string>
     <string name="rank_7d">7 days</string>
     <string name="rank_30d">30 days</string>
     <string name="rank_all">All time</string>
-    <string name="rank_rule_text">Ranking counts "valid findings": severity R2 or above, approved by review, and only once per water body per 24 hours. Anonymous reports, rejected reports and R0/R1 records do not score. Newcomers with fewer than 5 valid findings are kept off the board so their identity cannot be inferred.</string>
-    <string name="rank_empty_title">Fewer than 5 active users in this city</string>
-    <string name="rank_empty_sub">To protect privacy the city board stays hidden while activity is low, so nobody can infer another person\'s location or active hours from it.</string>
-    <string name="rank_footer">Counts refresh every 5 minutes. If a count looks wrong, raise an appeal under "Task feedback" below.</string>
-    <string name="rank_row_detail">%1$s · valid findings %2$d · tickets %3$d · closed %4$d</string>
-    <string name="feedback_my_progress">My ticket progress</string>
-    <string name="feedback_no_ticket">No open tickets yet. On the Detect tab, photograph a polluted water body; R2 and above becomes a ticket automatically.</string>
+    <string name="rank_rule_text">Ranking counts verified road alerts (P2 Muddy or above, approved by review, once per walkway per 24 hours). Anonymous, rejected, and P0/P1 records do not score. Newcomers under 5 alerts stay off the board for privacy.</string>
+    <string name="rank_empty_title">Fewer than 5 active contributors here</string>
+    <string name="rank_empty_sub">To protect privacy the campus board stays hidden while activity is low.</string>
+    <string name="rank_footer">Counts refresh automatically. Raise an appeal under "Clearance feed" if a report looks miscounted.</string>
+    <string name="rank_row_detail">%1$s · valid alerts %2$d · tickets %3$d · cleared %4$d</string>
+    <string name="feedback_my_progress">My road ticket progress</string>
+    <string name="feedback_no_ticket">No open road tickets yet. On the Report tab, photograph a muddy or flooded UM walkway (P2+) to file one automatically.</string>
     <string name="feedback_escalated">Escalated</string>
     <string name="feedback_disputed">Disputes</string>
-    <string name="feedback_dynamic">Platform ticket feed</string>
-    <string name="feedback_dynamic_sub">All tickets · public fields only</string>
-    <string name="feedback_transparency">Platform transparency</string>
-    <string name="feedback_global">%1$d tickets · %2$d closed · average progress %3$d%% · %4$d escalated by corroboration</string>
-    <string name="feedback_progress_rule" formatted="false">The progress percentage is computed on the platform from published stage weights (dispatch 5% / verification 15% / filing 15% / works 50% / retest 10% / closure 5%) and cannot be edited by the client.</string>
+    <string name="feedback_dynamic">Campus road clearance feed</string>
+    <string name="feedback_dynamic_sub">All campus tickets · public fields only</string>
+    <string name="feedback_transparency">Campus response transparency</string>
+    <string name="feedback_global">%1$d tickets · %2$d cleared · average progress %3$d%% · %4$d escalated by corroboration</string>
+    <string name="feedback_progress_rule" formatted="false">Progress percentage is computed from workflow stage weights (dispatch 5% / inspection 15% / work order 15% / clearing 50% / re-check 10% / reopened 5%) and cannot be edited by the client.</string>
     <string name="feedback_actions">Send feedback</string>
-    <string name="fb_done_title">The government has treated it but the app still shows in progress</string>
-    <string name="fb_done_desc">File a dispute on any ticket; its progress rolls back to "Site verification" for a second check.</string>
-    <string name="fb_rejected_title">My pollution report was not accepted</string>
-    <string name="fb_rejected_desc">Check whether it is R0/R1, whether confidence was low, or whether the same spot was reported in the last 24 hours.</string>
-    <string name="fb_rank_title">The ranking count is wrong</string>
-    <string name="fb_rank_desc">Appeal your valid-finding count; it is reviewed by a human within 7 working days.</string>
-    <string name="fb_other_title">Other suggestions and issues</string>
-    <string name="fb_other_desc">Report real pollution through the official channel of your local authority; this app is not a statutory complaint channel.</string>
+    <string name="fb_done_title">Path is already cleared (or still muddy) despite app status</string>
+    <string name="fb_done_desc">Open any ticket to confirm passability or submit a dispute for re-inspection.</string>
+    <string name="fb_rejected_title">My road hazard report was not filed</string>
+    <string name="fb_rejected_desc">Check whether it scored P0/P1, had low photo confidence, or duplicated an alert at the same walkway within 24 hours.</string>
+    <string name="fb_rank_title">The contributor count looks wrong</string>
+    <string name="fb_rank_desc">Appeal your valid-alert count for review.</string>
+    <string name="fb_other_title">Suggest a new muddy hotspot or covered walkway</string>
+    <string name="fb_other_desc">Tell us about missing UM shortcuts, flooded drains, or covered links so we can improve campus passability predictions.</string>
     <string name="ticket_escalated_badge">Escalated</string>
     <string name="phone_hint">Any 11 digits in this demo</string>
-    <string name="password_hint">Any text in this demo</string>
-    <string name="city_hint">City (sets your city board)</string>
-    <string name="nickname_hint">Nickname shown on the board; you can go anonymous anytime</string>
-    <string name="auth_agree_sub">Uploading photos and location is consent-based for pollution leads and can be withdrawn at any time.</string>
+    <string name="password_hint">At least 6 characters</string>
+    <string name="city_hint">City / Campus area</string>
+    <string name="nickname_hint">Nickname shown on the campus board</string>
+    <string name="auth_agree_sub">Uploading road photos and location is consent-based for campus passability alerts and can be withdrawn anytime.</string>
     <string name="err_phone_length">Enter an 11-digit phone number</string>
-    <string name="err_no_password">Enter your password or code</string>
+    <string name="err_no_password">Enter your password</string>
     <string name="err_no_nickname">Enter a nickname</string>
     <string name="register_and_login">Register and continue</string>
-    <string name="demo_note">Demo notes: photos stay on the device unless you enable cloud AI; the on-device engine is a rule-based classifier; government handling progress is simulated.</string>
-    <string name="disclaimer_law">This app is a photo-based tool for collecting and visualising pollution leads. It is not a laboratory test and is not an official complaint channel. Results are a visual lead score and must not be used as evidence of an offence; the authority decides whether pollution occurred and how it is handled.</string>
-    <string name="fallback_title">On-device engine used instead</string>
+    <string name="demo_note">Demo notes: road photos stay on this device unless Cloud AI is enabled; live weather uses Open-Meteo for UM with offline scenario simulation; clearance progress is simulated.</string>
+    <string name="disclaimer_law">UM RainPath is an advisory campus tool for predicting rainy-day walkway passability and reporting muddy or flooded paths. Forecasts rely on weather data and student reports and cannot guarantee ground conditions; call UM Security (03-7967-7070) for emergencies.</string>
+    <string name="fallback_title">On-device road engine used</string>
     <string name="proxy_mode_title">Gateway mode</string>
     <string name="proxy_mode_body">Token recognised (st: prefix). The model key stays on the gateway — this app never holds it, so a leaked APK reveals nothing worth stealing.</string>
     <string name="direct_mode_title">Warning: direct key</string>
@@ -648,8 +648,8 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="cloud_model_label">Model</string>
     <string name="rotate_token">Generate a new device token</string>
     <string name="hint_no_gateway">Gateway token set, but the gateway URL is still empty</string>
-    <string name="cred_prompt_title">Set up the online AI</string>
-    <string name="cred_prompt_body">Enter your gateway token (st:…) and gateway URL to enable deepseek-flash. You can skip this and keep using the on-device engine.</string>
+    <string name="cred_prompt_title">Set up online AI (optional)</string>
+    <string name="cred_prompt_body">Enter your gateway token (st:…) and gateway URL to enable deepseek-flash for road photos. You can skip this and keep using the on-device engine.</string>
     <string name="cred_prompt_now">Configure now</string>
     <string name="cred_prompt_later">Later</string>
     <string name="err_not_signed_in">You are not signed in</string>
@@ -658,66 +658,69 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="err_record_missing">That record no longer exists</string>
     <string name="err_already_reported">This record has already been reported</string>
 
-    <!-- ===== 场景描述 + 人工等级（需求 CAP-01 / CAP-02） ===== -->
-    <string name="scene_desc_label">Scene description</string>
+    <!-- Scene description + manual passability level -->
+    <string name="scene_desc_label">Road condition notes</string>
     <string name="optional_tag">optional</string>
     <string name="clear">Clear</string>
-    <string name="scene_desc_hint">Describe the scene: river bank, drain outlet after rain, industrial settling pond, floating debris, etc.</string>
+    <string name="scene_desc_hint">Describe footing: ankle-deep puddle, slippery mud slope, blocked drain grate, fallen branch, etc.</string>
     <string name="scene_desc_counter">%1$d/%2$d</string>
-    <string name="manual_level_label">Sewage level</string>
+    <string name="manual_level_label">Passability level</string>
     <string name="ai_suggestion">AI suggests %1$s</string>
-    <string name="manual_level_required">Select a level before submitting</string>
-    <string name="mlv_r0">None</string>
-    <string name="mlv_r1">Slight</string>
-    <string name="mlv_r2">Moderate</string>
-    <string name="mlv_r3">Heavy</string>
-    <string name="mlv_r4">Severe</string>
+    <string name="manual_level_required">Select a passability level before submitting</string>
+    <string name="mlv_r0">Dry</string>
+    <string name="mlv_r1">Damp</string>
+    <string name="mlv_r2">Muddy</string>
+    <string name="mlv_r3">Flooded</string>
+    <string name="mlv_r4">Blocked</string>
 
     <string name="manual_level_row">Manual level</string>
     <string name="ai_level_row">AI level</string>
     <string name="level_ungraded">Not graded</string>
-    <string name="level_mismatch_title">Manual level differs from the AI result</string>
-    <string name="level_mismatch_note">Both levels are kept for traceability. Routing follows the more severe of the two, so a manual upgrade can never be lost.</string>
-    <!-- 地图：MapLibre 版 -->
+    <string name="level_mismatch_title">Manual level differs from AI reading</string>
+    <string name="level_mismatch_note">Both levels are kept for traceability. Passability forecasts and ticket routing follow the more severe of the two so hazardous spots are never underestimated.</string>
+
+    <!-- MapLibre map controls -->
     <string name="map_switch_2d">Switch to 2D</string>
     <string name="map_switch_3d">Switch to 3D</string>
     <string name="map_full_view">Show everything</string>
     <string name="map_my_location">My location</string>
-    <string name="map_tiles_failed">Basemap couldn\'t load (are you offline?). The list below still works.</string>
+    <string name="map_tiles_failed">Basemap couldn\'t load (are you offline?). Road forecasts and lists below still work.</string>
     <string name="map_retry">Retry</string>
     <string name="map_view_details">View details</string>
-    <!-- UM 校园两层受理 -->
+
+    <!-- UM two-tier dispatch -->
     <string name="agency_type_campus">UM campus unit</string>
     <string name="filter_campus">Campus</string>
     <string name="role_campus_unit">Campus unit</string>
-    <string name="log_referred_severe">Severity R4 on campus: the case was referred to %1$s for joint handling. The campus unit remains the lead.</string>
-    <string name="log_referred_escalated">Confirmed by several reporters: the campus unit referred the case to %1$s for joint handling.</string>
+    <string name="log_referred_severe">Severity P4 (Impassable) on campus: referred to %1$s for joint response while campus unit leads.</string>
+    <string name="log_referred_escalated">Confirmed by multiple UM commuters: campus unit referred the case to %1$s for joint clearance.</string>
     <string name="ticket_referred_to">Referred to</string>
     <string name="ticket_scope_campus">On campus</string>
     <string name="ticket_scope_external">Off campus</string>
-    <!-- 地图标记 CRUD / 持久化 -->
-    <string name="map_long_press_hint">Long-press the map to add a marker</string>
-    <string name="marker_new_title">New marker</string>
-    <string name="marker_edit_title">Edit marker</string>
+
+    <!-- Map marker CRUD -->
+    <string name="map_long_press_hint">Long-press map to pin a muddy or flooded spot</string>
+    <string name="marker_new_title">Pin road hazard</string>
+    <string name="marker_edit_title">Edit road pin</string>
     <string name="marker_edit">Edit</string>
     <string name="marker_move">Move</string>
     <string name="marker_delete">Delete</string>
-    <string name="marker_locked">Already in a ticket: the location is evidence, so it can\'t be moved or deleted.</string>
-    <string name="marker_move_hint">Pan the map to put the crosshair on the new spot</string>
+    <string name="marker_locked">Already in a ticket: the location is locked as evidence and cannot be moved or deleted.</string>
+    <string name="marker_move_hint">Pan the map to place the crosshair on the road spot</string>
     <string name="marker_move_confirm">Confirm location</string>
-    <string name="marker_delete_title">Delete this marker?</string>
+    <string name="marker_delete_title">Delete this road pin?</string>
     <string name="marker_delete_body">This can\'t be undone.</string>
     <string name="marker_draft">Draft</string>
     <string name="marker_mine">Mine</string>
-    <string name="marker_level_required">Choose a level to save</string>
+    <string name="marker_level_required">Choose a passability level to save</string>
     <string name="filter_level_all">All levels</string>
     <string name="map_show_on_map">Show on map</string>
-    <string name="engine_manual">Manual marker (no photo)</string>
+    <string name="engine_manual">Manual map pin (no photo)</string>
     <string name="reset_demo">Reset demo data</string>
-    <string name="reset_demo_body">Clears all reports, tickets, bookings and registered accounts, then regenerates the demo set. Do this before recording so the time-based demos (e.g. escalation) work.</string>
+    <string name="reset_demo_body">Clears all road reports, tickets, and local accounts, then regenerates the UM rainy-day demo dataset.</string>
     <string name="reset_demo_confirm">Reset</string>
-    <string name="verify_demo_btn">Re-check with clean sample (demo)</string>
-    <string name="fb_dialog_hint">Add details or ticket ID (optional)</string>
+    <string name="verify_demo_btn">Re-check with dry-path sample (demo)</string>
+    <string name="fb_dialog_hint">Add walkway name or ticket ID (optional)</string>
     <string name="fb_submitted">Feedback recorded locally for review.</string>
     <string name="fb_open_ticket">Open latest ticket</string>
     <string name="fb_close">Close</string>
@@ -727,7 +730,85 @@ Automatic reports create a record in this system; routing and handling times are
     <string name="cloud_only_failed_title">Online AI failed (Cloud-only mode)</string>
     <string name="switch_to_auto_retry">Switch to Auto mode &amp; retry</string>
     <string name="setting_real_gps">Use device GPS location</string>
-    <string name="setting_real_gps_desc">Off by default so emulator demos stay on UM campus; turn on for real field captures.</string>
+    <string name="setting_real_gps_desc">Off by default so emulator demos stay on UM campus; turn on for real campus walks.</string>
     <string name="err_google_no_credential">No Google account available on this device (ensure Google Play Services is signed in)</string>
     <string name="err_google_failed">Google sign-in failed — check network and OAuth SHA-1 setup</string>
+
+    <!-- Weather & Passability Forecast Bar -->
+    <string name="weather_live">Live</string>
+    <string name="weather_sim">Sim</string>
+    <string name="weather_refresh">Live UM</string>
+    <string name="weather_clear">Clear</string>
+    <string name="weather_light">Light</string>
+    <string name="weather_moderate">Moderate</string>
+    <string name="weather_heavy">Heavy</string>
+    <string name="horizon_now">Now</string>
+    <string name="horizon_1h">+1h</string>
+    <string name="horizon_3h">+3h</string>
+    <string name="weather_rain_rate">%1$.1f mm/h · %2$d%% rain</string>
+    <string name="passability_convenient_count">%1$d passable</string>
+    <string name="passability_caution_count">%1$d caution</string>
+    <string name="passability_avoid_count">%1$d avoid</string>
+    <string name="map_show_segments">Show road lines</string>
+    <string name="map_hide_segments">Hide road lines</string>
+    <string name="map_sheet_tab_roads">Road Forecast</string>
+    <string name="map_sheet_tab_places">Shelters &amp; Units</string>
+    <string name="segment_covered_tag">Covered</string>
+    <string name="segment_open_tag">Open path</string>
+    <string name="segment_reports_count">%1$d recent report(s)</string>
+    <string name="segment_passable">Convenient to pass</string>
+    <string name="segment_caution">Pass with caution</string>
+    <string name="segment_avoid">Inconvenient · avoid</string>
+
+    <!-- Safe / Covered Route Planner -->
+    <string name="route_planner_btn">Safe Route</string>
+    <string name="route_planner_title">Rainy-Day Safe Route</string>
+    <string name="route_from">From</string>
+    <string name="route_to">To</string>
+    <string name="route_pref_label">Route preference</string>
+    <string name="route_pref_covered">Covered walkways</string>
+    <string name="route_pref_avoid_mud">Avoid mud &amp; floods</string>
+    <string name="route_pref_balanced">Balanced</string>
+    <string name="route_recommended">Recommended route</string>
+    <string name="route_avoid_list">Muddy / flooded segments avoided</string>
+    <string name="route_summary_line">%1$d min walk · %2$d%% covered · worst %3$s</string>
+    <string name="route_same_zone">Origin and destination are in the same campus zone.</string>
+    <string name="route_no_hazards">No severe muddy or flooded segments detected under current weather.</string>
+    <string name="route_highlight_on_map">Highlight on map</string>
+    <string name="route_clear_highlight">Clear route</string>
+
+    <!-- Rain Safety & Emergency Guide -->
+    <string name="safety_guide_title">UM Rain Safety &amp; Emergency</string>
+    <string name="safety_guide_banner">UM sits in a tropical monsoon zone with sudden afternoon downpours. Check P0–P4 road passability before walking between colleges and faculties.</string>
+    <string name="safety_hotlines_title">Campus &amp; Municipal Emergency Contacts</string>
+    <string name="safety_levels_title">P0–P4 Road Passability Scale</string>
+    <string name="safety_tips_title">Rainy-Day Commuting Tips</string>
+    <string name="safety_tip_1">Prefer covered corridors (Central Library, FSKTM, Science–DTC) when rainfall exceeds 10 mm/h.</string>
+    <string name="safety_tip_2">Avoid dirt shortcuts around Tasik Varsiti, KK12 back gate, and FSKTM slope during heavy downpours — clay turns slippery fast.</string>
+    <string name="safety_tip_3">Never wade through ankle-deep standing water near storm drains where manhole covers or currents may be hidden.</string>
+    <string name="safety_tip_4">Wait out sudden thunderstorms at sheltered UM Shuttle stops or campus hubs, and report hazards to help fellow students.</string>
+    <string name="safety_fusion_title">How passability scores are calculated</string>
+    <string name="safety_fusion_desc" formatted="false">Each walkway score (0–100) fuses live or simulated rainfall intensity (40%), recent crowdsourced campus reports within 72h &amp; 320m (35%), and intrinsic surface drainage risk (25%). Covered walkways apply a 0.30 rain damping factor.</string>
+
+    <!-- Custom User Avatar & Profile Preferences -->
+    <string name="avatar_edit_title">Customize Avatar</string>
+    <string name="avatar_pick_gallery">Choose from gallery</string>
+    <string name="avatar_take_photo">Take a photo</string>
+    <string name="avatar_presets_title">Or pick a campus theme badge</string>
+    <string name="avatar_reset">Reset to initial letter</string>
+    <string name="avatar_updated">Avatar updated</string>
+    <string name="avatar_tap_hint">Tap avatar to customize</string>
+    <string name="profile_custom_title">Commute &amp; Profile Preferences</string>
+    <string name="profile_edit_name">Edit nickname</string>
+    <string name="profile_nickname_title">Update nickname</string>
+    <string name="profile_campus_zone">Home campus zone</string>
+    <string name="profile_route_pref">Default rain route preference</string>
+    <string name="profile_rain_alert">Heavy rain passability alert</string>
+    <string name="profile_rain_alert_desc">Highlight muddy and flooded walkways on the map banner during heavy rain</string>
+    <string name="preset_umbrella">Rain Shelter</string>
+    <string name="preset_raindrop">Weather Watch</string>
+    <string name="preset_shield">Safe Commuter</string>
+    <string name="preset_leaf">Green Campus</string>
+    <string name="preset_shuttle">Shuttle Rider</string>
+    <string name="preset_compass">Path Finder</string>
 </resources>
