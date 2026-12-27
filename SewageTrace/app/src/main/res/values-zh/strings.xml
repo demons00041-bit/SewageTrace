@@ -172,6 +172,7 @@
     <string name="leaderboard_hidden">本片区活跃用户不足 5 人，榜单暂时隐藏以保护隐私。</string>
     <string name="leaderboard_metric">有效预警</string>
     <string name="leaderboard_you">我</string>
+    <string name="rank_anonymous_user">匿名同学</string>
     <string name="leaderboard_rank">第 %1$d 名</string>
     <string name="leaderboard_newcomer">不足 5 次，暂不排名</string>
     <string name="leaderboard_rules">只有经去重的有效路况上报（P2 及以上）才会计分；匿名上报不参与排名。</string>

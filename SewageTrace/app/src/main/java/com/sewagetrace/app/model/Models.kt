@@ -327,7 +327,8 @@ data class LeaderRow(
     @StringRes val badgeRes: Int?,
     val isMe: Boolean,
     val avatarPath: String = "",
-    val avatarPreset: String = ""
+    val avatarPreset: String = "",
+    val isAnonymous: Boolean = false
 )
 
 /** 雨天降雨情景 / 天气强度 */

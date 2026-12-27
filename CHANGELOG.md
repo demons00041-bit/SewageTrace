@@ -32,16 +32,23 @@
 - 调整底部导航栏顺序，将 **路况预测地图（Forecast）** 设为登录后默认首页。
 - 地图页新增顶部天气与通行度预测条（Live UM 刷新、晴/小/中/暴雨情景、Now/+1h/+3h 预测、畅通/谨慎/避行汇总）、MapLibre 动态 P0–P4 路段线与推荐路线高亮图层、**雨天避泥/遮雨路线规划器**弹窗，以及底部「路段通行预测 / 避雨点与单位」双视图切换。
 - 下线与雨季通行无关的水质送检预约与污水排放标准页，替换为 **「UM 雨天避险与应急联络指南」**。
-- 完成中英双语全量文案迁移（`values/strings.xml` 与 `values-zh/strings.xml` 各 **728 条**，1:1 精确对齐，0 缺失 0 重复）。
+- 完成中英双语全量文案迁移（`values/strings.xml` 与 `values-zh/strings.xml` 各 **729 条**，1:1 精确对齐，0 缺失 0 重复）。
 
 ### 5. 自定义用户头像与个人雨天出行偏好
 
 - 新增 `data/AvatarStore.kt` 与可复用 `UserAvatar` 组件：支持从相册选图、调用相机拍照（自动居中裁切为 256×256 JPEG 存入应用私有目录）、选择 6 款 UM 雨季主题预设徽章或一键恢复默认首字头像；个人主页与社区贡献榜同步显示。
 - 个人页新增昵称修改弹窗、**UM 校园常驻区**选择（FSKTM / KK12 / KK5 / Library / Science / Engineering / Tasik Varsiti）、**默认雨天出行偏好**（遮雨连廊优先 / 避泥避涝优先 / 耗时均衡）与**强降雨泥泞预警提醒**开关（联动地图顶部强降雨告警高亮）。
 
-### 验证记录（2026-12-26）
+### 6. NFR 与 AI 评估对齐修复（2026-12-27）
 
-- `./gradlew :app:testDebugUnitTest`：**38 项单元测试全部通过**（`MarkerAndCampusTest`、`PersistenceMappingTest`、`BugFixesTest`、`PassabilityEngineTest`）。
+- **NFR-1 云端超时收敛**：`CloudClassifier` 连接 8 s + 读取 12 s，总超时预算严格控制在 **≤20 s** 内必回退本机并展示原因。
+- **真实照片质量阻断与相册校验**：`OnDeviceClassifier` 补齐真实照片的失焦模糊、夜间极暗与白屏过曝低置信度检测（自动降为 `LOW` 阻断上报）；`CameraCapture.copyFromUri` 同步拦截 `≤1 KB` 无效图片。
+- **AI 性能评估日志**：新增 `ai/EvalLogger.kt`，每次识别自动向应用私有目录 `files/eval/ai_eval_log.csv` 追加一行记录（纯本地零上传），便于批量导出统计混淆矩阵与延迟。
+- **细节与隐私闭环**：清理 `TicketService` 日志中残余的旧品牌执行者名称；`RankService` 真正支持排行榜匿名隐藏昵称与自定义头像（本地化展示为 `Anonymous commuter / 匿名同学`）；`AuthScreen` 演示登录入口补齐条款同意勾选校验。
+
+### 验证记录（2026-12-27）
+
+- `./gradlew :app:testDebugUnitTest`：**40 项单元测试全部通过**（`MarkerAndCampusTest`、`PersistenceMappingTest`、`BugFixesTest`、`PassabilityEngineTest`）。
 - `./gradlew :app:assembleDebug`：**BUILD SUCCESSFUL**，生成可安装 Debug APK（`versionName = 2.0-demo`，`versionCode = 4`）。
 
 ---

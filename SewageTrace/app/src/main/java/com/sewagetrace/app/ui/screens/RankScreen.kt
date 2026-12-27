@@ -207,9 +207,10 @@ private fun LeaderItem(r: LeaderRow, onClick: () -> Unit) {
                     color = medal ?: MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+            val shownName = if (r.isAnonymous) stringResource(R.string.rank_anonymous_user) else r.displayName
             Spacer(Modifier.width(8.dp))
             UserAvatar(
-                nickname = r.displayName,
+                nickname = if (r.isAnonymous) "?" else shownName,
                 avatarPath = r.avatarPath,
                 avatarPreset = r.avatarPreset,
                 sizeDp = 36
@@ -218,7 +219,7 @@ private fun LeaderItem(r: LeaderRow, onClick: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        r.displayName + if (r.isMe) " " + stringResource(R.string.leaderboard_you) else "",
+                        shownName + if (r.isMe) " (" + stringResource(R.string.leaderboard_you) + ")" else "",
                         fontSize = 13.5.sp, fontWeight = FontWeight.Medium
                     )
                     r.badgeRes?.let { b ->

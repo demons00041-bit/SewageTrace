@@ -115,10 +115,11 @@ SewageTrace/
 │  │  ├─ model/Models.kt            全部数据类 + P0–P4 枚举 + 天气/路网/路线模型 + 工单阶段枚举
 │  │  │
 │  │  ├─ ai/                        识别引擎（这是最值得读的部分）
-│  │  │  ├─ OnDeviceClassifier.kt   本机规则引擎，纯 Kotlin 图像特征加权
-│  │  │  ├─ CloudClassifier.kt      DeepSeek 云端视觉识别
-│  │  │  ├─ AutoClassifier.kt       自动模式：云端优先，失败回退本机
-│  │  │  ├─ CameraCapture.kt        系统相机拍照 + 相册导入（FileProvider）
+│  │  │  ├─ OnDeviceClassifier.kt   本机规则引擎（rain-rule-2.0.0，含模糊/过暗/过曝质量阻断）
+│  │  │  ├─ CloudClassifier.kt      DeepSeek 云端视觉识别（总超时 ≤20s 自动回退）
+│  │  │  ├─ AutoClassifier.kt       自动模式：云端优先，失败回退本机并记评估日志
+│  │  │  ├─ EvalLogger.kt           本地评估 CSV 日志器（files/eval/ai_eval_log.csv，零上传）
+│  │  │  ├─ CameraCapture.kt        系统相机拍照 + 相册导入（FileProvider，双端 ≤1KB 校验）
 │  │  │  └─ DemoPhotoFactory.kt     Canvas 合成演示照片（演示场景用）
 │  │  │
 │  │  ├─ data/
@@ -212,7 +213,7 @@ APK 里只有 `st:` 令牌，真密钥在服务器上。网关代码在上一层
 
 ## 五、中英文
 
-两套资源，**key 必须一一对应（各 728 条，实测无缺失无重复）**：
+两套资源，**key 必须一一对应（各 729 条，实测无缺失无重复）**：
 
 ```
 res/values/strings.xml      English（默认）

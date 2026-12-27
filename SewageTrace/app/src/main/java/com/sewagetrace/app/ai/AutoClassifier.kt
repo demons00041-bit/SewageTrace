@@ -31,6 +31,12 @@ class AutoClassifier(private val scenePrior: ScenePrior = ScenePrior.none()) {
     private val local = OnDeviceClassifier(scenePrior)
 
     fun run(photoPath: String): EngineOutcome {
+        val outcome = runInternal(photoPath)
+        EvalLogger.log(photoPath, outcome)
+        return outcome
+    }
+
+    private fun runInternal(photoPath: String): EngineOutcome {
         val mode = Settings.aiMode
         val key = Settings.apiKey
         val gateway = Settings.gatewayUrl
