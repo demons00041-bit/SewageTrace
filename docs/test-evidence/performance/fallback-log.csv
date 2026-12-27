@@ -1,0 +1,4 @@
+timestamp,photo,engine,model,index,level,confidence,type,latency_ms,is_non_road,blocked,fallback
+2026-12-27 10:04:12,rain_v2_heavy.jpg,local,rain-rule-2.0.0,86,P4,medium,industrial,8,false,false,timeout
+2026-12-27 10:05:50,capture_1798365929494.jpg,local,rain-rule-2.0.0,45,P2,low,blackodorous,37,false,true,no_network
+2026-12-27 10:05:53,rain_v2_heavy.jpg,local,rain-rule-2.0.0,86,P4,medium,industrial,4,false,false,no_network

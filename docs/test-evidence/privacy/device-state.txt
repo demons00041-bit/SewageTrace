@@ -1,0 +1,15 @@
+Android shell checks in airplane mode after the app restart
+
+date -u
+Sun Dec 27 10:07:11 UTC 2026
+
+settings get global airplane_mode_on
+1
+
+dumpsys connectivity (filtered)
+Active default network: none
+
+dumpsys package com.sewagetrace.app (filtered)
+android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+android.permission.CAMERA: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|ONE_TIME]

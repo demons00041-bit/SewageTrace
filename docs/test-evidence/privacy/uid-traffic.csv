@@ -1,0 +1,11 @@
+run,utc_epoch_ms,mode,validated,fixture,wrapper_ms,engine,fallback,tx_before,tx_after,tx_delta_bytes
+1,1798365705696,local,true,rain_v2_heavy.jpg,26.21,local,forced_local,119932,119932,0
+2,1798365706027,local,true,rain_v2_heavy.jpg,16.61,local,forced_local,119932,119932,0
+3,1798365706347,local,true,rain_v2_heavy.jpg,14.26,local,forced_local,119932,119932,0
+4,1798365706664,local,true,rain_v2_heavy.jpg,13.96,local,forced_local,119932,119932,0
+5,1798365706981,local,true,rain_v2_heavy.jpg,13.97,local,forced_local,119932,119932,0
+6,1798365707298,local,true,rain_v2_heavy.jpg,13.93,local,forced_local,119932,119932,0
+7,1798365707614,local,true,rain_v2_heavy.jpg,10.50,local,forced_local,119932,119932,0
+8,1798365707928,local,true,rain_v2_heavy.jpg,14.25,local,forced_local,119932,119932,0
+9,1798365708244,local,true,rain_v2_heavy.jpg,12.64,local,forced_local,119932,119932,0
+10,1798365708561,local,true,rain_v2_heavy.jpg,13.90,local,forced_local,119932,119932,0

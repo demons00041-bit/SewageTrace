@@ -1,0 +1,11 @@
+run,start_utc,tap_to_score_capture_ms,score_pixels,classifier_ms,engine,model,fixture,fallback
+1,2026-12-27T09:57:45.816+00:00,790,5759,6,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key
+2,2026-12-27T09:57:48.645+00:00,664,5759,4,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key
+3,2026-12-27T09:57:51.195+00:00,823,5759,5,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key
+4,2026-12-27T09:57:54.155+00:00,407,5759,6,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key
+5,2026-12-27T09:57:56.687+00:00,828,5759,7,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key
+6,2026-12-27T09:57:59.594+00:00,866,5759,7,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key
+7,2026-12-27T09:58:02.507+00:00,353,5759,6,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key
+8,2026-12-27T09:58:04.701+00:00,725,5759,5,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key
+9,2026-12-27T09:58:07.488+00:00,461,5759,8,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key
+10,2026-12-27T09:58:10.051+00:00,850,5759,7,local,rain-rule-2.0.0,rain_v2_heavy.jpg,no_key

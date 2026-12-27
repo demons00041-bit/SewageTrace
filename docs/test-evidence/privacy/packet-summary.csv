@@ -1,0 +1,5 @@
+capture,frame,timestamp_utc,frame_bytes,protocol,type
+local-adb,1,2026-12-27T10:01:44.750+00:00,98,ICMP,echo request
+local-adb,2,2026-12-27T10:01:44.750+00:00,98,ICMP,echo reply
+local-adb,3,2026-12-27T10:01:50.076+00:00,98,ICMP,echo request
+local-adb,4,2026-12-27T10:01:50.076+00:00,98,ICMP,echo reply
