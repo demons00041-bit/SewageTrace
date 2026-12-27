@@ -78,7 +78,7 @@ object TicketService {
         DemoRepo.ticketLogs.add(
             TicketLog(
                 id = "l-$id-0", ticketId = id, at = now,
-                actorRoleRes = R.string.role_platform, actorName = "SewageTrace",
+                actorRoleRes = R.string.role_platform, actorName = "UM RainPath",
                 stage = TicketStage.SUBMITTED, progressAfter = 0,
                 textRes = R.string.log_created
             )
@@ -170,7 +170,7 @@ object TicketService {
             TicketLog(
                 id = "l-$ticketId-${now}-t", ticketId = ticketId, at = now,
                 actorRoleRes = if (Campus.isCampusAgency(t.agencyId)) R.string.role_campus_unit else R.string.role_treatment_org,
-                actorName = if (Campus.isCampusAgency(t.agencyId)) CAMPUS_CREW else "River maintenance unit",
+                actorName = if (Campus.isCampusAgency(t.agencyId)) CAMPUS_CREW else "Municipal road crew",
                 stage = TicketStage.TREATING, progressAfter = progress,
                 textRes = if (current < 1f) R.string.log_treating_mid else R.string.log_treating_done
             )
@@ -196,27 +196,27 @@ object TicketService {
 
     private fun baseNarration(stage: TicketStage, t: Ticket): Narration = when (stage) {
         TicketStage.POOLED -> Narration(
-            R.string.role_platform, "SewageTrace", R.string.log_pooled, emptyList()
+            R.string.role_platform, "UM RainPath", R.string.log_pooled, emptyList()
         )
         TicketStage.DISPATCHED -> Narration(
-            R.string.role_platform, "SewageTrace", R.string.log_dispatched, listOf(t.agencyName)
+            R.string.role_platform, "UM RainPath", R.string.log_dispatched, listOf(t.agencyName)
         )
         TicketStage.VERIFIED -> Narration(
-            R.string.role_authority, "Enforcement team", R.string.log_verified, emptyList()
+            R.string.role_authority, "Campus inspection team", R.string.log_verified, emptyList()
         )
         TicketStage.FILED -> Narration(
-            R.string.role_authority, "Authority", R.string.log_filed, emptyList()
+            R.string.role_authority, "Maintenance office", R.string.log_filed, emptyList()
         )
         TicketStage.TREATING -> Narration(
-            R.string.role_treatment_org, "River maintenance unit", R.string.log_treating_start, emptyList()
+            R.string.role_treatment_org, "Municipal road crew", R.string.log_treating_start, emptyList()
         )
         TicketStage.RETEST -> Narration(
-            R.string.role_lab, "Water quality station", R.string.log_retest, emptyList()
+            R.string.role_lab, "UM Passability Check", R.string.log_retest, emptyList()
         )
         TicketStage.CLOSED -> Narration(
-            R.string.role_authority, "Authority", R.string.log_closed, emptyList()
+            R.string.role_authority, "Maintenance office", R.string.log_closed, emptyList()
         )
-        else -> Narration(R.string.role_platform, "SewageTrace", R.string.log_generic, emptyList())
+        else -> Narration(R.string.role_platform, "UM RainPath", R.string.log_generic, emptyList())
     }
 
     private data class Narration(
@@ -271,7 +271,7 @@ object TicketService {
             DemoRepo.ticketLogs.add(
                 TicketLog(
                     id = "l-$ticketId-${now}-u", ticketId = ticketId, at = now,
-                    actorRoleRes = R.string.role_platform, actorName = "SewageTrace",
+                    actorRoleRes = R.string.role_platform, actorName = "UM RainPath",
                     stage = t.stage, progressAfter = t.progress,
                     textRes = R.string.log_urged
                 )
@@ -303,7 +303,7 @@ object TicketService {
                 DemoRepo.ticketLogs.add(
                     TicketLog(
                         id = "l-$tid-${now}-e", ticketId = tid, at = now,
-                        actorRoleRes = R.string.role_platform, actorName = "SewageTrace",
+                        actorRoleRes = R.string.role_platform, actorName = "UM RainPath",
                         stage = t.stage, progressAfter = t.progress,
                         textRes = R.string.log_escalated, formatArgs = listOf(distinctUsers.toString())
                     )
@@ -379,17 +379,20 @@ object RankService {
         if (scope == "city" && rows.size < 5) return emptyList()
 
         return rows.mapIndexed { i, (u, stat) ->
+            // FR4.1 / FR5.3 匿名保护：开启匿名时隐藏公开昵称与自定义头像，防止反推身份
+            val hideIdentity = u.anonymous
             LeaderRow(
                 rank = i + 1,
-                displayName = u.nickname,
+                displayName = if (hideIdentity) "Anonymous" else u.nickname,
                 city = u.city,
                 validFindings = stat.first,
                 accepted = stat.second,
                 resolved = stat.third,
                 badgeRes = badgeOf(stat.first, stat.third),
                 isMe = u.id == meId,
-                avatarPath = u.avatarPath,
-                avatarPreset = u.avatarPreset
+                avatarPath = if (hideIdentity) "" else u.avatarPath,
+                avatarPreset = if (hideIdentity) "" else u.avatarPreset,
+                isAnonymous = hideIdentity
             )
         }
     }

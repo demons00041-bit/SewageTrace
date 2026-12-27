@@ -270,4 +270,30 @@ class BugFixesTest {
         val csv = EvalLogger.formatCsvRow("/tmp/um_path_01.jpg", EngineOutcome(sample, false, "forced_local"), now = 0L)
         assertTrue(csv.contains("um_path_01.jpg,local,rain-rule-2.0.0,37,P2,medium,domestic,42,false,false,forced_local"))
     }
+
+    @Test fun rankService_masksNicknameAndAvatarForAnonymousUsers() {
+        val visibleUser = com.sewagetrace.app.model.User(
+            id = "u-vis", nickname = "Aisyah", phone = "1", city = "Kuala Lumpur",
+            realName = true, anonymous = false, createdAt = 10L, isDemoUser = true,
+            studentEmail = "s1@siswa.um.edu.my", avatarPath = "/files/a.jpg", avatarPreset = "umbrella"
+        )
+        val anonUser = visibleUser.copy(
+            id = "u-anon", nickname = "Secret Name", anonymous = true,
+            avatarPath = "/files/secret.jpg", avatarPreset = "leaf"
+        )
+        DemoRepo.users.loadSilently(listOf(visibleUser, anonUser))
+        DemoRepo.reports.loadSilently(emptyList())
+
+        val board = RankService.buildBoard(scope = "nation", windowDays = 0, meId = "u-anon")
+        val anonRow = board.first { it.isMe }
+        val visRow = board.first { !it.isMe }
+        assertTrue(anonRow.isAnonymous)
+        assertEquals("Anonymous", anonRow.displayName)
+        assertEquals("", anonRow.avatarPath)
+        assertEquals("", anonRow.avatarPreset)
+
+        assertFalse(visRow.isAnonymous)
+        assertEquals("Aisyah", visRow.displayName)
+        assertEquals("/files/a.jpg", visRow.avatarPath)
+    }
 }

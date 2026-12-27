@@ -423,11 +423,26 @@ fun AuthScreen(vm: AppViewModel) {
             }
 
             Spacer(Modifier.height(16.dp))
-            // 演示账号：仍然走 Google 那条路，不绕过域校验
-            TextButton(onClick = { vm.login("u-demo") }) {
+            // 演示账号：NFR-2 同样要求先勾选同意用户须知与隐私政策
+            TextButton(onClick = {
+                errorDetail = null
+                if (!agree) {
+                    errorRes = R.string.must_agree
+                } else {
+                    vm.login("u-demo")
+                }
+            }) {
                 Text(
                     stringResource(R.string.demo_login),
                     fontSize = 12.5.sp, color = Water300, textAlign = TextAlign.Center
+                )
+            }
+            if (errorRes == R.string.must_agree) {
+                Text(
+                    stringResource(R.string.must_agree),
+                    fontSize = 11.5.sp,
+                    color = MaterialTheme.colorScheme.error,
+                    textAlign = TextAlign.Center
                 )
             }
 

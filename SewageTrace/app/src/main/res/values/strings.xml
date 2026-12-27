@@ -172,6 +172,7 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
     <string name="leaderboard_hidden">Fewer than 5 active contributors here, so the board is hidden to protect privacy.</string>
     <string name="leaderboard_metric">Verified alerts</string>
     <string name="leaderboard_you">You</string>
+    <string name="rank_anonymous_user">Anonymous commuter</string>
     <string name="leaderboard_rank">#%1$d</string>
     <string name="leaderboard_newcomer">Under 5 alerts — not ranked yet</string>
     <string name="leaderboard_rules">Only verified, de-duplicated road hazard reports (P2+) count. Anonymous reports are not ranked.</string>
