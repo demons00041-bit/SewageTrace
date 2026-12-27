@@ -48,7 +48,8 @@ object CameraCapture {
         ctx.contentResolver.openInputStream(uri)?.use { input ->
             out.outputStream().use { output -> input.copyTo(output) }
         } ?: return null
-        if (out.length() <= 0L) {
+        // FR2.1：相册导入同样拦截 <= 1 KB 的无效/损坏文件
+        if (!isValidCapture(out)) {
             out.delete()
             null
         } else {

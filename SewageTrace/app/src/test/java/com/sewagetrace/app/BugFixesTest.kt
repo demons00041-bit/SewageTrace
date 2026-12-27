@@ -1,5 +1,11 @@
 package com.sewagetrace.app
 
+import com.sewagetrace.app.ai.AnalysisResult
+import com.sewagetrace.app.ai.CloudClassifier
+import com.sewagetrace.app.ai.EngineOutcome
+import com.sewagetrace.app.ai.EvalLogger
+import com.sewagetrace.app.ai.ImageFeatures
+import com.sewagetrace.app.ai.OnDeviceClassifier
 import com.sewagetrace.app.data.AvatarStore
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.EvidenceNote
@@ -220,5 +226,48 @@ class BugFixesTest {
         assertEquals("SCIENCE", stored.campusZone)
         assertEquals("avoid_mud", stored.routePreference)
         assertEquals(stored, stored.toEntity().toModel())
+    }
+
+    @Test fun onDeviceClassifier_blocksRealBlurryDarkAndOverexposedPhotos_andCloudTimeoutUnder20s() {
+        val engine = OnDeviceClassifier()
+        // 真实失焦模糊照片（低对比度 + 低边缘密度）应判 LOW 阻断上报
+        val blurry = ImageFeatures(
+            luminance = 0.50, saturation = 0.15, darkRatio = 0.10, greenRatio = 0.10,
+            whiteRatio = 0.10, vividRatio = 0.02, detailDensity = 0.01, contrast = 3.2, isValid = true
+        )
+        assertEquals(Confidence.LOW, engine.classify(blurry, 0L).confidence)
+
+        // 夜间极暗/镜头遮挡照片应判 LOW
+        val pitchDark = ImageFeatures(
+            luminance = 0.08, saturation = 0.10, darkRatio = 0.90, greenRatio = 0.02,
+            whiteRatio = 0.0, vividRatio = 0.0, detailDensity = 0.02, contrast = 6.0, isValid = true
+        )
+        assertEquals(Confidence.LOW, engine.classify(pitchDark, 0L).confidence)
+
+        // 严重白屏过曝反光照片应判 LOW
+        val whiteout = ImageFeatures(
+            luminance = 0.95, saturation = 0.03, darkRatio = 0.0, greenRatio = 0.0,
+            whiteRatio = 0.85, vividRatio = 0.0, detailDensity = 0.02, contrast = 6.5, isValid = true
+        )
+        assertEquals(Confidence.LOW, engine.classify(whiteout, 0L).confidence)
+
+        // 清晰有纹理的正常路面照应判 HIGH
+        val crispRoad = ImageFeatures(
+            luminance = 0.48, saturation = 0.28, darkRatio = 0.25, greenRatio = 0.30,
+            whiteRatio = 0.05, vividRatio = 0.08, detailDensity = 0.24, contrast = 22.0, isValid = true
+        )
+        assertEquals(Confidence.HIGH, engine.classify(crispRoad, 0L).confidence)
+
+        // NFR-1：云端连接+读取超时总预算 ≤ 20s
+        assertTrue(CloudClassifier.CONNECT_TIMEOUT_SECONDS + CloudClassifier.DEFAULT_READ_TIMEOUT_SECONDS <= 20)
+
+        // 评估 CSV 格式化
+        val sample = AnalysisResult(
+            index = 37, level = SeverityLevel.R2, confidence = Confidence.MEDIUM,
+            suspectedType = SuspectedType.DOMESTIC, evidence = emptyList(),
+            modelVersion = "rain-rule-2.0.0", elapsedMs = 42
+        )
+        val csv = EvalLogger.formatCsvRow("/tmp/um_path_01.jpg", EngineOutcome(sample, false, "forced_local"), now = 0L)
+        assertTrue(csv.contains("um_path_01.jpg,local,rain-rule-2.0.0,37,P2,medium,domestic,42,false,false,forced_local"))
     }
 }

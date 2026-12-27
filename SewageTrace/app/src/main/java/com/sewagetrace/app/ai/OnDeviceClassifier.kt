@@ -131,7 +131,7 @@ class OnDeviceClassifier(
         )
     }
 
-    private fun classify(f: ImageFeatures, t0: Long): AnalysisResult {
+    internal fun classify(f: ImageFeatures, t0: Long): AnalysisResult {
         val darkSignal = clamp((f.darkRatio * 1.6 + (0.42 - f.luminance).coerceAtLeast(0.0) * 1.4).toFloat(), 0f, 1f)
         val murk = clamp(((0.55 - f.saturation) * 1.6 + f.whiteRatio * 0.5).toFloat(), 0f, 1f)
         val garbage = clamp(((f.detailDensity - 0.05) * 5.0).toFloat(), 0f, 1f)
@@ -151,14 +151,41 @@ class OnDeviceClassifier(
         val qualityGood = clamp((0.35f - p.qualityIssue * 0.9f) + (f.contrast / 60.0).toFloat() * 0.2f, 0f, 1f)
         val index = (weighted + 10f * qualityGood).coerceIn(0f, 100f).toInt()
 
-        // 置信度
+        // 置信度：结合演示先验与真实照片的清晰度/亮度/过曝检测，低画质真实照同样降为 LOW 并阻断上报
         val flagRes = mutableListOf<Int>()
         var flagCount = 0
+        var severeQualityDefect = false
         if (p.qualityIssue >= 0.5f) { flagRes += p.qualityIssueReasonRes; flagCount++ }
-        if (!f.isValid) { flagRes += R.string.ev_blurred; flagCount++ }
-        if (f.contrast < 4.0 && f.isValid) { flagRes += R.string.ev_screenshot; flagCount++ }
+        if (!f.isValid) { flagRes += R.string.ev_blurred; flagCount += 2; severeQualityDefect = true }
+        if (f.isValid) {
+            when {
+                // 严重失焦 / 纯色模糊画面：边缘与像素梯度均极低
+                f.contrast < 5.5 && f.detailDensity < 0.04 -> {
+                    flagRes += R.string.ev_blurred
+                    flagCount += 2
+                    severeQualityDefect = true
+                }
+                // 夜间极暗 / 镜头遮挡：绝大部分像素接近全黑
+                f.luminance < 0.14 && f.darkRatio > 0.78 -> {
+                    flagRes += R.string.ev_night
+                    flagCount += 2
+                    severeQualityDefect = true
+                }
+                // 强烈过曝 / 白屏翻拍反光
+                f.luminance > 0.90 && f.whiteRatio > 0.72 -> {
+                    flagRes += R.string.ev_screenshot
+                    flagCount += 2
+                    severeQualityDefect = true
+                }
+                // 轻度模糊或对比度偏低：降为中等置信度提示
+                f.contrast < 9.0 && f.detailDensity < 0.08 -> {
+                    flagRes += R.string.ev_blurred
+                    flagCount++
+                }
+            }
+        }
         val confidence = when {
-            !f.isValid || p.qualityIssue >= 0.6f || flagCount >= 2 -> Confidence.LOW
+            severeQualityDefect || p.qualityIssue >= 0.6f || flagCount >= 2 -> Confidence.LOW
             p.qualityIssue >= 0.3f || flagCount > 0 -> Confidence.MEDIUM
             else -> Confidence.HIGH
         }

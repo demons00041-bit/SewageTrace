@@ -36,7 +36,7 @@ class CloudClassifier(
     private val apiKey: String,
     private val model: String = Settings.MODEL,
     baseUrl: String = Settings.BASE_URL,
-    private val timeoutSeconds: Int = 60,
+    private val timeoutSeconds: Int = 12,
     /**
      * 反代网关模式：为 true 时 [baseUrl] 指向自建网关，[apiKey] 是本应用自签的设备令牌
      * （`st:` 前缀），请求头用 `X-ST-Token`，**不带** `Authorization: Bearer`。
@@ -173,7 +173,8 @@ class CloudClassifier(
     private fun post(payload: ByteArray): String {
         val conn = (URL(completionsUrl()).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
-            connectTimeout = TimeUnit.SECONDS.toMillis(20).toInt()
+            // NFR-1：connect(8s) + read(12s) 严格控制在 ≤20s 内必触发超时回退
+            connectTimeout = TimeUnit.SECONDS.toMillis(CONNECT_TIMEOUT_SECONDS.toLong()).toInt()
             readTimeout = TimeUnit.SECONDS.toMillis(timeoutSeconds.toLong()).toInt()
             doOutput = true
             setRequestProperty("Content-Type", "application/json; charset=utf-8")
@@ -354,6 +355,10 @@ class CloudClassifier(
         if (Settings.currentLang().startsWith("zh")) "Simplified Chinese (简体中文)" else "English"
 
     companion object {
+        /** NFR-1 云端超时总预算 ≤20s（连接 8s + 读取 12s） */
+        const val CONNECT_TIMEOUT_SECONDS = 8
+        const val DEFAULT_READ_TIMEOUT_SECONDS = 12
+
         /**
          * 提示词：针对 UM 校园雨季道路泥泞、积水、排水口堵塞与倒树隐患输出 JSON，
          * 六维权重与 P0–P4 阈值和本机规则引擎完全一致。
