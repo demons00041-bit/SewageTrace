@@ -338,45 +338,51 @@ object TicketService {
 object RankService {
 
     private const val DAY = 86_400_000L
+    private const val MIN_CAMPUS_CONTRIBUTORS = 5
 
-    /** 校内工单施工阶段的执行方（演示名称） */
-    private const val CAMPUS_CREW = "JPPHB maintenance crew"
+    private fun eligible(report: Report): Boolean =
+        report.status != ReportStatus.DRAFT && report.status != ReportStatus.REJECTED &&
+            report.effectiveLevel.rank >= SeverityLevel.R2.rank
 
-    /** 是否计入统计：非草稿、有效等级≥R2、未被驳回、同水体 1km/24h 未重复 */
+    /** 同一人 1 km / 24 h 内的重复上报只计首次。时间相同则按记录 ID 确定先后。 */
     fun countsForRank(report: Report, all: List<Report>): Boolean {
-        if (report.status == ReportStatus.DRAFT || report.status == ReportStatus.REJECTED) return false
-        if (report.effectiveLevel.rank < SeverityLevel.R2.rank) return false
-        val dup = all.filter {
-            it.id != report.id && it.status != ReportStatus.DRAFT && it.status != ReportStatus.REJECTED &&
-                Math.abs(it.createdAt - report.createdAt) <= DAY &&
-                TicketService.distMeters(it.lat, it.lng, report.lat, report.lng) <= 1000
-        }.minByOrNull { it.createdAt }
-        return dup == null || report.createdAt <= dup.createdAt
+        if (!eligible(report)) return false
+        return all.none { prior ->
+            prior.userId == report.userId && prior.id != report.id && eligible(prior) &&
+                report.createdAt - prior.createdAt in 0L..DAY &&
+                (prior.createdAt < report.createdAt || prior.id < report.id) &&
+                TicketService.distMeters(prior.lat, prior.lng, report.lat, report.lng) <= 1000
+        }
     }
 
-    fun buildBoard(scope: String, windowDays: Int, meId: String?): List<LeaderRow> {
-        val now = System.currentTimeMillis()
+    fun buildBoard(
+        scope: String, windowDays: Int, meId: String?, now: Long = System.currentTimeMillis()
+    ): List<LeaderRow> {
         val since = if (windowDays <= 0) 0L else now - windowDays * DAY
-        val myCity = DemoRepo.currentUser()?.city
+        val campusOnly = scope == "city"
+        // 使用上报点位而非个人资料中的城市。多保留前一天，仅供窗口边界去重。
+        val byUser = DemoRepo.reports.filter {
+            it.createdAt in (since - DAY)..now && (!campusOnly || Campus.contains(it.lat, it.lng))
+        }.groupBy { it.userId }
 
         val rows = DemoRepo.users.map { u ->
-            val mine = DemoRepo.reports.filter { it.userId == u.id && it.createdAt >= since }
-            val visible = if (scope == "city") mine.filter { u.city == (DemoRepo.currentUser()?.city ?: "Kuala Lumpur") } else mine
-            val valid = visible.filter { countsForRank(it, mine) }.size
+            val mine = byUser[u.id].orEmpty()
+            val visible = mine.filter { it.createdAt >= since }
+            val valid = visible.count { countsForRank(it, mine) }
             val accepted = visible.count { it.status == ReportStatus.IN_TICKET }
             val resolved = visible.mapNotNull { r -> r.ticketId?.let { DemoRepo.ticketOf(it) } }
                 .count { it.stage == TicketStage.CLOSED || it.stage == TicketStage.RETEST }
             u to Triple(valid, accepted, resolved)
         }
-            .filter { scope != "city" || it.first.city == (myCity ?: "Kuala Lumpur") }
+            .filter { !campusOnly || it.second.first > 0 }
             .sortedWith(
                 compareByDescending<Pair<User, Triple<Int, Int, Int>>> { it.second.first }
                     .thenByDescending { it.second.second }
                     .thenBy { it.first.createdAt }
             )
 
-        // 反推保护：活跃用户 < 5 人的城市榜隐藏
-        if (scope == "city" && rows.size < 5) return emptyList()
+        // 匿名贡献也计入人数，门槛针对校园榜整体而非个人上报次数。
+        if (campusOnly && rows.size < MIN_CAMPUS_CONTRIBUTORS) return emptyList()
 
         return rows.mapIndexed { i, (u, stat) ->
             // FR4.1 / FR5.3 匿名保护：开启匿名时隐藏公开昵称与自定义头像，防止反推身份

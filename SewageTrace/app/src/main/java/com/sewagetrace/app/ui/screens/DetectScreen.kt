@@ -437,6 +437,10 @@ private fun OutcomeCard(vm: AppViewModel, o: SubmitOutcome) {
     val body: String
     val color: Color
     when (o) {
+        is SubmitOutcome.Duplicate -> {
+            DuplicateReportDialog(vm, o, onDismiss = vm::dismissDuplicate)
+            return
+        }
         is SubmitOutcome.Reported -> {
             title = ctx.getString(if (o.escalated) R.string.outcome_escalated else R.string.outcome_reported)
             val agency = o.ticket?.agencyName ?: ctx.getString(R.string.platform_pool)

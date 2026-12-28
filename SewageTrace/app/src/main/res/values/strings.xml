@@ -170,12 +170,11 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
     <string name="leaderboard_city">UM Campus</string>
     <string name="leaderboard_country">All Zones</string>
     <string name="leaderboard_hidden">Fewer than 5 active contributors here, so the board is hidden to protect privacy.</string>
-    <string name="leaderboard_metric">Verified alerts</string>
+    <string name="leaderboard_metric">Valid alerts</string>
     <string name="leaderboard_you">You</string>
     <string name="rank_anonymous_user">Anonymous commuter</string>
     <string name="leaderboard_rank">#%1$d</string>
-    <string name="leaderboard_newcomer">Under 5 alerts — not ranked yet</string>
-    <string name="leaderboard_rules">Only verified, de-duplicated road hazard reports (P2+) count. Anonymous reports are not ranked.</string>
+    <string name="leaderboard_rules">@string/rank_rule_text</string>
 
     <!-- Feedback -->
     <string name="feedback_title">Clearance feed</string>
@@ -206,7 +205,7 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
     <string name="settings_auto_report">Auto-file road alerts</string>
     <string name="settings_auto_report_desc">File a maintenance ticket automatically when road condition is P2 (Muddy) or worse</string>
     <string name="settings_anonymous">Stay anonymous on leaderboards</string>
-    <string name="settings_anonymous_desc">Your alerts still help route predictions, but your nickname is hidden</string>
+    <string name="settings_anonymous_desc">@string/setting_anon_desc</string>
     <string name="settings_location">Location precision</string>
     <string name="settings_location_1000">Coarse — 1 km</string>
     <string name="settings_location_500">Medium — 500 m</string>
@@ -556,7 +555,7 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
     <string name="setting_auto_report">Auto-file alerts</string>
     <string name="setting_auto_report_desc">When a road photo scores P2 (Muddy) or above, an alert ticket is filed automatically.</string>
     <string name="setting_anon">Anonymous in leaderboards</string>
-    <string name="setting_anon_desc">Your nickname is replaced by You in campus rankings.</string>
+    <string name="setting_anon_desc">Keep your score and hide your nickname and avatar on both boards.</string>
 
     <string name="menu_standards">Rain safety &amp; emergency guide</string>
     <string name="menu_standards_sub">UM hotlines, P0–P4 scale &amp; monsoon commuting tips</string>
@@ -603,9 +602,9 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
     <string name="rank_7d">7 days</string>
     <string name="rank_30d">30 days</string>
     <string name="rank_all">All time</string>
-    <string name="rank_rule_text">Ranking counts verified road alerts (P2 Muddy or above, approved by review, once per walkway per 24 hours). Anonymous, rejected, and P0/P1 records do not score. Newcomers under 5 alerts stay off the board for privacy.</string>
-    <string name="rank_empty_title">Fewer than 5 active contributors here</string>
-    <string name="rank_empty_sub">To protect privacy the campus board stays hidden while activity is low.</string>
+    <string name="rank_rule_text">P2 and higher alerts count, excluding drafts and rejected reports. Only your first alert within 1 km in 24 hours scores. Anonymous contributors keep their points while their names and avatars stay hidden.</string>
+    <string name="rank_empty_title">Campus board hidden for privacy</string>
+    <string name="rank_empty_sub">Fewer than 5 people scored on campus in this period. Try a longer period or All Zones.</string>
     <string name="rank_footer">Counts refresh automatically. Raise an appeal under "Clearance feed" if a report looks miscounted.</string>
     <string name="rank_row_detail">%1$s · valid alerts %2$d · tickets %3$d · cleared %4$d</string>
     <string name="feedback_my_progress">My road ticket progress</string>
@@ -655,7 +654,9 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
     <string name="cred_prompt_later">Later</string>
     <string name="err_not_signed_in">You are not signed in</string>
     <string name="err_daily_limit">Daily limit reached (%1$d reports a day)</string>
-    <string name="err_duplicate">Already reported within 24 hours: %1$s</string>
+    <string name="duplicate_title">Already reported nearby</string>
+    <string name="err_duplicate">You reported %1$s on %2$s.\n\nNo new ticket was created. You can report once within 200 m in 24 hours. Nearby locations may round to the same point.\n\nIf the hazard remains, try again from %3$s.</string>
+    <string name="view_existing_report">View existing report</string>
     <string name="err_record_missing">That record no longer exists</string>
     <string name="err_already_reported">This record has already been reported</string>
 

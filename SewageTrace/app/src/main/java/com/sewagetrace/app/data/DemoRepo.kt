@@ -302,7 +302,7 @@ object DemoRepo {
             localName = "Titik Pantauan Banjir Kilat Tasik Varsiti",
             type = AgencyType.DRAINAGE, address = "Tasik Varsiti Lowland Path, UM",
             phone = null, hours = "24 h storm runoff hotspot",
-            lat = 3.1195, lng = 101.6568, standardRes = R.string.std_river
+            lat = Campus.TASIK_LOW_PATH.lat, lng = Campus.TASIK_LOW_PATH.lng, standardRes = R.string.std_river
         )
 
         // ======= 第二层：外部市政与防涝部门（校外路段直接受理；校内 P4 / 多人印证协办）=======

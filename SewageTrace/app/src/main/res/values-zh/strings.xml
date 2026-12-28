@@ -174,8 +174,7 @@
     <string name="leaderboard_you">我</string>
     <string name="rank_anonymous_user">匿名同学</string>
     <string name="leaderboard_rank">第 %1$d 名</string>
-    <string name="leaderboard_newcomer">不足 5 次，暂不排名</string>
-    <string name="leaderboard_rules">只有经去重的有效路况上报（P2 及以上）才会计分；匿名上报不参与排名。</string>
+    <string name="leaderboard_rules">@string/rank_rule_text</string>
 
     <!-- Feedback -->
     <string name="feedback_title">清障动态</string>
@@ -206,7 +205,7 @@
     <string name="settings_auto_report">自动上报路况</string>
     <string name="settings_auto_report_desc">达到 P2（泥泞）及以上时自动提交校内维护工单</string>
     <string name="settings_anonymous">榜单匿名参与</string>
-    <string name="settings_anonymous_desc">上报依然帮助预测路况，但榜上不显示昵称</string>
+    <string name="settings_anonymous_desc">@string/setting_anon_desc</string>
     <string name="settings_location">位置精度</string>
     <string name="settings_location_1000">较粗 — 1 公里</string>
     <string name="settings_location_500">中等 — 500 米</string>
@@ -405,7 +404,7 @@
     <string name="setting_auto_report">自动上报路况</string>
     <string name="setting_auto_report_desc">照片评级达到 P2（泥泞）及以上时，自动提交校内维护工单并联动路况预测。</string>
     <string name="setting_anon">排行榜匿名</string>
-    <string name="setting_anon_desc">校园贡献榜中以「我」代替你的昵称。</string>
+    <string name="setting_anon_desc">两个榜单都会隐藏你的昵称和头像，贡献照常计分。</string>
 
     <string name="menu_standards">雨天避险与应急联络</string>
     <string name="menu_standards_sub">UM 应急热线、P0–P4 分级与雨天通行建议</string>
@@ -607,9 +606,9 @@
     <string name="rank_7d">近 7 天</string>
     <string name="rank_30d">近 30 天</string>
     <string name="rank_all">全部</string>
-    <string name="rank_rule_text">排名依据「有效路况预警数」：等级 P2（泥泞）及以上、通过审核、同一路段 24 小时内只计一次。匿名上报、被驳回、P0/P1 记录不计分；新手（有效预警 &lt; 5 次）暂不上榜以保护隐私。</string>
-    <string name="rank_empty_title">当前片区活跃用户不足 5 人</string>
-    <string name="rank_empty_sub">为保护隐私，活跃度不足时暂不展示贡献榜。</string>
+    <string name="rank_rule_text">只统计 P2 及以上的有效上报，草稿和被驳回的记录不计分。同一人 24 小时内在 1 公里范围内的上报只计首次。匿名参与仍可得分，榜单会隐藏昵称和头像。</string>
+    <string name="rank_empty_title">为保护隐私，校园榜暂时隐藏</string>
+    <string name="rank_empty_sub">所选时段内在校园获得积分的用户不足 5 人。可选择更长时段或查看「全部片区」。</string>
     <string name="rank_footer">数据自动刷新；若计数有误可在「清障动态」下方发起申诉。</string>
     <string name="rank_row_detail">%1$s · 有效预警 %2$d · 工单 %3$d · 已畅通 %4$d</string>
     <string name="feedback_my_progress">我的路况工单进度</string>
@@ -659,7 +658,9 @@
     <string name="fallback_title">已改用本机路况引擎</string>
     <string name="err_not_signed_in">尚未登录</string>
     <string name="err_daily_limit">已达当日上限（每天 %1$d 条）</string>
-    <string name="err_duplicate">24 小时内已上报过：%1$s</string>
+    <string name="duplicate_title">你已在附近上报过</string>
+    <string name="err_duplicate">你已于 %2$s 上报「%1$s」。\n\n本次未新建工单。同一人 24 小时内在已保存位置的 200 米范围内只能上报一次。位置模糊处理可能会让相邻地点落在同一点。\n\n如果险情仍在，可于 %3$s 起再次上报。</string>
+    <string name="view_existing_report">查看原上报记录</string>
     <string name="err_record_missing">该记录已不存在</string>
     <string name="err_already_reported">该记录已上报</string>
 

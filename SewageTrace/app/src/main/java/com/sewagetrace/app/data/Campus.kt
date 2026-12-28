@@ -2,6 +2,7 @@ package com.sewagetrace.app.data
 
 import com.sewagetrace.app.model.Agency
 import com.sewagetrace.app.model.AgencyType
+import com.sewagetrace.app.model.GeoPoint
 
 /**
  * UM 校园范围与「两层受理」规则（单点定义，路由/地图/统计都从这里取）。
@@ -17,6 +18,9 @@ object Campus {
     /** 马来亚大学主校区中心（示意） */
     const val LAT = 3.1209
     const val LNG = 101.6538
+
+    /** 湖畔低洼路的监测点，供地图、步道和 P4 示例共用。 */
+    val TASIK_LOW_PATH = GeoPoint(3.1195, 101.6568)
 
     /** 围栏半径（米）：覆盖主校区与各 Kolej Kediaman */
     const val RADIUS_M = 1400.0

@@ -418,6 +418,13 @@ class AppViewModel : ViewModel() {
         }
     }
 
+    fun dismissDuplicate() {
+        if (outcome is SubmitOutcome.Duplicate) {
+            outcome = null
+            phase = DetectPhase.DONE
+        }
+    }
+
     /** 识别历史（本机记录） */
     fun history(): List<Report> = user?.let { StatsService.myReports(it.id) } ?: emptyList()
 
@@ -824,9 +831,10 @@ class AppViewModel : ViewModel() {
         tick++
     }
 
-    fun manualSubmit(reportId: String) {
-        outcome = ReportFlow.submitDraft(reportId)
+    fun manualSubmit(reportId: String): SubmitOutcome {
+        val result = ReportFlow.submitDraft(reportId)
         tick++
+        return result
     }
 
     companion object {

@@ -47,6 +47,7 @@ import com.sewagetrace.app.R
 import com.sewagetrace.app.ai.CameraCapture
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.EvidenceNote
+import com.sewagetrace.app.data.SubmitOutcome
 import com.sewagetrace.app.data.resolveEvidenceNote
 import com.sewagetrace.app.model.Confidence
 import com.sewagetrace.app.model.ReportStatus
@@ -64,6 +65,40 @@ import com.sewagetrace.app.ui.components.SeverityChip
 import com.sewagetrace.app.ui.components.levelName
 import com.sewagetrace.app.ui.theme.Water300
 import com.sewagetrace.app.ui.theme.Water700
+
+/** 两个上报入口共用弹窗，避免重复提示被长表单遮住。 */
+@Composable
+internal fun DuplicateReportDialog(
+    vm: AppViewModel,
+    duplicate: SubmitOutcome.Duplicate,
+    onDismiss: () -> Unit
+) {
+    val existing = duplicate.existing
+    // fmtTime 只显示到分钟，向上取整避免用户按提示操作仍落在 24 小时窗口内。
+    val retryMinute = (duplicate.retryAt + 59_999L) / 60_000L * 60_000L
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.duplicate_title)) },
+        text = {
+            Text(
+                stringResource(
+                    R.string.err_duplicate, existing.waterbodyName,
+                    DemoRepo.fmtTime(existing.createdAt), DemoRepo.fmtTime(retryMinute)
+                ),
+                modifier = Modifier.verticalScroll(rememberScrollState())
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                onDismiss()
+                vm.go(Screen.ReportResult(existing.id))
+            }) { Text(stringResource(R.string.view_existing_report)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.back)) }
+        }
+    )
+}
 
 /** 单条上报详情：AI 结论 + 证据 + 水印照片 + 工单入口 */
 @Composable
@@ -212,13 +247,23 @@ fun ReportResultScreen(vm: AppViewModel, reportId: String) {
             }
 
             if (r.status == ReportStatus.DRAFT) {
+                var result by remember(reportId) { mutableStateOf<SubmitOutcome?>(null) }
                 Spacer(Modifier.height(10.dp))
                 Button(
-                    onClick = { vm.manualSubmit(r.id) },
+                    onClick = { result = vm.manualSubmit(r.id) },
                     modifier = Modifier.fillMaxWidth().height(46.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Water700)
                 ) { Text(stringResource(R.string.manual_submit)) }
+                when (val response = result) {
+                    is SubmitOutcome.Duplicate -> DuplicateReportDialog(vm, response) { result = null }
+                    is SubmitOutcome.Failed -> Text(
+                        stringResource(response.reasonRes, *response.args.toTypedArray()),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    is SubmitOutcome.Blocked -> Text(stringResource(response.reasonRes))
+                    else -> Unit
+                }
             }
 
             if (ticket != null) {
