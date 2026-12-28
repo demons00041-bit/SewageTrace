@@ -15,7 +15,7 @@ import com.sewagetrace.app.model.TicketLog
 
 /**
  * 上报流程编排（对应文档 FR2.3 / FR2.5）：
- *   校验（登录 / 日限 / 去重 / 置信度）→ 存档 → 分级路由 → 建单 → 提级
+ *   校验登录和置信度 → 分级路由 → 存草稿或检查去重和日限 → 建单 → 提级
  *
  * 客户端只负责"提交"；是否建单、是否提级由服务端判定（演示版由 TicketService 扮演服务端）。
  * 所有面向用户的原因都返回资源 id，切换语言后历史记录同步变化。
@@ -24,6 +24,26 @@ object ReportFlow {
 
     private const val DAY = 86_400_000L
     private const val DAILY_LIMIT = 5
+    private const val DUPLICATE_RADIUS_M = 200
+
+    /** 拍照上报与手动提交草稿共用。坐标已按用户选择的精度取整。 */
+    internal fun checkTicketLimits(userId: String, lat: Double, lng: Double, now: Long): SubmitOutcome? {
+        val recent = DemoRepo.reports.filter {
+            it.userId == userId && it.status != ReportStatus.DRAFT && now - it.createdAt in 0L..DAY
+        }
+        // 多条记录都在附近时，最后一条决定何时可以再次提交。
+        val duplicate = recent.asSequence()
+            .filter { it.status != ReportStatus.REJECTED }
+            .filter { TicketService.distMeters(it.lat, it.lng, lat, lng) <= DUPLICATE_RADIUS_M }
+            .maxByOrNull { it.createdAt }
+        if (duplicate != null) {
+            return SubmitOutcome.Duplicate(duplicate, retryAt = duplicate.createdAt + DAY + 1)
+        }
+        if (recent.count { now - it.createdAt < DAY } >= DAILY_LIMIT) {
+            return SubmitOutcome.Failed(R.string.err_daily_limit, listOf(DAILY_LIMIT))
+        }
+        return null
+    }
 
     fun submit(
         sceneId: String?,
@@ -47,7 +67,7 @@ object ReportFlow {
         val lngC = coarse.second
         val precision = CoarseLocation.normalizePrecision(locationPrecision)
 
-        // 1) 低置信度 / 非污水：阻止上报，只保留本地结论
+        // 1) 低置信度 / 非道路画面：阻止上报，只保留本地结论
         if (analysis.confidence == Confidence.LOW) {
             DemoRepo.saveReport(
                 draftOf(user.id, analysis, photoPath, waterbody, latC, lngC, note, manualLevel, now, ReportStatus.DRAFT, precision)
@@ -61,49 +81,28 @@ object ReportFlow {
             return SubmitOutcome.Blocked(R.string.blocked_not_water)
         }
 
-        // 2) 防滥用：日限 5 次
-        val today = DemoRepo.reports.count {
-            it.userId == user.id && it.status != ReportStatus.DRAFT &&
-                now - it.createdAt < DAY && it.createdAt <= now
-        }
-        if (today >= DAILY_LIMIT) {
-            return SubmitOutcome.Failed(R.string.err_daily_limit, listOf(DAILY_LIMIT))
-        }
-
-        // 3) 分级路由：人工等级只能上调，取更严重的一档（见改动说明 §2.3）
+        // 2) 分级路由：人工等级只能上调，取更严重的一档（见改动说明 §2.3）
         val effective = SeverityLevel.moreSevere(analysis.level, manualLevel)
         val autoAllowed = effective.rank >= SeverityLevel.R2.rank
 
-        if (!autoAllowed) {
-            DemoRepo.saveReport(
-                draftOf(user.id, analysis, photoPath, waterbody, latC, lngC, note, manualLevel, now, ReportStatus.DRAFT, precision)
-            )
-            return SubmitOutcome.DraftOnly(R.string.outcome_draft)
-        }
-        if (!autoReport) {
+        if (!autoAllowed || !autoReport) {
             DemoRepo.saveReport(
                 draftOf(user.id, analysis, photoPath, waterbody, latC, lngC, note, manualLevel, now, ReportStatus.DRAFT, precision)
             )
             return SubmitOutcome.DraftOnly(R.string.outcome_draft)
         }
 
-        // 4) 近 24h 同点重复：不建单，但计入"多人印证"
-        val dup = DemoRepo.reports.firstOrNull {
-            it.userId == user.id && it.status != ReportStatus.DRAFT && it.status != ReportStatus.REJECTED &&
-                now - it.createdAt <= DAY && TicketService.distMeters(it.lat, it.lng, latC, lngC) <= 200
-        }
-        if (dup != null) {
-            return SubmitOutcome.Failed(R.string.err_duplicate, listOf(dup.waterbodyName))
-        }
+        // 3) 仅对实际提交检查重复与日限。重复尝试不会新增记录或参与多人印证。
+        checkTicketLimits(user.id, latC, lngC, now)?.let { return it }
 
         val report = draftOf(user.id, analysis, photoPath, waterbody, latC, lngC, note, manualLevel, now, ReportStatus.REPORTED, precision)
 
-        // 5) 建单（服务端）
+        // 4) 建单（服务端）
         val ticket = TicketService.createTicket(report, user, now)
         DemoRepo.saveReport(report.copy(status = ReportStatus.IN_TICKET, ticketId = ticket.id))
         val reported = TicketService.markReportLinked(report.id)
 
-        // 6) 多人印证提级
+        // 5) 多人印证提级
         val escalated = TicketService.escalateIfNeeded(reported, now)
 
         return SubmitOutcome.Reported(reported, ticket, autoReported = true, escalated = escalated)
@@ -150,18 +149,21 @@ object ReportFlow {
     /** 详情页"手动上报"：把一条草稿升级为工单 */
     fun submitDraft(reportId: String, now: Long = System.currentTimeMillis()): SubmitOutcome {
         val user = DemoRepo.currentUser() ?: return SubmitOutcome.Failed(R.string.err_not_signed_in)
-        val r = DemoRepo.reports.firstOrNull { it.id == reportId }
+        val r = DemoRepo.reports.firstOrNull { it.id == reportId && it.userId == user.id }
             ?: return SubmitOutcome.Failed(R.string.err_record_missing)
         if (r.status != ReportStatus.DRAFT) return SubmitOutcome.Failed(R.string.err_already_reported)
         if (r.confidence == Confidence.LOW) return SubmitOutcome.Blocked(R.string.blocked_low_conf)
+        checkTicketLimits(user.id, r.lat, r.lng, now)?.let { return it }
         // 人工等级只能上调：这里用 effectiveLevel 而不是 r.level
         if (r.effectiveLevel.rank < SeverityLevel.R2.rank) {
             val updated = r.copy(status = ReportStatus.REPORTED, createdAt = now)
             DemoRepo.updateReport(updated)
             return SubmitOutcome.Reported(updated, null, autoReported = false, escalated = false)
         }
-        val ticket = TicketService.createTicket(r, user, now)
-        val updated = r.copy(status = ReportStatus.IN_TICKET, ticketId = ticket.id)
+        // capturedAt 保留拍摄时间，24 小时窗口从实际提交时计算。
+        val submitted = r.copy(createdAt = now)
+        val ticket = TicketService.createTicket(submitted, user, now)
+        val updated = submitted.copy(status = ReportStatus.IN_TICKET, ticketId = ticket.id)
         DemoRepo.updateReport(updated)
         return SubmitOutcome.Reported(updated, ticket, autoReported = false, escalated = false)
     }

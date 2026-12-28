@@ -48,7 +48,7 @@ enum class DemoScene(
             colorTurbidity = 0.90f, floatables = 0.62f, foamOil = 0.45f, state = 0.88f, eutrophication = 0.25f,
             suspectedType = SuspectedType.INDUSTRIAL, noteRes = "scene_heavy_note"
         ),
-        "Lembah Pantai · storm drain overflow", 3.1060, 101.6680
+        "Tasik Varsiti low path", Campus.TASIK_LOW_PATH.lat, Campus.TASIK_LOW_PATH.lng
     ),
     MODERATE(
         "moderate", R.string.scene_moderate_title, R.string.scene_moderate_sub,

@@ -95,7 +95,7 @@ object PassabilityEngine {
             fromZone = CampusZone.LIBRARY, toZone = CampusZone.TASIK_VARSITI,
             hasCoveredWalkway = false, intrinsicRisk = 84, walkMinutes = 9,
             surfaceType = "Unpaved lakeside footpath",
-            via = GeoPoint(3.1195, 101.6568)
+            via = Campus.TASIK_LOW_PATH
         ),
         segment(
             id = "seg-tasik-science",

@@ -10,8 +10,11 @@ import com.sewagetrace.app.model.Ticket
 
 /** 上报尝试的结果分级，UI 据此展示不同文案 */
 sealed class SubmitOutcome {
-    /** 被拦截（低置信度 / 重复 / 限流），[reasonRes] 是驳回原因资源 */
+    /** 被拦截（低置信度 / 无关图片），[reasonRes] 是驳回原因资源 */
     data class Blocked(@StringRes val reasonRes: Int) : SubmitOutcome()
+
+    /** 同一用户在附近已有上报，保留原记录供查看。 */
+    data class Duplicate(val existing: Report, val retryAt: Long) : SubmitOutcome()
 
     /** 未达自动上报阈值，只存草稿 */
     data class DraftOnly(@StringRes val reasonRes: Int) : SubmitOutcome()
@@ -25,7 +28,7 @@ sealed class SubmitOutcome {
     ) : SubmitOutcome()
 
     /**
-     * 失败（未登录 / 限流 / 重复 / 记录缺失）。
+     * 失败（未登录 / 限流 / 记录缺失）。
      * 文案统一走字符串资源，[args] 用于填充占位符，保证中英文都能正确显示。
      */
     data class Failed(
@@ -45,7 +48,7 @@ enum class AnalysisMode(val key: String, @StringRes val labelRes: Int) {
     }
 }
 
-/** 默认推荐的抓拍场景：用户都是 UM 学生，先给校园湖泊（Tasik Varsiti）；校外场景在场景列表里照常可选 */
+/** 默认推荐的抓拍场景：FSKTM 斜坡。 */
 @Suppress("UNUSED_PARAMETER")
 fun defaultSceneForCity(city: String): DemoScene = DemoScene.MODERATE
 
