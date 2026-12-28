@@ -63,6 +63,8 @@
 
 ## 三、核心功能体系（五大模块）
 
+[Functional requirements (FR1.1–FR5.3)](docs/Functional-Requirements.md)
+
 应用采用 4 个主导航页（Tab）承载以下五大功能模块：
 
 | 导航 Tab | 核心职责 |
@@ -136,6 +138,8 @@
    - **隐私与通用偏好**：保留中英双语实时切换（`AppCompatDelegate.setApplicationLocales`）、可选真实设备 GPS 开关（默认关闭使用校园演示坐标，真机实地可一键开启）、位置模糊精度（50 m / 500 m / 1 km）及排行榜匿名展示。
 
 ### 核心非功能需求（NFR，严格 ≤2 条）
+
+The table lists targets. [Emulator results and evidence](docs/Non-Functional-Testing.md) show that a slow response exceeded the 20-second fallback limit in all ten trials.
 
 | 编号 | 目标与可测指标 | 验证与实现机制 |
 |---|---|---|
