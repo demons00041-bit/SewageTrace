@@ -56,8 +56,8 @@ object Settings {
         set(v) = prefs.edit().putBoolean("anonymous", v).apply()
 
     var locationPrecision: Int
-        get() = prefs.getInt("precision", 50)
-        set(v) = prefs.edit().putInt("precision", v).apply()
+        get() = CoarseLocation.normalizePrecision(prefs.getInt("precision", 50))
+        set(v) = prefs.edit().putInt("precision", CoarseLocation.normalizePrecision(v)).apply()
 
     /** 是否使用设备真实 GPS 定位（默认关闭，使用 UM 校园演示点位以防模拟器定位漂移） */
     var useRealGps: Boolean

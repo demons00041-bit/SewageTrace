@@ -40,16 +40,23 @@ object ReportFlow {
     ): SubmitOutcome {
         val user = DemoRepo.currentUser() ?: return SubmitOutcome.Failed(R.string.err_not_signed_in)
 
+        // NFR-2：按用户选择的精度（50 m / 500 m / 1 km）在写库前就把坐标吸附到粗网格，
+        // 之后存档、去重、建单、派单与地图点位都只拿到模糊后的坐标。
+        val coarse = CoarseLocation.round(lat, lng, locationPrecision)
+        val latC = coarse.first
+        val lngC = coarse.second
+        val precision = CoarseLocation.normalizePrecision(locationPrecision)
+
         // 1) 低置信度 / 非污水：阻止上报，只保留本地结论
         if (analysis.confidence == Confidence.LOW) {
             DemoRepo.saveReport(
-                draftOf(user.id, analysis, photoPath, waterbody, lat, lng, note, manualLevel, now, ReportStatus.DRAFT)
+                draftOf(user.id, analysis, photoPath, waterbody, latC, lngC, note, manualLevel, now, ReportStatus.DRAFT, precision)
             )
             return SubmitOutcome.Blocked(R.string.blocked_low_conf)
         }
         if (analysis.isNonWater) {
             DemoRepo.saveReport(
-                draftOf(user.id, analysis, photoPath, waterbody, lat, lng, note, manualLevel, now, ReportStatus.DRAFT)
+                draftOf(user.id, analysis, photoPath, waterbody, latC, lngC, note, manualLevel, now, ReportStatus.DRAFT, precision)
             )
             return SubmitOutcome.Blocked(R.string.blocked_not_water)
         }
@@ -69,13 +76,13 @@ object ReportFlow {
 
         if (!autoAllowed) {
             DemoRepo.saveReport(
-                draftOf(user.id, analysis, photoPath, waterbody, lat, lng, note, manualLevel, now, ReportStatus.DRAFT)
+                draftOf(user.id, analysis, photoPath, waterbody, latC, lngC, note, manualLevel, now, ReportStatus.DRAFT, precision)
             )
             return SubmitOutcome.DraftOnly(R.string.outcome_draft)
         }
         if (!autoReport) {
             DemoRepo.saveReport(
-                draftOf(user.id, analysis, photoPath, waterbody, lat, lng, note, manualLevel, now, ReportStatus.DRAFT)
+                draftOf(user.id, analysis, photoPath, waterbody, latC, lngC, note, manualLevel, now, ReportStatus.DRAFT, precision)
             )
             return SubmitOutcome.DraftOnly(R.string.outcome_draft)
         }
@@ -83,14 +90,13 @@ object ReportFlow {
         // 4) 近 24h 同点重复：不建单，但计入"多人印证"
         val dup = DemoRepo.reports.firstOrNull {
             it.userId == user.id && it.status != ReportStatus.DRAFT && it.status != ReportStatus.REJECTED &&
-                now - it.createdAt <= DAY && TicketService.distMeters(it.lat, it.lng, lat, lng) <= 200
+                now - it.createdAt <= DAY && TicketService.distMeters(it.lat, it.lng, latC, lngC) <= 200
         }
         if (dup != null) {
             return SubmitOutcome.Failed(R.string.err_duplicate, listOf(dup.waterbodyName))
         }
 
-        val report = draftOf(user.id, analysis, photoPath, waterbody, lat, lng, note, manualLevel, now, ReportStatus.REPORTED)
-            .copy(precision = locationPrecision)
+        val report = draftOf(user.id, analysis, photoPath, waterbody, latC, lngC, note, manualLevel, now, ReportStatus.REPORTED, precision)
 
         // 5) 建单（服务端）
         val ticket = TicketService.createTicket(report, user, now)
@@ -113,14 +119,15 @@ object ReportFlow {
         note: String,
         manualLevel: SeverityLevel?,
         now: Long,
-        status: ReportStatus
+        status: ReportStatus,
+        precision: Int = 50
     ) = Report(
         id = "r-" + now.toString(36) + "-" + (0..999).random(),
         userId = userId,
         waterbodyName = waterbody,
         lat = lat,
         lng = lng,
-        precision = 50,
+        precision = precision,
         capturedAt = now,
         createdAt = now,
         level = a.level,

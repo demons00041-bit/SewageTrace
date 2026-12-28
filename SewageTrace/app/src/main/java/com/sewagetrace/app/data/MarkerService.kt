@@ -47,11 +47,14 @@ object MarkerService {
         now: Long = System.currentTimeMillis()
     ): Report {
         val idx = representativeIndex(level)
+        // NFR-2：长按建立的手动标记同样在写库前按精度吸附，避免把精确坐标存进本地草稿
+        val coarse = CoarseLocation.round(lat, lng, precision)
         val r = Report(
             id = "m-" + now.toString(36),
             userId = userId,
             waterbodyName = name.trim(),
-            lat = lat, lng = lng, precision = precision,
+            lat = coarse.first, lng = coarse.second,
+            precision = CoarseLocation.normalizePrecision(precision),
             capturedAt = now, createdAt = now,
             level = level, index = idx,
             confidence = Confidence.MEDIUM,
@@ -108,7 +111,9 @@ object MarkerService {
     fun move(reportId: String, userId: String?, lat: Double, lng: Double): Report? {
         val r = DemoRepo.reports.firstOrNull { it.id == reportId } ?: return null
         if (!canMoveOrDelete(r, userId)) return null
-        val updated = r.copy(lat = lat, lng = lng)
+        // NFR-2：移动后的新点位也按原记录的精度重新吸附
+        val coarse = CoarseLocation.round(lat, lng, r.precision)
+        val updated = r.copy(lat = coarse.first, lng = coarse.second)
         DemoRepo.updateReport(updated)
         return updated
     }

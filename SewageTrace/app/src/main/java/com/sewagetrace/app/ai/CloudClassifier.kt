@@ -37,6 +37,8 @@ class CloudClassifier(
     private val model: String = Settings.MODEL,
     baseUrl: String = Settings.BASE_URL,
     private val timeoutSeconds: Int = 12,
+    /** 一次识别调用的整体截止预算（毫秒），默认 20 s；测试可注入更小值 */
+    private val totalBudgetMs: Long = TOTAL_BUDGET_MS,
     /**
      * 反代网关模式：为 true 时 [baseUrl] 指向自建网关，[apiKey] 是本应用自签的设备令牌
      * （`st:` 前缀），请求头用 `X-ST-Token`，**不带** `Authorization: Bearer`。
@@ -69,7 +71,10 @@ class CloudClassifier(
 
     override fun analyze(photoPath: String): AnalysisResult {
         if (apiKey.isBlank()) throw CloudException("no_key", "API key not configured")
+        // NFR-1：预算从进入 analyze() 起计，包含读图/压缩/编码与网络调用，
+        // 这样端到端调用不会因为「编码时间 + 20s 请求」而超过 20s。
         val t0 = System.currentTimeMillis()
+        val deadlineMs = t0 + totalBudgetMs
         val dataUrl = encodeImage(photoPath)
 
         val body = JSONObject().apply {
@@ -99,7 +104,7 @@ class CloudClassifier(
             })
         }
 
-        val raw = post(body.toString().toByteArray(Charsets.UTF_8))
+        val raw = post(body.toString().toByteArray(Charsets.UTF_8), deadlineMs)
         val content = extractContent(raw)
         return parse(content, System.currentTimeMillis() - t0, languageName())
     }
@@ -170,22 +175,52 @@ class CloudClassifier(
         }
     }
 
-    private fun post(payload: ByteArray): String {
+    /**
+     * 一次 HTTP 调用，整体受 [deadlineMs]（本次调用的结束时刻，绝对毫秒）约束。
+     *
+     * 之前只用 connect(8s) + read(12s)，两者是分开计的：服务器先回响应头、首字节迟到后，
+     * 读取超时重新计时，实测慢响应场景会放过 20s（22s 才回退）。
+     * 这里改为一个贯穿整次调用的截止时间：剩余时间分配到连接/读取，并挂看门狗在
+     * 截止时主动断开连接（阻塞中的读取会立刻抛 IOException），保证 ≤20s 必回退。
+     */
+    internal fun post(payload: ByteArray, deadlineMs: Long): String {
+        val now = System.currentTimeMillis()
+        val remainingMs = deadlineMs - now
+        if (remainingMs <= 0) throw CloudException("timeout", "request timed out")
         val conn = (URL(completionsUrl()).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
-            // NFR-1：connect(8s) + read(12s) 严格控制在 ≤20s 内必触发超时回退
-            connectTimeout = TimeUnit.SECONDS.toMillis(CONNECT_TIMEOUT_SECONDS.toLong()).toInt()
-            readTimeout = TimeUnit.SECONDS.toMillis(timeoutSeconds.toLong()).toInt()
+            // NFR-1：整体 ≤20s；连接最多 8s、单次读取最多 12s，但都不超过剩余预算
+            connectTimeout = minOf(TimeUnit.SECONDS.toMillis(CONNECT_TIMEOUT_SECONDS.toLong()), remainingMs)
+                .toInt().coerceAtLeast(1)
+            readTimeout = minOf(TimeUnit.SECONDS.toMillis(timeoutSeconds.toLong()), remainingMs)
+                .toInt().coerceAtLeast(1)
             doOutput = true
             setRequestProperty("Content-Type", "application/json; charset=utf-8")
             setRequestProperty("Accept", "application/json")
             authHeaders(this)
         }
+        // 看门狗：到点直接断开，让阻塞在 read()/write() 的调用立即返回
+        val watchdog = WATCHDOG.get().schedule({
+            runCatching { conn.disconnect() }
+        }, remainingMs, TimeUnit.MILLISECONDS)
         try {
             conn.outputStream.use { it.write(payload) }
             val code = conn.responseCode
             val stream = if (code in 200..299) conn.inputStream else conn.errorStream
-            val text = stream?.bufferedReader()?.use { it.readText() } ?: ""
+            val text = if (stream == null) "" else {
+                // 分块读取并在每次读取前检查剩余预算，让迟到字节同样受截止时间约束
+                val sb = StringBuilder()
+                val buf = CharArray(8 * 1024)
+                stream.bufferedReader(Charsets.UTF_8).use { r ->
+                    while (true) {
+                        if (System.currentTimeMillis() >= deadlineMs) throw CloudException("timeout", "request timed out")
+                        val n = r.read(buf)
+                        if (n < 0) break
+                        sb.append(buf, 0, n)
+                    }
+                }
+                sb.toString()
+            }
             if (code !in 200..299) {
                 val short = runCatching {
                     JSONObject(text).getJSONObject("error").optString("message")
@@ -196,12 +231,15 @@ class CloudClassifier(
         } catch (e: CloudException) {
             throw e
         } catch (e: java.net.SocketTimeoutException) {
-            throw CloudException("timeout", "request timed out", )
+            throw CloudException("timeout", "request timed out")
         } catch (e: java.net.UnknownHostException) {
             throw CloudException("no_network", "network unavailable")
         } catch (e: java.io.IOException) {
+            // 看门狗断开连接也会落到这里；若已到截止时间，报 timeout 而不是 io
+            if (System.currentTimeMillis() >= deadlineMs) throw CloudException("timeout", "request timed out")
             throw CloudException("io", "network error: ${e.message}")
         } finally {
+            watchdog.cancel(false)
             conn.disconnect()
         }
     }
@@ -355,9 +393,25 @@ class CloudClassifier(
         if (Settings.currentLang().startsWith("zh")) "Simplified Chinese (简体中文)" else "English"
 
     companion object {
-        /** NFR-1 云端超时总预算 ≤20s（连接 8s + 读取 12s） */
+        /** NFR-1 云端超时总预算 ≤20s（连接 8s + 读取 12s，且整体受同一截止时间约束） */
         const val CONNECT_TIMEOUT_SECONDS = 8
         const val DEFAULT_READ_TIMEOUT_SECONDS = 12
+        const val TOTAL_BUDGET_SECONDS = 20
+        /**
+         * 一次调用从开始计时到结束的最大毫秒数。
+         * 留 500 ms 余量：看门狗断连、异常传播与线程调度本身要花几十毫秒，
+         * 否则端到端实测会落在 20.02 s 这类「刚好超一点」的位置。
+         */
+        private const val SAFETY_MARGIN_MS = 500L
+        const val TOTAL_BUDGET_MS = TOTAL_BUDGET_SECONDS * 1000L - SAFETY_MARGIN_MS
+
+        /** 看门狗线程池：按调用剩余预算在截止时刻断开连接 */
+        private val WATCHDOG: ThreadLocal<java.util.concurrent.ScheduledExecutorService> =
+            ThreadLocal.withInitial {
+                java.util.concurrent.Executors.newSingleThreadScheduledExecutor { r ->
+                    Thread(r, "cloud-deadline-watchdog").apply { isDaemon = true }
+                }
+            }
 
         /**
          * 提示词：针对 UM 校园雨季道路泥泞、积水、排水口堵塞与倒树隐患输出 JSON，

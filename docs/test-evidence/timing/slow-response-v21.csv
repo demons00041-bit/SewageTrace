@@ -1,0 +1,11 @@
+run,elapsed_ms,engine,fallback,limit_ms,within_limit,fixture,note
+1,19515,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s
+2,19505,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s
+3,19515,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s
+4,19503,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s
+5,19516,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s
+6,19500,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s
+7,19515,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s
+8,19503,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s
+9,19517,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s
+10,19506,n/a,timeout,20000,1,nfr1_fixture.jpg,slow body: headers immediate; first byte at 10s; last byte at +14s

@@ -1,0 +1,37 @@
+sample_id,source_file,source_url,license,photo_class,engine,model,index,level,confidence,type,is_non_road,elapsed_ms,expected_class,outcome
+1,Vicenza flooding Nov.1  2010,https://www.flickr.com/photos/36281822@N08/5157191333,CC BY 2.0,flood,local,rain-rule-2.0.0,54,P3,high,oil,false,5,P4,fail
+2,Albert Street  Brisbane 1974,https://www.flickr.com/photos/60455048@N02/28396009324,CC PDM 1.0,flood,local,rain-rule-2.0.0,65,P3,high,dumping,false,6,P4,fail
+3,Morpeth Flood,https://www.flickr.com/photos/18178408@N00/2836131328,CC BY-SA 2.0,flood,local,rain-rule-2.0.0,52,P3,high,dumping,false,7,P4,fail
+4,B&T_3993,https://www.flickr.com/photos/61135621@N03/8143481970,CC BY 2.0,flood,local,rain-rule-2.0.0,54,P3,high,domestic,false,6,P4,fail
+5,Flooding at LIRR Stations,https://www.flickr.com/photos/61135621@N03/14906782465,CC BY 2.0,flood,local,rain-rule-2.0.0,51,P3,high,dumping,false,7,P4,fail
+6,Water Main Break,https://www.flickr.com/photos/61135621@N03/16891968137,CC BY 2.0,flood,local,rain-rule-2.0.0,80,P4,high,oil,false,4,P4,pass
+7,The Plumb of Feathers - Half Moon Street  Sherborne,https://www.flickr.com/photos/39415781@N06/7153153525,CC BY 2.0,heavy_rain,local,rain-rule-2.0.0,55,P3,high,dumping,false,4,P2,fail
+8,Hong Kong Rainstorm,https://www.flickr.com/photos/93993914@N00/249136794,CC BY 2.0,heavy_rain,local,rain-rule-2.0.0,56,P3,high,blackodorous,false,2,P2,fail
+9,RAINY DAY ROME,https://www.flickr.com/photos/8398907@N02/2969946839,CC PDM 1.0,heavy_rain,local,rain-rule-2.0.0,61,P3,high,oil,false,3,P2,fail
+10,Hong Leong building and Shenton Way before heavy rain,https://www.flickr.com/photos/79022843@N00/6268512362,CC BY-SA 2.0,heavy_rain,local,rain-rule-2.0.0,56,P3,high,dumping,false,2,P2,fail
+11,Yesterday morning at the railway station,https://www.flickr.com/photos/51142674@N00/9823744944,CC BY 2.0,heavy_rain,local,rain-rule-2.0.0,50,P3,high,domestic,false,3,P2,fail
+12,Rain (#41247),https://www.flickr.com/photos/71865026@N00/2170514070,CC BY-SA 2.0,wet_road,local,rain-rule-2.0.0,26,P1,medium,domestic,false,2,P2,fail
+13,puddles everywhere,https://www.flickr.com/photos/17094005@N00/34672196324,CC BY-SA 2.0,wet_road,local,rain-rule-2.0.0,43,P2,high,blackodorous,false,3,P2,pass
+14,Winter puddle,https://www.flickr.com/photos/60291025@N05/12890875945,CC BY-SA 2.0,wet_road,local,rain-rule-2.0.0,74,P4,high,oil,false,3,P2,fail
+15,puddle road,https://www.flickr.com/photos/17094005@N00/35288999111,CC BY-SA 2.0,wet_road,local,rain-rule-2.0.0,37,P2,high,blackodorous,false,2,P2,pass
+16,East of Ireland Marathons - August 2014 - Longwood  Co. Meath,https://www.flickr.com/photos/25874444@N00/14809144622,CC BY 2.0,wet_road,local,rain-rule-2.0.0,37,P2,high,blackodorous,false,2,P2,pass
+17,What is hiding in the puddle?,https://www.flickr.com/photos/60291025@N05/11985621973,CC BY-SA 2.0,wet_road,local,rain-rule-2.0.0,62,P3,high,dumping,false,2,P2,fail
+18,night crossing,https://www.flickr.com/photos/22433418@N04/6998977035,CC BY 2.0,wet_road,local,rain-rule-2.0.0,72,P4,high,oil,false,2,P2,fail
+19,East of Ireland Marathon - Longwood - August 2014,https://www.flickr.com/photos/25874444@N00/14622744197,CC BY 2.0,wet_road,local,rain-rule-2.0.0,46,P2,high,oil,false,3,P2,pass
+20,Desert Road,https://www.flickr.com/photos/26782864@N00/9641668856,CC BY 2.0,dry,local,rain-rule-2.0.0,39,P2,high,unknown,false,3,P0,fail
+21,.... Middle...,https://www.flickr.com/photos/7471916@N04/1230899182,CC BY 2.0,dry,local,rain-rule-2.0.0,30,P2,medium,domestic,false,3,P0,fail
+22,Road along the Dead Sea,https://www.flickr.com/photos/8721758@N06/11664180776,CC BY 2.0,dry,local,rain-rule-2.0.0,37,P2,medium,unknown,false,2,P0,fail
+23,Cracks from Tennis Court - #15,https://www.flickr.com/photos/36281782@N03/3567744515,CC BY 2.0,dry,local,rain-rule-2.0.0,36,P2,high,unknown,false,3,P0,fail
+24,09-may-22,https://www.flickr.com/photos/91255327@N00/3572765326,CC BY 2.0,dry,local,rain-rule-2.0.0,63,P3,high,oil,false,2,P0,fail
+25,110 MPH,https://www.flickr.com/photos/30684818@N00/3929355082,CC BY 2.0,dry,local,rain-rule-2.0.0,47,P2,high,unknown,false,1,P0,fail
+26,Desert road with mirage,https://www.flickr.com/photos/33143388@N04/5148280075,CC BY 2.0,dry,local,rain-rule-2.0.0,29,P1,medium,unknown,false,2,P0,fail
+27,iot,https://www.flickr.com/photos/73344134@N00/7394270676,CC BY 2.0,dry,local,rain-rule-2.0.0,29,P1,medium,blackodorous,false,2,P0,fail
+28,,https://www.flickr.com/photos/84906483@N08/10589405404,CC BY 2.0,dry,local,rain-rule-2.0.0,62,P3,high,dumping,false,3,P0,fail
+29,Shadow of a Couple,https://www.flickr.com/photos/65616022@N02/6030809752,CC BY 2.0,dry,local,rain-rule-2.0.0,43,P2,high,blackodorous,false,3,P0,fail
+30,Rainy Night,https://www.flickr.com/photos/49170045@N07/4635215442,CC BY 2.0,night,local,rain-rule-2.0.0,86,P4,high,oil,false,2,low_confidence,fail
+31,Zürich - Cinestill 800T film,https://www.flickr.com/photos/89249207@N07/25438877643,CC BY 2.0,night,local,rain-rule-2.0.0,70,P4,high,dumping,false,3,low_confidence,fail
+32,Vienna city lights,https://www.flickr.com/photos/96106108@N07/16540648612,CC BY 2.0,night,local,rain-rule-2.0.0,85,P4,high,oil,false,2,low_confidence,fail
+33,Ground Zero Redux,https://www.flickr.com/photos/77316550@N00/2930625287,CC BY-SA 2.0,non_road,local,rain-rule-2.0.0,76,P4,high,oil,false,3,blocked,fail
+34,At his work,https://www.flickr.com/photos/95198794@N00/14771347507,CC BY 2.0,non_road,local,rain-rule-2.0.0,53,P3,high,dumping,false,2,blocked,fail
+35,Margaret,https://www.flickr.com/photos/8687249@N03/15625124041,CC BY 2.0,non_road,local,rain-rule-2.0.0,62,P3,high,dumping,false,2,blocked,fail
+36,Blurred City Lights,https://www.flickr.com/photos/9822107@N08/2981528249,CC BY 2.0,non_road,local,rain-rule-2.0.0,72,P4,high,dumping,false,2,blocked,fail
