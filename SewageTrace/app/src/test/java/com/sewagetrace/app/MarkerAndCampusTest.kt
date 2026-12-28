@@ -1,6 +1,7 @@
 package com.sewagetrace.app
 
 import com.sewagetrace.app.data.Campus
+import com.sewagetrace.app.data.CoarseLocation
 import com.sewagetrace.app.data.DemoRepo
 import com.sewagetrace.app.data.MarkerService
 import com.sewagetrace.app.model.Agency
@@ -100,17 +101,38 @@ class MarkerAndCampusTest {
         val r = MarkerService.create("u-me", "A", SeverityLevel.R2, "", 3.118, 101.651, 50)
         val m = MarkerService.move(r.id, "u-me", 3.1200, 101.6550)
         assertNotNull(m)
-        assertEquals(3.1200, DemoRepo.reports.single().lat, 1e-9)
+        // NFR-2：移动后的坐标按 50 m 精度吸附到网格中心（误差不超过半格 ≈ 25 m）
+        assertEquals(3.1200, DemoRepo.reports.single().lat, 0.00025)
+        assertEquals(101.6550, DemoRepo.reports.single().lng, 0.00025)
+        assertEquals(50, DemoRepo.reports.single().precision)
         assertTrue(MarkerService.delete(r.id, "u-me"))
         assertTrue(DemoRepo.reports.isEmpty())
     }
 
     @Test fun reportInTicket_canBeEdited_butNotMovedOrDeleted() {
         val r = MarkerService.create("u-me", "A", SeverityLevel.R3, "", 3.118, 101.651, 50)
+        val latSaved = r.lat
         DemoRepo.updateReport(r.copy(status = ReportStatus.IN_TICKET, ticketId = "t-1"))
         assertNotNull(MarkerService.update(r.id, "u-me", "Renamed", SeverityLevel.R3, ""))
         assertNull(MarkerService.move(r.id, "u-me", 3.12, 101.65))
         assertFalse(MarkerService.delete(r.id, "u-me"))
-        assertEquals(3.118, DemoRepo.reports.single().lat, 1e-9)
+        assertEquals(latSaved, DemoRepo.reports.single().lat, 1e-9)
+    }
+
+    @Test fun coarseLocation_snapsToSelectedGrid_regardlessOfRounding() {
+        val (lat50, _) = CoarseLocation.round(3.1210, 101.6540, 50)
+        val (lat500, _) = CoarseLocation.round(3.1210, 101.6540, 500)
+        val (lat1k, _) = CoarseLocation.round(3.1210, 101.6540, 1000)
+        // 精度越粗，网格越稀疏：1 km 结果必须落在 0.001° 级别的格点附近
+        assertTrue(kotlin.math.abs(lat50 - 3.1210) <= 0.0005)
+        assertTrue(kotlin.math.abs(lat500 - 3.1210) <= 0.0045)
+        assertTrue(kotlin.math.abs(lat1k - 3.1210) <= 0.0090)
+        assertEquals(3.1210, lat50, 0.0005)
+        assertEquals(CoarseLocation.round(3.1210, 101.6540, 1000).first, lat1k, 0.0000001)
+        // 同一点重复计算必须稳定（幂等）
+        assertEquals(lat50, CoarseLocation.round(lat50, 101.6540, 50).first, 0.0000001)
+        // 非法精度会被归一到最近允许档位
+        assertEquals(50, CoarseLocation.normalizePrecision(12))
+        assertEquals(1000, CoarseLocation.normalizePrecision(2000))
     }
 }

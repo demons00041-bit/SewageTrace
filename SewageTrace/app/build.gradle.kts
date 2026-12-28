@@ -25,9 +25,10 @@ android {
         applicationId = "com.sewagetrace.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "2.0-demo"
+        versionCode = 5
+        versionName = "2.1-demo"
         resValue("string", "google_web_client_id", googleWebClientId)
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -90,4 +91,8 @@ dependencies {
     // 单元测试（JVM）：android.jar 里的 org.json 是空桩，测试要用真实实现
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20250517")
+
+    // 仪器测试（真机/模拟器）：AI 性能评估用例在本机引擎上跑联网样本
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }

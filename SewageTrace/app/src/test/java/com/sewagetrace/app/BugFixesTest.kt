@@ -258,8 +258,12 @@ class BugFixesTest {
         )
         assertEquals(Confidence.HIGH, engine.classify(crispRoad, 0L).confidence)
 
-        // NFR-1：云端连接+读取超时总预算 ≤ 20s
-        assertTrue(CloudClassifier.CONNECT_TIMEOUT_SECONDS + CloudClassifier.DEFAULT_READ_TIMEOUT_SECONDS <= 20)
+        // NFR-1：云端整体截止时间 ≤ 20s（实际预算比 connect + read 之和更紧）
+        assertTrue(CloudClassifier.TOTAL_BUDGET_SECONDS <= 20)
+        assertTrue(CloudClassifier.TOTAL_BUDGET_MS <= 20_000)
+        assertTrue(
+            CloudClassifier.CONNECT_TIMEOUT_SECONDS + CloudClassifier.DEFAULT_READ_TIMEOUT_SECONDS <= 20
+        )
 
         // 评估 CSV 格式化
         val sample = AnalysisResult(

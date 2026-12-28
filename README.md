@@ -1,10 +1,10 @@
 # UM RainPath（马大雨行）— UM 雨季校园道路通行预测与互助应用
 
-面向 **Universiti Malaya（UM）** 校园热带强降雨场景的 Android 移动应用（WIA2007 Mobile Application Development 课程项目，当前版本 **`v2.0-demo` / `versionCode 4`**）。
+面向 **Universiti Malaya（UM）** 校园热带强降雨场景的 Android 移动应用（WIA2007 Mobile Application Development 课程项目，当前版本 **`v2.1-demo` / `versionCode 5`**）。
 
 本应用综合**实时与短临天气状况（Open-Meteo + 离线情景模拟）、校园历史泥泞/积水上报记录及现场视觉识别结果**，动态评估并预测 UM 校园内 10 条核心步行与通勤路段的通行便利度（方便通行 / 谨慎通行 / 不便通行），在 2D/3D 校园矢量地图上直观呈现 P0–P4 路段热力线、遮雨连廊与避泥绕行路线，同时支持师生上报路况隐患、跟踪校内排障进度，并提供自定义用户头像、常驻校片区与雨天出行偏好设置。
 
-> **文档状态与声明**：本应用已完成由「SDG 6 污水治理（原 SewageTrace v1.2）」至「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.0）**」的全量业务重构与验证（40 项 JVM 单元测试通过、中英双语 729 条文案 1:1 对齐、OpenStreetMap 真实道路折线贴合、Open-Meteo 每 1 分钟实时天气同步 + 暴雨测试场景、本地 AI 评估 CSV 日志、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.sewagetrace.app`、工程目录保留 `SewageTrace/`。  
+> **文档状态与声明**：本应用已完成由「SDG 6 污水治理（原 SewageTrace v1.2）」至「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.1）**」的全量业务重构与验证（**43 项** JVM 单元测试通过、中英双语 729 条文案 1:1 对齐、OpenStreetMap 真实道路折线贴合、Open-Meteo 每 1 分钟实时天气同步 + 暴雨测试场景、NFR 实测证据、AI 评估结果、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.sewagetrace.app`、工程目录保留 `SewageTrace/`。  
 > **使用免责声明**：本应用为校园气候适应与出行辅助演示系统，不构成官方气象预警、交通管制或法定检测结论。极端强降雨、雷暴、深积水或倒树等场景下，请以现场实际状况及马来亚大学官方安全通告（校安 24h 热线 `03-7967-7070`）为准。
 
 ---
@@ -24,8 +24,8 @@
 ## 一、项目定位与 SDG 对齐
 
 - **所属可持续发展目标**：**SDG 13 — Climate Action（气候行动）**
-  - **Target 13.1**：增强社区应对气候相关灾害与极端天气的韧性与适应能力（Strengthen resilience and adaptive capacity to climate-related hazards and natural disasters）。
   - **Target 13.3**：通过实时风险预警、众包路况共享与安全通行指引，提升社区的减灾与气候适应能力（Improve education, awareness-raising and human and institutional capacity on climate change mitigation, adaptation, impact reduction and early warning）。
+  - 说明：项目只对齐 **一个 target（13.3）**，不把 13.1 列为官方目标；实时天气、避泥/遮雨路线指引与校园路况上报共同服务于 13.3 的「预警—教育—能力建设」路径。
 - **校园问题背景**：马来亚大学位于热带雨林气候区，高频午后雷阵雨与季风期强降雨常导致校内步行道泥泞湿滑、低洼路段短时积水、排水沟淤塞及树枝倒伏，对学生在宿舍区（Kolej Kediaman）、各教学学院与校巴站点之间的日常步行与通勤造成显著不便与安全隐患。
 
 ---
@@ -57,7 +57,7 @@
 - **Phase 1（✅ 已完成）**：完成正式需求与架构变更说明（PR #6），锁定五大功能模块、数据模型扩展字段与接口契约。
 - **Phase 2（✅ 已完成）**：引入 `WeatherService`（Open-Meteo 实时天气 + 晴/小/中/暴雨情景模拟）与 `PassabilityEngine`（10 条 UM 路段融合预测 + Dijkstra 避泥/遮雨路线引擎），升级 Room Schema 至 v3（新增 `avatarPath`、`avatarPreset`、`campusZone`、`routePreference`），迁移 UM 校园设施与 AI 识别引擎至 P0–P4 体系。
 - **Phase 3（✅ 已完成）**：品牌重命名为 **UM RainPath / 马大雨行**，默认首页切至路况预测地图，上线天气预测条、P0–P4 路段线图层、避泥路线规划弹窗、UM 雨天避险与应急指南、自定义用户头像（相册/拍照/6 款预设/重置）与出行偏好，完成 721 条中英双语资源 1:1 对齐。
-- **Phase 4（进行中）**：已完成 **40 项** JVM 单元测试、中英双语 **729 条** 1:1 对齐、NFR/AI 评估对齐修复（云端超时 ≤20 s、真实照片低画质阻断、排行榜匿名隐藏、本地 CSV 评估日志）与 Debug APK 构建验证；后续结合真机雨天实地采样输出混淆矩阵、更新演示截图并完善课程结题报告。
+- **Phase 4（✅ 已完成）**：**43 项** JVM 单元测试、中英双语 **729 条** 1:1 对齐、NFR 实测与修复（云端单次调用整体 **≤20 s** 截止时间；位置精度在写库前真正按 50 m / 500 m / 1 km 吸附坐标）、AI 评估样本与结果（[docs/AI-Performance.md](docs/AI-Performance.md)，36 张 Openverse 检索的 CC 许可雨天城市图片）、v2.1 演示截图与 Release 更新，详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
 
@@ -135,16 +135,16 @@
 3. **自定义个人资料与出行偏好**：
    - **校园常驻区设置**：用户可配置所属学院或宿舍（如 FSKTM、KK5、KK12、Faculty of Science、Engineering），地图与预警摘要优先展示常驻区周边路况；
    - **雨天通行偏好**：支持自定义路线建议策略（`优先遮雨连廊` / `避开 P3–P4 泥泞积水` / `平衡模式`）及强降雨预警提醒阈值；
-   - **隐私与通用偏好**：保留中英双语实时切换（`AppCompatDelegate.setApplicationLocales`）、可选真实设备 GPS 开关（默认关闭使用校园演示坐标，真机实地可一键开启）、位置模糊精度（50 m / 500 m / 1 km）及排行榜匿名展示。
+   - **隐私与通用偏好**：保留中英双语实时切换（`AppCompatDelegate.setApplicationLocales`）、可选真实设备 GPS 开关（默认关闭使用校园演示坐标，真机实地可一键开启）、**位置模糊精度（50 m / 500 m / 1 km，写库前把坐标吸附到粗网格；见 `data/CoarseLocation.kt`）**及排行榜匿名展示。
 
 ### 核心非功能需求（NFR，严格 ≤2 条）
 
-The table lists targets. [Emulator results and evidence](docs/Non-Functional-Testing.md) show that a slow response exceeded the 20-second fallback limit in all ten trials.
+The table lists targets. [Emulator results and evidence](docs/Non-Functional-Testing.md) record the re-measurement after the v2.1 fixes: the 20-second cloud deadline is now one end-to-end budget (slow-body case 10/10 within limit, median 19.5 s), and location precision is applied to stored coordinates (50 m / 500 m / 1 km grids measured on device). The AI evaluation is in [docs/AI-Performance.md](docs/AI-Performance.md) — 36 CC-licensed rainy-city photos, local rule engine exact grade 5/36 (13.9%), with the limitations stated there.
 
 | 编号 | 目标与可测指标 | 验证与实现机制 |
 |---|---|---|
-| **NFR-1 性能与离线可用** | 本机端到端识别 ≤5 s；冷启动与地图首屏 ≤3 s；云端超时总预算 **≤20 s**（`connect 8s + read 12s`）必回退本机并显示原因；飞行模式离线仍可完成拍照识别与本地路网预测 | 实机/模拟器连续 10 次计时取中位数与 P95；飞行模式验证离线识别与 `UmOsmWaypoints` 路网渲染 |
-| **NFR-2 隐私与显式同意** | 未启用云端 AI 时抓包 0 个图片上传请求；启用后仅发压缩至长边 ≤1280 px 的图片且不含个人身份信息；位置精度可选 50 m / 500 m / 1 km；地图/天气联网仅传马大固定公共坐标；所有登录入口均须勾选同意条款 | 抓包验证零图片外发、条款未勾选拦截测试、排行榜匿名隐藏昵称与头像验证 |
+| **NFR-1 性能与离线可用** | 本机端到端识别 ≤5 s；冷启动与地图首屏 ≤3 s；云端单次调用整体截止时间 **≤20 s**（`connect 8s + read 12s` 但受同一总预算约束）必回退本机并显示原因；飞行模式离线仍可完成拍照识别与本地路网预测 | 实机/模拟器连续 10 次计时取中位数与 P95；慢响应 10 次复测；飞行模式验证离线识别与 `UmOsmWaypoints` 路网渲染 |
+| **NFR-2 隐私与显式同意** | 未启用云端 AI 时抓包 0 个图片上传请求；启用后仅发压缩至长边 ≤1280 px 的图片且不含个人身份信息；位置精度选择 50 m / 500 m / 1 km 时**存储的坐标按该网格吸附**；地图/天气联网仅传马大固定公共坐标；所有登录入口（Google / 密码 / 注册 / demo）均须勾选同意条款 | 抓包验证零图片外发、条款未勾选拦截测试（四条路径实测）、精度吸附后草稿坐标核对、排行榜匿名隐藏昵称与头像验证 |
 
 ---
 
@@ -189,7 +189,7 @@ node test/forward.test.js # 运行 12 项假上游自测（不消耗真实额度
 ```bash
 git clone <本仓库地址>
 cd SewageTrace
-./gradlew :app:testDebugUnitTest   # 运行单元测试（40 项全部通过）
+./gradlew :app:testDebugUnitTest   # 运行单元测试（43 项全部通过）
 ./gradlew :app:assembleDebug       # macOS / Linux 构建 Debug APK
 gradlew.bat :app:assembleDebug     # Windows 构建 Debug APK
 ```
@@ -213,7 +213,9 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 ```text
 .
 ├─ README.md                 UM RainPath 项目需求变更与技术总览（本文档）
-├─ CHANGELOG.md              版本历史记录（v1.0–v2.0）
+├─ CHANGELOG.md              版本历史记录（v1.0–v2.1）
+├─ docs/                     功能需求、NFR 实测、AI 评估与测试证据（docs/test-evidence/）
+├─ scripts/                  AI 评估样本抓取与规范化、NFR/AI 证据收集脚本
 ├─ SewageTrace/              Android 工程（Kotlin + Jetpack Compose Material 3，保留原目录名与包名 com.sewagetrace.app）
 │  ├─ README.md              工程构建细节、云端接口硬约束与排错指南
 │  ├─ app/src/main/java/com/sewagetrace/app/
@@ -225,7 +227,7 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 │  ├─ app/src/main/assets/   UM 校园设施、P0–P4 评分规则与清障流程 JSON 配置
 │  └─ app/src/main/res/      英 / 中双语资源（各 729 条，严格 1:1 对齐）
 ├─ gateway/                  零依赖 Node.js DeepSeek 反代网关及自测脚本
-└─ screenshots/              历史版本流程截图（待补拍 v2.0 实机截图）
+└─ screenshots/              历史与当前版本流程截图（v2.1 实机截图为 `v21_*`）
 ```
 
 ---
