@@ -4,7 +4,7 @@
 
 本应用综合**实时与短临天气状况（Open-Meteo + 离线情景模拟）、校园历史泥泞/积水上报记录及现场视觉识别结果**，动态评估并预测 UM 校园内 10 条核心步行与通勤路段的通行便利度（方便通行 / 谨慎通行 / 不便通行），在 2D/3D 校园矢量地图上直观呈现 P0–P4 路段热力线、遮雨连廊与避泥绕行路线，同时支持师生上报路况隐患、跟踪校内排障进度，并提供自定义用户头像、常驻校片区与雨天出行偏好设置。
 
-> **文档状态与声明**：本应用已完成由「SDG 6 污水治理（原 SewageTrace v1.2）」至「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.1）**」的全量业务重构与验证（**51 项** JVM 单元测试通过、中英双语 729 条文案 1:1 对齐、OpenStreetMap 真实道路折线贴合、Open-Meteo 每 1 分钟实时天气同步 + 暴雨测试场景、NFR 实测证据、AI 评估结果、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.sewagetrace.app`、工程目录保留 `SewageTrace/`。  
+> **文档状态与声明**：本应用已完成从早期 SDG 6 污水治理版本到「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.1）**」的全量业务重构与验证（**51 项** JVM 单元测试通过、中英双语 729 条文案 1:1 对齐、OpenStreetMap 真实道路折线贴合、Open-Meteo 每 1 分钟实时天气同步 + 暴雨测试场景、NFR 实测证据、AI 评估结果、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.umrainpath.app`、工程目录保留 `UM-RainPath/`。  
 > **使用免责声明**：本应用为校园气候适应与出行辅助演示系统，不构成官方气象预警、交通管制或法定检测结论。极端强降雨、雷暴、深积水或倒树等场景下，请以现场实际状况及马来亚大学官方安全通告（校安 24h 热线 `03-7967-7070`）为准。
 
 ---
@@ -34,7 +34,7 @@
 
 ### 2.1 变更背景与原因记录（Why）
 
-项目早期版本（v1.0–v1.2）以「SDG 6 校园水体污染识别与治理追踪（SewageTrace）」为主题，已完成完整的 Android 客户端、MapLibre 矢量地图、Room 数据库、UM 师生认证及 AI 反代网关验证。经团队结合校园调研与需求复盘，决定将业务主题正式调整为「UM 雨季道路泥泞与积水通行预测」，核心原因如下：
+项目早期版本（v1.0–v1.2）以「SDG 6 校园水体污染识别与治理追踪（UM-RainPath）」为主题，已完成完整的 Android 客户端、MapLibre 矢量地图、Room 数据库、UM 师生认证及 AI 反代网关验证。经团队结合校园调研与需求复盘，决定将业务主题正式调整为「UM 雨季道路泥泞与积水通行预测」，核心原因如下：
 
 1. **校园问题发生频次与用户覆盖面更广**：UM 校内具备工业/严重水污染特征的点位较为稀少，多数师生日常接触频次低；相比之下，强降雨引发的道路泥泞、积水绕行与滑倒隐患几乎每周发生，直接覆盖全体学生、讲师、宿舍管理者与后勤人员。
 2. **数据采集与实地验证更具可行性**：雨季路面泥泞、积水点、排水口堵塞及遮雨连廊分布可在校园内直接观察、拍摄并结合公开气象数据验证，有利于提升 AI 识别样本的真实性与用户测试反馈质量。
@@ -189,7 +189,7 @@ node test/forward.test.js # 运行 12 项假上游自测（不消耗真实额度
 
 ```bash
 git clone <本仓库地址>
-cd SewageTrace
+cd UM-RainPath
 ./gradlew :app:testDebugUnitTest   # 运行单元测试（51 项全部通过）
 ./gradlew :app:assembleDebug       # macOS / Linux 构建 Debug APK
 gradlew.bat :app:assembleDebug     # Windows 构建 Debug APK
@@ -199,13 +199,13 @@ gradlew.bat :app:assembleDebug     # Windows 构建 Debug APK
 
 ### 可选：启用真实 Google 登录
 
-在 `SewageTrace/local.properties`（该文件受 `.gitignore` 保护，请勿提交至仓库）末尾添加：
+在 `UM-RainPath/local.properties`（该文件受 `.gitignore` 保护，请勿提交至仓库）末尾添加：
 
 ```properties
 GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 ```
 
-同时在 Google Cloud Console 为该项目登记 Android 客户端（包名 `com.sewagetrace.app` + 对应签名的 SHA-1 指纹）。未配置时自动降级为本地演示账号选择框。
+同时在 Google Cloud Console 为该项目登记 Android 客户端（包名 `com.umrainpath.app` + 对应签名的 SHA-1 指纹）。未配置时自动降级为本地演示账号选择框。
 
 ---
 
@@ -217,9 +217,9 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 ├─ CHANGELOG.md              版本历史记录（v1.0–v2.1）
 ├─ docs/                     功能需求、NFR 实测、AI 评估与测试证据（docs/test-evidence/）
 ├─ scripts/                  AI 评估样本抓取与规范化、NFR/AI 证据收集脚本
-├─ SewageTrace/              Android 工程（Kotlin + Jetpack Compose Material 3，保留原目录名与包名 com.sewagetrace.app）
+├─ UM-RainPath/              Android 工程（Kotlin + Jetpack Compose Material 3，保留原目录名与包名 com.umrainpath.app）
 │  ├─ README.md              工程构建细节、云端接口硬约束与排错指南
-│  ├─ app/src/main/java/com/sewagetrace/app/
+│  ├─ app/src/main/java/com/umrainpath/app/
 │  │  ├─ ai/                 离线雨天路况规则引擎（rain-rule-2.0.0）/ DeepSeek 云端视觉（≤20s 超时）/ 相机与相册校验 / 本地 EvalLogger CSV / 演示场景合成
 │  │  ├─ data/               WeatherService / OsmRoadService / UmOsmWaypoints / PassabilityEngine / AvatarStore / DemoRepo / ReportFlow / TicketService / Campus / GoogleAuthHelper
 │  │  ├─ data/db/            Room v3 本地数据库与映射层（含用户头像、校园常驻区与出行偏好字段）

@@ -13,7 +13,7 @@ Groups (curated category labels for this evaluation):
   non_road   -> expected blocked (not an outdoor path/road image)
 
 Writes:
-  SewageTrace/app/src/androidTest/assets/eval/*.jpg
+  UM-RainPath/app/src/androidTest/assets/eval/*.jpg
   .../eval/manifest.json, .../eval/CREDITS.md, fetch.log
 """
 import json
@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(BASE, "SewageTrace", "app", "src", "androidTest", "assets", "eval")
+OUT = os.path.join(BASE, "UM-RainPath", "app", "src", "androidTest", "assets", "eval")
 LOG = os.path.join(BASE, "fetch.log")
 UA = "UMRainPath-Eval/1.0 (WIA2007 course project)"
 

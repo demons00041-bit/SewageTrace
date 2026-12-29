@@ -12,7 +12,7 @@ UM students and staff use RainPath to choose a route in wet weather, report obst
 | FR1.2 | Grade campus paths | For each of the ten segments, combine weather (40%), nearby reports (35%) and segment risk (25%). Show the 0–100 score and P0–P4 grade. Exclude drafts, rejected reports and reports older than 72 hours. | An exposed low point near KK12 and a covered link can receive different grades in the same rain. |
 | FR1.3 | Compare walking routes | Given two different campus zones, let the user choose covered walkways, avoidance of mud and floods, or a balanced route. List the recommended segments, walk time, covered percentage and worst grade, and let the user highlight the route. | A commuter can see what extra walking time buys in shelter or reduced exposure. |
 
-See [MapScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/screens/MapScreen.kt), [WeatherService.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/data/WeatherService.kt), [PassabilityEngine.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/data/PassabilityEngine.kt).
+See [MapScreen.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/screens/MapScreen.kt), [WeatherService.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/data/WeatherService.kt), [PassabilityEngine.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/data/PassabilityEngine.kt).
 
 ## 2. Photo assessment and reporting
 
@@ -22,7 +22,7 @@ See [MapScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/scree
 | FR2.2 | Confirm the severity | Accept a note of up to 500 characters. Require a manual grade before submission and use the more severe of the manual and AI grades. Block low-confidence or non-road results from creating tickets. | A person on site can flag a submerged kerb the image missed without accidentally downgrading a severe alert. |
 | FR2.3 | Decide whether to open a ticket | Keep P0 and P1 reports as drafts. Keep higher grades local when automatic reporting is off. For eligible P2–P4 reports, reject a repeat by the same user within 200 m and 24 hours and enforce the five-report limit over a rolling day. Link an accepted report to its ticket. | A class change can generate many sightings of the same puddle. The checks limit repeat work for maintenance staff. |
 
-See [DetectScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/screens/DetectScreen.kt), [AppViewModel.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/AppViewModel.kt), [AutoClassifier.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ai/AutoClassifier.kt), [ReportFlow.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/data/ReportFlow.kt).
+See [DetectScreen.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/screens/DetectScreen.kt), [AppViewModel.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/AppViewModel.kt), [AutoClassifier.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ai/AutoClassifier.kt), [ReportFlow.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/data/ReportFlow.kt).
 
 ## 3. Campus map and incident assignment
 
@@ -32,7 +32,7 @@ See [DetectScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/sc
 | FR3.2 | Manage a map marker | A long press must let the user save a photo-free draft with a name, grade and note. Only the owner may edit it. Once a ticket links to the marker, prevent moving or deleting it. | A user can mark a flooded path without taking a photo, while maintenance staff retain the location attached to a ticket. |
 | FR3.3 | Assign and escalate incidents | Within the 1.4 km campus boundary, assign the nearest available campus unit. Refer a campus P4 ticket externally as well. Escalate a campus incident when three distinct reporters corroborate it within 300 m and 72 hours. Route off-campus cases to an external agency. | Multiple witnesses or a blocked path can warrant additional help while the campus unit remains responsible. |
 
-See [MapScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/screens/MapScreen.kt), [MarkerService.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/data/MarkerService.kt), [Campus.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/data/Campus.kt), [TicketService.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/data/TicketService.kt). The demo simulates agency assignments locally. It does not dispatch real staff.
+See [MapScreen.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/screens/MapScreen.kt), [MarkerService.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/data/MarkerService.kt), [Campus.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/data/Campus.kt), [TicketService.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/data/TicketService.kt). The demo simulates agency assignments locally. It does not dispatch real staff.
 
 ## 4. Community and clearance tracking
 
@@ -42,7 +42,7 @@ See [MapScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/scree
 | FR4.2 | Follow a ticket | Let the reporter open a ticket and inspect the assigned unit, current stage, progress and dated history across the eight stages from submission to closure. | A commuter can distinguish a report that has merely been filed from one that crews have checked. |
 | FR4.3 | Recheck or dispute clearance | Show the result of a follow-up photo. Mark the path clear only for a road image scoring below 30. A dispute must record the objection and return the ticket to an earlier review or treatment step as applicable. | A user can challenge a clearance claim when standing water remains after another downpour. |
 
-See [RankScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/screens/RankScreen.kt), [DetailScreens.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/screens/DetailScreens.kt), [TicketService.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/data/TicketService.kt), [AppViewModel.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/AppViewModel.kt).
+See [RankScreen.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/screens/RankScreen.kt), [DetailScreens.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/screens/DetailScreens.kt), [TicketService.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/data/TicketService.kt), [AppViewModel.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/AppViewModel.kt).
 
 ## 5. Identity and personal preferences
 
@@ -52,4 +52,4 @@ See [RankScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/scre
 | FR5.2 | Personalise the commute | Let users change their nickname, avatar, campus zone and preferred route type. Retain the profile locally and use the saved route preference unless the user overrides it in the planner. | A student who routinely walks from a residence to class can reuse a preference for covered paths. |
 | FR5.3 | Choose reporting settings | Let users select English or Chinese, Auto, local or cloud analysis, real GPS or demo positioning, 50 m, 500 m or 1 km precision, and leaderboard anonymity. Retain selections across an app restart. | Commuters can choose how to share observations and whether to rely on connectivity. The precision selector alone does not establish coordinate rounding. |
 
-See [AuthScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/screens/AuthScreen.kt), [GoogleAuthHelper.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/data/GoogleAuthHelper.kt), [ProfileScreen.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/screens/ProfileScreen.kt), [Settings.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/data/Settings.kt), [AppViewModel.kt](../SewageTrace/app/src/main/java/com/sewagetrace/app/ui/AppViewModel.kt).
+See [AuthScreen.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/screens/AuthScreen.kt), [GoogleAuthHelper.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/data/GoogleAuthHelper.kt), [ProfileScreen.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/screens/ProfileScreen.kt), [Settings.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/data/Settings.kt), [AppViewModel.kt](../UM-RainPath/app/src/main/java/com/umrainpath/app/ui/AppViewModel.kt).

@@ -7,21 +7,21 @@
 | Item | Recorded value |
 | --- | --- |
 | Test date | 27 December 2026, UTC |
-| App | UM RainPath 2.0-demo (4), debug APK, `com.sewagetrace.app` |
-| Revision | [60a8d83](https://github.com/demons00041-bit/SewageTrace/commit/60a8d83d73c270435e85d7b32c36dcddb340b9ca) |
+| App | UM RainPath 2.0-demo (4), debug APK, `com.umrainpath.app` |
+| Revision | [60a8d83](https://github.com/demons00041-bit/UM-RainPath/commit/60a8d83d73c270435e85d7b32c36dcddb340b9ca) |
 | APK SHA-256 | `c67ba33305e25097f39ff0ac912a8f28fa8071a13e50a85a401f70882b1b9651` |
 | Toolchain | JBR 25.0.3, Gradle 9.6.0, Android SDK 37.0, Build Tools 36.0.0 |
 | Emulator | Android Emulator 37.2.12.0, Medium Phone profile, Android 17 (API 37), Google Play x86_64, build CE2A.260420.019 |
 | Display and host | 1080 × 2400, 420 dpi, four virtual CPU cores, 4096 MB RAM, Windows Hypervisor Platform, host GPU |
 | Test data | Bundled demo account and incidents, simulated camera, app-generated rain scene and fixed UM coordinates. No student photos, real credentials or production AI service. |
 
-Run `./gradlew :app:assembleDebug` inside the inner `SewageTrace/` directory. On this Windows host the build also used `-Pandroid.overridePathCheck=true` for a Unicode path. Install the debug APK in a fresh test AVD. The app code and network timeouts were unchanged. Separate Android instrumentation exercised the installed debug app for the service-level checks.
+Run `./gradlew :app:assembleDebug` inside the inner `UM-RainPath/` directory. On this Windows host the build also used `-Pandroid.overridePathCheck=true` for a Unicode path. Install the debug APK in a fresh test AVD. The app code and network timeouts were unchanged. Separate Android instrumentation exercised the installed debug app for the service-level checks.
 
 ## Timing measurements
 
 Each series has ten sequential observations. Calculate the median as the mean of sorted values 5 and 6. Nearest-rank P95 is observation 10, the maximum in this small sample. Compare unrounded times against the limits. Host and emulator timestamps identify runs. Durations use one clock per measurement.
 
-1. **Cold start and map.** Complete demo sign-in and open Forecast once on Wi-Fi. Before each start, force-stop the package, wait one second and verify no process remains. Run `adb shell am start -W -n com.sewagetrace.app/.ui.MainActivity`. Record Android's `TotalTime` for a `COLD` launch. Retain app data and map caches between runs.
+1. **Cold start and map.** Complete demo sign-in and open Forecast once on Wi-Fi. Before each start, force-stop the package, wait one second and verify no process remains. Run `adb shell am start -W -n com.umrainpath.app/.ui.MainActivity`. Record Android's `TotalTime` for a `COLD` launch. Retain app data and map caches between runs.
 2. **Map visibility.** Start a host monotonic timer before the start command. Poll full-screen PNGs after the command returns. Stop at the first frame showing both filters and campus markers. The elapsed time includes ADB and capture overhead. It bounds first visibility from above and does not measure completion of every tile or live weather update.
 3. **Local recognition.** In Report, use Auto mode without a key. Open the first P4 demo scene once to prepare the image. For each measured run, tap Retake, check that the previous score disappeared, then time the next Capture tap to the first screenshot with the red result score. Require one new `EvalLogger` entry. Its `latency_ms` measures the classifier alone. The UI measurement excludes human and camera capture time.
 4. **Timeouts.** Use the same generated JPEG through `AutoClassifier().run(path)` without a scene prior. In Auto mode, configure a dummy gateway marker on a validated emulator network. Measure elapsed time around the entire call, including encoding, the attempted request, local fallback and logging. Read the engine and fallback reason from the returned outcome. Leave 300 ms after each call before sampling transmitted bytes. An additional UI run exercised the timeout message.

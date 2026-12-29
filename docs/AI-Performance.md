@@ -21,10 +21,10 @@ measured; it does not tune thresholds to this set.
 | night | 3 | night street scenes | LOW confidence → blocked upload | too dark to judge |
 | non_road | 4 | portraits, aerial skyline, blurry city lights | blocked (not a road) | wrong subject |
 
-- 36 files in `SewageTrace/app/src/androidTest/assets/eval/`, renamed `eval_001`–`eval_036`,
+- 36 files in `UM-RainPath/app/src/androidTest/assets/eval/`, renamed `eval_001`–`eval_036`,
   thumbnail-resized to ≤1024 px (JPEG q=82) by `scripts/normalize_ai_eval_images.py`.
 - Provenance per image (title, author, licence, source page URL) is in
-  [CREDITS.md](../SewageTrace/app/src/androidTest/assets/eval/CREDITS.md) and `manifest.json`.
+  [CREDITS.md](../UM-RainPath/app/src/androidTest/assets/eval/CREDITS.md) and `manifest.json`.
 - Selection is **curated**: 46 fetched, 10 dropped after a visual review (pump-room pipes, a car portrait,
   a pigeon, a trail marathon, lightning, a fire show, two rainy-street riders caught in the "non-road" query).
 - Licence filter: CC0, CC BY, CC BY-SA, PDM only.  Note the curated set is small and hand-picked; treat
@@ -51,9 +51,9 @@ The test asserts only that 36 rows are produced — it does not assert an accura
 ```
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-adb shell am instrument -w -e class com.sewagetrace.app.AiPerfEvaluationTest \
-    com.sewagetrace.app.test/androidx.test.runner.AndroidJUnitRunner
-adb pull /sdcard/Android/data/com.sewagetrace.app/files/eval/ai_perf_log.csv docs/test-evidence/ai-eval/
+adb shell am instrument -w -e class com.umrainpath.app.AiPerfEvaluationTest \
+    com.umrainpath.app.test/androidx.test.runner.AndroidJUnitRunner
+adb pull /sdcard/Android/data/com.umrainpath.app/files/eval/ai_perf_log.csv docs/test-evidence/ai-eval/
 ```
 
 Raw results: [ai_perf_log.csv](test-evidence/ai-eval/ai_perf_log.csv) ·

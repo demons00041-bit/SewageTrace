@@ -1,7 +1,7 @@
 # 更新日志
 
-本文件记录 UM RainPath（原 SewageTrace）各版本的对外变化。历史版本的 APK 与源码包挂在
-[Releases](https://github.com/demons00041-bit/SewageTrace/releases)。
+本文件记录 UM RainPath 各版本的对外变化。历史版本的 APK 与源码包挂在
+[Releases](https://github.com/demons00041-bit/UM-RainPath/releases)。
 
 ---
 
@@ -55,7 +55,7 @@ NFR 实测发现的缺陷修复 + 首次 AI 性能评估 + SDG target 收窄到 
 
 ## v2.0.0 — 2026-12-26（versionName `2.0-demo`，versionCode 4）
 
-项目主题由「SDG 6 校园污水治理（SewageTrace）」正式演进为 **「SDG 13 马大雨季道路通行预测与互助应用（UM RainPath / 马大雨行）」**。在保留底层 UM 认证（含真实 Google OAuth）、MapLibre 2D/3D 矢量地图、Room 持久化、双引擎视觉识别与反代网关底座的前提下，分阶段完成以下重构与新增功能：
+项目由早期的 SDG 6 校园污水治理主题演进为 **「SDG 13 马大雨季道路通行预测与互助应用（UM RainPath / 马大雨行）」**。在保留底层 UM 认证（含真实 Google OAuth）、MapLibre 2D/3D 矢量地图、Room 持久化、双引擎视觉识别与反代网关底座的前提下，分阶段完成以下重构与新增功能：
 
 ### 1. 领域模型升级与 Room v3 数据库
 
@@ -76,7 +76,7 @@ NFR 实测发现的缺陷修复 + 首次 AI 性能评估 + SDG target 收窄到 
 
 ### 4. 品牌重塑、默认地图首页与雨天交互升级
 
-- 品牌重命名为 **UM RainPath**（中文：**马大雨行**）；保持包名 `com.sewagetrace.app` 以保障 Google OAuth SHA-1 零破坏。
+- 品牌重命名为 **UM RainPath**（中文：**马大雨行**）；保持包名 `com.umrainpath.app` 以保障 Google OAuth SHA-1 零破坏。
 - 调整底部导航栏顺序，将 **路况预测地图（Forecast）** 设为登录后默认首页。
 - 地图页新增顶部天气与通行度预测条（Live UM 刷新、晴/小/中/暴雨情景、Now/+1h/+3h 预测、畅通/谨慎/避行汇总）、MapLibre 动态 P0–P4 路段线与推荐路线高亮图层、**雨天避泥/遮雨路线规划器**弹窗，以及底部「路段通行预测 / 避雨点与单位」双视图切换。
 - 下线与雨季通行无关的水质送检预约与污水排放标准页，替换为 **「UM 雨天避险与应急联络指南」**。
@@ -180,7 +180,7 @@ NFR 实测发现的缺陷修复 + 首次 AI 性能评估 + SDG target 收窄到 
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| `SewageTrace-demo.apk` | 63,699,783 字节（60.7 MiB） | `173A68239B0B71257CFFC33B8FFCADE4E539E1E4EC8D59ECA84A5E7885DAB01E` |
+| `UM-RainPath-demo.apk` | 63,699,783 字节（60.7 MiB） | `173A68239B0B71257CFFC33B8FFCADE4E539E1E4EC8D59ECA84A5E7885DAB01E` |
 
 - debug 构建，APK Signature Scheme v2，已 zipalign；minSdk 26，targetSdk 37。
 - **APK 从约 20 MB 涨到约 64 MB**：MapLibre 原生库 `libmaplibre.so` 按 4 个 ABI

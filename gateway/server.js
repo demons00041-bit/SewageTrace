@@ -1,5 +1,5 @@
 /**
- * 污水治理 SewageTrace · 云端识别反代网关
+ * UM RainPath · 云端识别反代网关（由早期污水治理 demo 延续）
  * ---------------------------------------------------------------
  * 目的：APK 里**不存在**任何第三方 API 密钥。
  *
@@ -382,7 +382,7 @@ const server = http.createServer(async (req, res) => {
       return handleRevoke(req, res, id);
     }
     if (p === '/v1/admin/stats' && req.method === 'GET') return handleStats(req, res);
-    if (p === '/') return send(res, 200, { ok: true, service: 'sewagetrace-gateway' });
+    if (p === '/') return send(res, 200, { ok: true, service: 'umrainpath-gateway' });
     return send(res, 404, { error: { message: 'not_found' } });
   } catch (e) {
     console.error('[unhandled]', e);
@@ -392,7 +392,7 @@ const server = http.createServer(async (req, res) => {
 
 loadTokens();
 server.listen(CFG.port, '0.0.0.0', () => {
-  console.log(`SewageTrace gateway listening on :${CFG.port}`);
+  console.log(`UM-RainPath gateway listening on :${CFG.port}`);
   console.log(`  allowed models : ${CFG.allowedModels.join(', ')}`);
   console.log(`  quota          : ${CFG.dailyQuota}/day, ${CFG.perMinute}/min per token`);
   console.log(`  token store    : ${CFG.tokensFile}`);
