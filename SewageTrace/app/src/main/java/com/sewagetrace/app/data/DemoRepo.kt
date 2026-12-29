@@ -288,14 +288,14 @@ object DemoRepo {
             localName = "Hentian Bas Kampus UM (DTC)",
             type = AgencyType.SHUTTLE, address = "Lingkungan Budi, Universiti Malaya",
             phone = null, hours = "Mon–Fri 07:30–21:00 · Routes AB / C / D",
-            lat = 3.1215, lng = 101.6566, standardRes = R.string.std_sewage
+            lat = 3.1215, lng = 101.6566, standardRes = R.string.std_shelter
         )
         agencies += Agency(
             id = "um-shuttle-kk12", name = "KK12 Covered Shuttle Stop",
             localName = "Hentian Bas Kolej Kediaman 12",
             type = AgencyType.SHUTTLE, address = "Kolej Kediaman 12, Universiti Malaya",
             phone = null, hours = "Mon–Fri 07:30–21:00 · sheltered waiting bay",
-            lat = 3.1246, lng = 101.6603, standardRes = R.string.std_sewage
+            lat = 3.1246, lng = 101.6603, standardRes = R.string.std_shelter
         )
         agencies += Agency(
             id = "um-watch-tasik", name = "Tasik Varsiti Flood & Drain Watchpoint",
