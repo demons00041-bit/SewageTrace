@@ -247,7 +247,7 @@ fun DetectScreen(vm: AppViewModel) {
                 Spacer(Modifier.height(16.dp))
                 Divider2()
                 Spacer(Modifier.height(14.dp))
-                // 需求 CAP-02：人工污水等级，必选
+                // 需求 CAP-02：人工通行阻碍等级，必选
                 ManualLevelPicker(
                     selected = vm.manualLevel,
                     onSelect = { vm.updateManualLevel(it) },
