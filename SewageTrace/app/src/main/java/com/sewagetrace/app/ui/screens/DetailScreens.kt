@@ -704,7 +704,7 @@ fun StandardsScreen(vm: AppViewModel) {
             listOf(
                 Triple("03-7967-7070", "UM Campus Security (24h)", R.string.std_msma_desc),
                 Triple("03-7967-3500", "UM JPPHB Estate Maintenance", R.string.std_inwqs_desc),
-                Triple("03-7967-3200", "UM Residential College Office", R.string.std_sewage_desc),
+                Triple("03-7967-3200", "UM Residential College Office", R.string.contact_residential_college_desc),
                 Triple("1-800-88-3255 / 999", "DBKL Drainage & Civil Defence", R.string.std_doe_desc)
             ).forEach { (phone, name, desc) ->
                 CardBox {

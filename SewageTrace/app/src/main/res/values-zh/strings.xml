@@ -287,7 +287,7 @@
     <!-- Standard references -->
     <string name="std_eqa">马来亚大学校安与 JPPHB 设施应急维护指南 · 示例</string>
     <string name="std_drainage">DBKL 吉隆坡市政暴雨防涝指引 · 示例</string>
-    <string name="std_sewage">UM 校园遮雨连廊与无障碍步道指引 · 示例</string>
+    <string name="std_shelter">UM 校园遮雨连廊与无障碍步道指引 · 示例</string>
     <string name="std_river">马来西亚气象局 MET 强降雨雷暴预警参考 · 示例</string>
 
     <!-- On-device evidence notes -->
@@ -426,7 +426,7 @@
     <string name="booking_code_line">编号 %1$s</string>
 
     <string name="about_standards">UM 雨天避险与应急联络</string>
-    <string name="footer_demo">马大雨行 v2.0 · SDG 13 校园气候韧性出行原型</string>
+    <string name="footer_demo">马大雨行 v2.1 · SDG 13 校园气候韧性出行原型</string>
 
     <!-- ===== 校园单位 / 避雨连廊详情 ===== -->
     <string name="evidence_title">视觉证据</string>
@@ -510,7 +510,7 @@
     <string name="standards_warning">以下应急联络与避险指引专为马来亚大学雨天通勤师生整理。如遇严重内涝、滑坡或人员涉险，请第一时间拨打 999 报警。</string>
     <string name="std_msma_desc">马来亚大学 24 小时校园安保热线（03-7967-7070），受理倒树阻路、突发性内涝及夜间求助。</string>
     <string name="std_inwqs_desc">UM 发展与物业维护部（JPPHB，03-7967-3500），负责校内雨水口疏通、泥泞斜坡修整及步道维护。</string>
-    <string name="std_sewage_desc">宿舍管理处（03-7967-3200），受理 KK1–KK12 宿舍区步行道及遮雨连廊隐患。</string>
+    <string name="contact_residential_college_desc">宿舍管理处（03-7967-3200），受理 KK1–KK12 宿舍区步行道及遮雨连廊隐患。</string>
     <string name="std_doe_desc">DBKL 吉隆坡市政防涝与民防部门（1-800-88-3255 / 999），负责校外周边主干道严重内涝。</string>
     <string name="limit_pending">应急联络</string>
     <string name="why_no_ratio_title">为什么通行度预测仅供参考？</string>

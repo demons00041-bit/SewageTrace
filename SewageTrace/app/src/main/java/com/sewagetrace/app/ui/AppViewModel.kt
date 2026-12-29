@@ -212,7 +212,7 @@ class AppViewModel : ViewModel() {
     var waterbody by mutableStateOf("")
     var note by mutableStateOf("")
 
-    /** 人工确认的污水等级；null = 尚未选择，此时不允许提交（需求 CAP-02） */
+    /** 人工确认的通行阻碍等级；null = 尚未选择，此时不允许提交（需求 CAP-02） */
     var manualLevel by mutableStateOf<SeverityLevel?>(null)
 
     fun updateManualLevel(level: SeverityLevel?) {
