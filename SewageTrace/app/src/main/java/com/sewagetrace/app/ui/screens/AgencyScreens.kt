@@ -46,7 +46,7 @@ import com.sewagetrace.app.ui.components.KV
 import com.sewagetrace.app.ui.components.SectionTitle
 import com.sewagetrace.app.ui.theme.Water700
 
-/** 机构详情：政府机关 / 污水厂 / 监测站 / 可送检实验室 */
+/** 机构详情：校内单位 / 遮雨设施 / 校巴站 / 排水监测点 / 市政应急单位 */
 @Composable
 fun AgencyScreen(vm: AppViewModel, id: String) {
     vm.tick
