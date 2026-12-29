@@ -287,7 +287,7 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
     <!-- Standard references (campus rain guidelines) -->
     <string name="std_eqa">UM Campus Emergency &amp; JPPHB Facility Maintenance SOP · illustrative</string>
     <string name="std_drainage">DBKL Stormwater &amp; Flash Flood Response Guidelines · illustrative</string>
-    <string name="std_sewage">UM Safe Campus Covered Walkway Network · illustrative</string>
+    <string name="std_shelter">UM Safe Campus Covered Walkway Network · illustrative</string>
     <string name="std_river">MET Malaysia Heavy Rain &amp; Thunderstorm Advisories · illustrative</string>
 
     <!-- On-device evidence notes -->
@@ -445,7 +445,7 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
     <string name="standards_warning">Emergency contacts and drainage advisories below are prepared for Universiti Malaya campus commuters. In life-threatening floods or landslides, always dial 999 immediately.</string>
     <string name="std_msma_desc">24/7 Universiti Malaya Campus Security hotline (03-7967-7070) for fallen trees, flash floods, or urgent student assistance.</string>
     <string name="std_inwqs_desc">UM Development &amp; Estate Maintenance Department (JPPHB, 03-7967-3500) for blocked campus storm drains, muddy slopes, and damaged paving.</string>
-    <string name="std_sewage_desc">Residential College Management Office (03-7967-3200) for KK1–KK12 walkways, sheltered links, and hostel access paths.</string>
+    <string name="contact_residential_college_desc">Residential College Management Office (03-7967-3200) for KK1–KK12 walkways, sheltered links, and hostel access paths.</string>
     <string name="std_doe_desc">DBKL Drainage &amp; Civil Defence (1-800-88-3255 / 999) for major perimeter road flooding along Jalan Universiti and Pantai Valley.</string>
     <string name="limit_pending">Emergency contact</string>
     <string name="why_no_ratio_title">Why are passability predictions advisory?</string>
@@ -577,7 +577,7 @@ Automatic hazard reports create a maintenance ticket in this demo system; routin
     <string name="booking_code_line">Ref %1$s</string>
 
     <string name="about_standards">UM Rain Safety &amp; Emergency Guide</string>
-    <string name="footer_demo">UM RainPath v2.0 · SDG 13 Climate-Resilient Campus Prototype</string>
+    <string name="footer_demo">UM RainPath v2.1 · SDG 13 Climate-Resilient Campus Prototype</string>
     <string name="filter_wwtp">Shuttle</string>
     <string name="filter_station">Watchpoints</string>
     <string name="legend_gov">Municipal emergency</string>
