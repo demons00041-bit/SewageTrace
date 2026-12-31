@@ -1,0 +1,112 @@
+{
+  "UM01_nst_gate_flood": {
+    "index": "52",
+    "grade": "P3 Flooded / difficult",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Unclear surface hazard",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM02_chinapress_gate_flood": {
+    "index": "53",
+    "grade": "P3 Flooded / difficult",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Blocked storm drain / fallen branch",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM03_chinapress_guard_flood": {
+    "index": "37",
+    "grade": "P2 Muddy / caution",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Unclear surface hazard",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM04_chinapress_flood_wide": {
+    "index": "57",
+    "grade": "P3 Flooded / difficult",
+    "confidence": "Medium",
+    "confidence_detail": "Medium · Usable, though rain glare, distance or tight framing limits detail.",
+    "hazard": "Slippery road film / oil sheen",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM05_oriental_gate_flood": {
+    "index": "49",
+    "grade": "P2 Muddy / caution",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Blocked storm drain / fallen branch",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM06_oriental_guard_flood": {
+    "index": "61",
+    "grade": "P3 Flooded / difficult",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Slippery road film / oil sheen",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM07_feminine_gate_dry": {
+    "index": "73",
+    "grade": "P4 Impassable",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Slippery road film / oil sheen",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM08_commons_museum_road": {
+    "index": "73",
+    "grade": "P4 Impassable",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Slippery road film / oil sheen",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM09_commons_kl_gate": {
+    "index": "49",
+    "grade": "P2 Muddy / caution",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Blocked storm drain / fallen branch",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM10_commons_universiti_malaya": {
+    "index": "37",
+    "grade": "P2 Muddy / caution",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Unclear surface hazard",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  },
+  "UM11_commons_science_hut": {
+    "index": "57",
+    "grade": "P3 Flooded / difficult",
+    "confidence": "High ·",
+    "confidence_detail": "High · Clear road surface, good lighting, kerb or landmark visible for scale.",
+    "hazard": "Blocked storm drain / fallen branch",
+    "model": "Model: rain-rule-2.0.0",
+    "local_engine": true,
+    "engine_note": "No DeepSeek key configured, so the on-device road engine was used."
+  }
+}

@@ -111,10 +111,38 @@ trained model.
 
 ## Limitations
 
-- No UM campus photos were labelled (privacy and consent for shooting students / staff are not in place);
-  the set is "rainy city streets" as the user asked, not UM paths.
+- The primary 36-image set contains **no labelled UM campus photos** (privacy and consent for shooting students / staff were not in place); it is a curated "rainy city streets" set, not UM paths.
 - The sample set is small (36) and hand-curated; no confidence interval is claimed.
 - Only the local engine was evaluated. The cloud engine (`deepseek-flash`) is wired but was not evaluated
   here — it needs a real API key and network, and the app falls back to local on timeout.
 - Timing here is recognition time only (median 3 ms, max 7 ms on the emulator); UI-level timings are in
   [Non-Functional-Testing.md](Non-Functional-Testing.md).
+
+## Supplemental real UM campus-photo check (31 December 2026)
+
+An exploratory session added 11 **real UM photos** evaluated through the installed `v2.1-demo` app
+(`Report → Choose from gallery`, Auto mode without a DeepSeek key, so all results came from the
+on-device `rain-rule-2.0.0` engine). The set was 6 flood photos from the 26 September 2026 UM entrance
+flash flood (expected P4) and 5 dry UM gate/road/courtyard photos (expected P0; four Wikimedia Commons
+photos under recorded CC licences and one dry press photo). Expected grades are the evaluator's
+reading of the image/news context, not independent expert labels.
+
+| Metric | Result |
+| --- | ---: |
+| Exact grade | 0 / 11 |
+| Within ±1 grade | 4 / 11 = 36.4% |
+| Mean absolute grade error | 2.09 levels |
+| Flood photos predicted P4 | 0 / 6 (4× P3, 2× P2) |
+| Dry photos predicted P0 | 0 / 5 (2× P4, 1× P3, 2× P2) |
+| Mean obstruction index: flood vs dry | 51.5 vs 57.8 |
+| High-confidence results | 10 / 11 (both P4 dry-run false alarms were High) |
+
+The local engine under-called every flooded road and over-called every dry scene on this small
+sample; confidence labels did not reflect correctness. This reinforces the limitation above: the
+local rule engine is not validated for real UM conditions. The cloud `deepseek-flash` engine was
+not evaluated. Do not quote the 36-image or demo-scene numbers as real UM accuracy.
+
+Full report, per-photo app output, screenshot/XML evidence, source credits and restrictions:
+[real-um-photo-evaluation.md](test-evidence/v21-supplemental/ai-um/real-um-photo-evaluation.md)
+· [CSV](test-evidence/v21-supplemental/ai-um/real-um-photo-evaluation.csv)
+· [SOURCES.md](test-evidence/v21-supplemental/ai-um/SOURCES.md).

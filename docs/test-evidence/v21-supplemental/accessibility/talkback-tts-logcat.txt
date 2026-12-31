@@ -1,0 +1,30 @@
+﻿12-31 14:09:06.731   683   774 E AppOps  : attributionTag  not declared in manifest of com.google.android.marvin.talkback
+12-31 14:09:06.732   683   939 E AppOps  : attributionTag  not declared in manifest of com.google.android.marvin.talkback
+12-31 14:09:07.393 14914 14925 I GoogleTTSServiceImpl: For default lang en- is name en-US-language (en-us-x-hol-server)
+12-31 14:09:07.410 14885 16513 W marvin.talkback: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-31 14:09:07.429 14885 16513 W marvin.talkback: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-31 14:09:07.437 14885 15210 W marvin.talkback: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-31 14:09:07.516 14914 16428 I GoogleTTSServiceImpl: Synthesis request for locale eng-USA and name en-US-language
+12-31 14:09:07.518 14914 16428 I GoogleTTSServiceImpl: TTS dispatch: en-us-x-iog-locomel-embedded
+12-31 14:09:07.537   683   774 E AppOps  : attributionTag  not declared in manifest of com.google.android.marvin.talkback
+12-31 14:09:07.537   683  1453 E AppOps  : attributionTag  not declared in manifest of com.google.android.marvin.talkback
+12-31 14:09:08.541   683  1453 E AppOps  : attributionTag  not declared in manifest of com.google.android.marvin.talkback
+12-31 14:09:08.541   683  1453 E AppOps  : attributionTag  not declared in manifest of com.google.android.marvin.talkback
+12-31 14:09:09.062   683  1453 I AudioSvc.FocusCtrl: abandonAudioFocus() from uid/pid 10166/14885 clientId=android.media.AudioManager@27763bdcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@e673db2 callingPack=com.google.android.marvin.talkback
+12-31 14:09:09.078   683  1902 I AudioSvc.FocusCtrl: abandonAudioFocus() from uid/pid 10166/14885 clientId=android.media.AudioManager@27763bdcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@e673db2 callingPack=com.google.android.marvin.talkback
+12-31 14:09:09.078 14885 14895 E talkback: SpeechControllerImpl: Completed speech while already completed!
+12-31 14:09:09.085 14914 16428 I GoogleTTSServiceImpl: Synthesis request for locale eng-USA and name en-US-language
+12-31 14:09:09.086 14914 16428 I GoogleTTSServiceImpl: TTS dispatch: en-us-x-iog-locomel-embedded
+12-31 14:09:09.088 14914 16428 I GoogleTTSServiceImpl: Did not cache synthesis request.
+12-31 14:09:09.090   683  1453 I AudioSvc.FocusCtrl: requestAudioFocus() from uid/pid 10166/14885 AA=USAGE_ASSISTANCE_ACCESSIBILITY/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@27763bdcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@e673db2 callingPack=com.google.android.marvin.talkback req=3 flags=0x0 sdk=37
+12-31 14:09:09.111 14914 14925 I GoogleTTSServiceImpl: For default lang en-us is name en-US-language (en-us-x-hol-server)
+12-31 14:09:09.261 14914 16428 I GoogleTTSServiceImpl: Synthesis request for locale eng-USA and name en-US-language
+12-31 14:09:09.261 14914 16428 I GoogleTTSServiceImpl: TTS dispatch: en-us-x-iog-locomel-embedded
+12-31 14:09:10.377   683  1908 I AudioSvc.FocusCtrl: abandonAudioFocus() from uid/pid 10166/14885 clientId=android.media.AudioManager@27763bdcom.google.android.accessibility.utils.output.SpeechControllerImpl$5@e673db2 callingPack=com.google.android.marvin.talkback
+12-31 14:09:10.381 14914 16428 I GoogleTTSServiceImpl: Synthesis request for locale eng-USA and name en-US-language
+12-31 14:09:10.382 14914 16428 I GoogleTTSServiceImpl: TTS dispatch: en-us-x-iog-locomel-embedded
+12-31 14:09:10.382 14914 16428 I GoogleTTSServiceImpl: Did not cache synthesis request.
+12-31 14:09:10.386 10651 10666 I BluetoothDeviceDiscovery: cancelDiscovery: App: com.google.android.marvin.talkback
+12-31 14:09:10.389 14914 16428 I GoogleTTSServiceImpl: Synthesis request for locale eng-USA and name en-US-language
+12-31 14:09:10.391 14914 16428 I GoogleTTSServiceImpl: TTS dispatch: en-us-x-iog-locomel-embedded
+12-31 14:09:10.391 14914 16428 I GoogleTTSServiceImpl: Did not cache synthesis request.

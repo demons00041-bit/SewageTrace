@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Light / body text on background",
+    "foreground": "#0B1A20",
+    "background": "#F4F8F9",
+    "ratio": 16.61,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "MaterialTheme.onBackground / background"
+  },
+  {
+    "name": "Light / body text on surface",
+    "foreground": "#0B1A20",
+    "background": "#FFFFFF",
+    "ratio": 17.75,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "onSurface / surface"
+  },
+  {
+    "name": "Light / secondary text on surface",
+    "foreground": "#4A6470",
+    "background": "#FFFFFF",
+    "ratio": 6.27,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "onSurfaceVariant / surface"
+  },
+  {
+    "name": "Light / secondary text on surfaceVariant",
+    "foreground": "#4A6470",
+    "background": "#E3EDF0",
+    "ratio": 5.27,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "onSurfaceVariant / surfaceVariant"
+  },
+  {
+    "name": "Light / white text on primary button",
+    "foreground": "#FFFFFF",
+    "background": "#0E7490",
+    "ratio": 5.36,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "onPrimary / primary"
+  },
+  {
+    "name": "Light / amber grade text on surface",
+    "foreground": "#F59E0B",
+    "background": "#FFFFFF",
+    "ratio": 2.15,
+    "AA_normal_4_5": false,
+    "AA_large_3_0": false,
+    "note": "hardcoded Amber (P2/P3 labels) on white"
+  },
+  {
+    "name": "Light / amber text on 10% amber card",
+    "foreground": "#F59E0B",
+    "background": "#FEF5E7",
+    "ratio": 1.99,
+    "AA_normal_4_5": false,
+    "AA_large_3_0": false,
+    "note": "hardcoded Amber on amber.copy(alpha=.10)"
+  },
+  {
+    "name": "Light / amber text on 12% amber card",
+    "foreground": "#F59E0B",
+    "background": "#FEF3E2",
+    "ratio": 1.96,
+    "AA_normal_4_5": false,
+    "AA_large_3_0": false,
+    "note": "AgencyScreens warning text"
+  },
+  {
+    "name": "Light / dark amber text on 10% amber card",
+    "foreground": "#B45309",
+    "background": "#FEF5E7",
+    "ratio": 4.65,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "warning title/amber darkened"
+  },
+  {
+    "name": "Light / green text on surface",
+    "foreground": "#22C55E",
+    "background": "#FFFFFF",
+    "ratio": 2.28,
+    "AA_normal_4_5": false,
+    "AA_large_3_0": false,
+    "note": "hardcoded Green (cleared / P1 labels)"
+  },
+  {
+    "name": "Light / green text on 10% green card",
+    "foreground": "#22C55E",
+    "background": "#E9F9EF",
+    "ratio": 2.09,
+    "AA_normal_4_5": false,
+    "AA_large_3_0": false,
+    "note": "AgencyScreens cleared card"
+  },
+  {
+    "name": "Light / error text on surface",
+    "foreground": "#DC2626",
+    "background": "#FFFFFF",
+    "ratio": 4.83,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "Danger / error"
+  },
+  {
+    "name": "Light scheme input text on AuthScreen dark card",
+    "foreground": "#0B1A20",
+    "background": "#11212A",
+    "ratio": 1.08,
+    "AA_normal_4_5": false,
+    "AA_large_3_0": false,
+    "note": "AuthScreen always-dark card; OutlinedTextField defaults to light scheme onSurface on a light-system device"
+  },
+  {
+    "name": "Light scheme input label/variant on AuthScreen dark card",
+    "foreground": "#4A6470",
+    "background": "#11212A",
+    "ratio": 2.63,
+    "AA_normal_4_5": false,
+    "AA_large_3_0": false,
+    "note": "OutlinedTextField label/placeholder uses light scheme onSurfaceVariant on always-dark AuthScreen card"
+  },
+  {
+    "name": "Dark / body text on surface",
+    "foreground": "#E6F1F4",
+    "background": "#11212A",
+    "ratio": 14.32,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "onSurface / surface"
+  },
+  {
+    "name": "Dark / secondary text on surface",
+    "foreground": "#9FB8C2",
+    "background": "#11212A",
+    "ratio": 7.93,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "onSurfaceVariant / surface"
+  },
+  {
+    "name": "Dark / secondary text on surfaceVariant",
+    "foreground": "#9FB8C2",
+    "background": "#172C36",
+    "ratio": 6.97,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "onSurfaceVariant / surfaceVariant"
+  },
+  {
+    "name": "Dark / primary cyan on background",
+    "foreground": "#67E8F9",
+    "background": "#0B1418",
+    "ratio": 12.85,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "primary / background"
+  },
+  {
+    "name": "Dark / amber on surface",
+    "foreground": "#F59E0B",
+    "background": "#11212A",
+    "ratio": 7.67,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "secondary / surface"
+  },
+  {
+    "name": "Dark / green on surface",
+    "foreground": "#22C55E",
+    "background": "#11212A",
+    "ratio": 7.23,
+    "AA_normal_4_5": true,
+    "AA_large_3_0": true,
+    "note": "hardcoded Green"
+  }
+]

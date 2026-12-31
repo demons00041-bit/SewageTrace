@@ -1,6 +1,6 @@
 # Emulator test protocol
 
-[Results and verdicts](../Non-Functional-Testing.md) · [Functional requirements](../Functional-Requirements.md)
+[Results and verdicts](../Non-Functional-Testing.md) · [Functional requirements](../Functional-Requirements.md) · [Supplemental v2.1-demo session (31 Dec 2026)](v21-supplemental/README.md)
 
 ## Build and device
 
@@ -55,3 +55,7 @@ The threshold applies to the entire call. Separate connect and read limits canno
 - **Public coordinates.** With the emulator offline, a separate test process recorded the HTTPS URLs at construction and stopped each connection before transmission. Exercise the three forecast horizons with their default coordinates and the ten routing segments on both endpoints. The [deduplicated URL list](privacy/service-urls.csv) contains the requests built by the app. MapLibre tile traffic was outside this check.
 - **Offline operation.** Enable airplane mode, verify that no default network remains, then cold-launch the app. Select Heavy Rain Test and request a covered route from FSKTM to the library. Capture an emulated image and select the P4 demo scene. Check the [app log excerpt](performance/fallback-log.csv) and [device state](privacy/device-state.txt). The AVD had previously loaded the online map.
 - **User controls.** Check the notice gate before entering the demo account. Exercise all three precision choices, deny GPS permission, enable anonymity and compare All Zones before and after the change. Restart and check both selections again. Use a local manual draft at the public UM reference point to check whether the stored location changes at 1 km precision.
+
+## Supplemental v2.1-demo session (31 December 2026)
+
+The original protocol above describes the 27–28 December 2026 v2.0/v2.1 runs. A follow-up hands-on emulator session on `UM RainPath-v2.1-demo.apk` added UI, offline, real-UM-photo AI and accessibility records; see [v21-supplemental/README.md](v21-supplemental/README.md). Key additions: FR4.3 re-check/dispute with the demo ticket; password sign-up/sign-in consent screenshots; offline relaunch/route/local-demo evidence; an exploratory 11-real-UM-photo local-engine evaluation (exact 0/11; limitations stated); and TalkBack/font-scale/contrast checks with actionable defects (AuthScreen light-theme input contrast, status colours, unlabeled icon controls, missing chip selected-state semantics, clipped weather line at 1.5×).

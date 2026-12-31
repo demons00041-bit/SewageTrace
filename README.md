@@ -41,7 +41,7 @@
 
 ## 三、核心功能体系（五大模块）
 
-[Requirements specification](docs/Requirements-Specification.md) · [Functional requirements (FR1.1–FR5.3)](docs/Functional-Requirements.md) · [Design document](docs/Design-Document.md) · [Implementation and testing evidence](docs/Implementation-and-Testing-Evidence.md) · [References](docs/References.md)
+[Requirements specification](docs/Requirements-Specification.md) · [Functional requirements (FR1.1–FR5.3)](docs/Functional-Requirements.md) · [Design document](docs/Design-Document.md) · [Implementation and testing evidence](docs/Implementation-and-Testing-Evidence.md) · [Supplemental test record (31 Dec 2026)](docs/test-evidence/v21-supplemental/README.md) · [References](docs/References.md)
 
 应用采用 4 个主导航页（Tab）承载以下五大功能模块：
 
@@ -118,7 +118,7 @@
 
 ### 核心非功能需求（NFR，严格 ≤2 条）
 
-The table lists targets. [Emulator results and evidence](docs/Non-Functional-Testing.md) record the re-measurement after the v2.1 fixes: the 20-second cloud deadline is now one end-to-end budget (slow-body case 10/10 within limit, median 19.5 s), and location precision is applied to stored coordinates (50 m / 500 m / 1 km grids measured on device). The AI evaluation is in [docs/AI-Performance.md](docs/AI-Performance.md) — 36 CC-licensed rainy-city photos, local rule engine exact grade 5/36 (13.9%), with the limitations stated there.
+The table lists targets. [Emulator results and evidence](docs/Non-Functional-Testing.md) record the re-measurement after the v2.1 fixes: the 20-second cloud deadline is now one end-to-end budget (slow-body case 10/10 within limit, median 19.5 s), and location precision is applied to stored coordinates (50 m / 500 m / 1 km grids measured on device). The AI evaluation is in [docs/AI-Performance.md](docs/AI-Performance.md) — 36 CC-licensed rainy-city photos, local rule engine exact grade 5/36 (13.9%), with the limitations stated there. A supplemental exploratory check on 11 real UM photos is in [real-um-photo-evaluation.md](docs/test-evidence/v21-supplemental/ai-um/real-um-photo-evaluation.md) (exact 0/11, floods under-called, dry scenes over-called; local engine only — not an accuracy claim).
 
 | 编号 | 目标与可测指标 | 验证与实现机制 |
 |---|---|---|

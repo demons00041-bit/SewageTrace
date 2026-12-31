@@ -1,0 +1,17 @@
+{
+  "n_total": 11,
+  "n_flood_expected_P4": 6,
+  "n_dry_expected_P0": 5,
+  "exact_grade_matches": 0,
+  "within_1_grade": 4,
+  "mae_grade": 2.090909090909091,
+  "mae_grade_flood": 1.3333333333333333,
+  "mae_grade_dry": 3.0,
+  "mean_index_flood": 51.5,
+  "mean_index_dry": 57.8,
+  "mean_index_all": 54.36363636363637,
+  "confidence_high": 10,
+  "confidence_medium": 1,
+  "flood_predicted_P4": 0,
+  "dry_predicted_P0": 0
+}

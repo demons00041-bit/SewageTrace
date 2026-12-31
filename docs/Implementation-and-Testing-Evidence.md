@@ -289,7 +289,7 @@ Ten consecutive observations per series on one isolated emulator; nearest-rank P
 | Consent before entry | Google and demo entry blocked with unchecked notice, allowed after acceptance; password login and registration consent guards are **code-reviewed only** (no rendered screenshot in the run) | [consent-google.png](test-evidence/privacy/consent-google.png), [consent-demo.png](test-evidence/privacy/consent-demo.png) |
 | Anonymous leaderboard | Demo account row changed from nickname+umbrella avatar to "Anonymous commuter (You)" with question-mark avatar; preference survived restart | [board-before.png](test-evidence/privacy/board-before.png), [board-after.png](test-evidence/privacy/board-after.png), [restart-settings.png](test-evidence/privacy/restart-settings.png) |
 
-**Verdict**: NFR-2 passed for the tested paths (upload with one generated fixture, consent for Google/demo, precision snapping, anonymous board); password-login/registration consent remains partially verified; the upload check cannot exclude identifying details visible in other photos.
+**Verdict**: NFR-2 passed for the tested paths (upload with one generated fixture, consent for Google/demo, precision snapping, anonymous board). **Update (31 Dec 2026):** password-registration and password-login consent guards were exercised in the UI in the supplemental run — unchecked consent is blocked for both and checked consent succeeds ([UI test record](test-evidence/v21-supplemental/ui/UI-Test-Record.md)); the earlier code-review-only gap is closed. The upload check still cannot exclude identifying details visible in other photos.
 
 ---
 
@@ -329,6 +329,22 @@ Primary source: [AI-Performance.md](AI-Performance.md). Raw results: [ai_perf_lo
 
 **Interpretation** (as recorded in the repository): the local rule engine is **not accurate on city rain photos** and is biased high. Its feature weights were inherited from the earlier prototype rather than trained on labelled road photos; darkness/low luminance and low saturation are read as more severe obstruction. The low-confidence/non-road safety gate did not engage on this set. These figures describe only the curated 36-image set, not UM campus-photo accuracy. Next step: train/calibrate on labelled road-passability photos.
 
+### 7.3 Supplemental real UM campus-photo check (exploratory, 31 December 2026)
+
+Added after the audit found no UM-specific labelled evidence. Eleven real UM photos (6 flood photos from the 26 Sep 2026 UM entrance flash flood + 5 dry campus/gate/road photos, including 4 Wikimedia Commons photos) were run through the app's own `Report → Choose from gallery` flow on `v2.1-demo` with **Auto mode and no DeepSeek key**, so every result came from the **on-device `rain-rule-2.0.0`** engine. Expected labels are our interpretation of the photo/news context, not an independent expert annotation.
+
+| Metric | Result |
+| --- | ---: |
+| Exact grade | **0 / 11** |
+| Within ±1 grade | **4 / 11 = 36.4%** |
+| Mean absolute grade error | **2.09 levels** |
+| Flood photos (expected P4) predicted P4 | **0 / 6** (4× P3, 2× P2) |
+| Dry photos (expected P0) predicted P0 | **0 / 5** (2× P4, 1× P3, 2× P2) |
+| Mean obstruction index — flood vs dry | **51.5 vs 57.8** (dry higher) |
+| High-confidence results | **10 / 11**, including both P4 false alarms on dry roads |
+
+**Interpretation:** on this small real-photo set the local engine under-called every flooded road and over-called every dry scene; “High confidence” did not mean correct. This is an exploratory error analysis, not a UM accuracy claim. Full report, per-photo output, source credits and limitations: [real-um-photo-evaluation.md](test-evidence/v21-supplemental/ai-um/real-um-photo-evaluation.md). The 36-image Openverse evaluation above remains the primary quantitative record; the cloud engine was not evaluated.
+
 ---
 
 ## 8. Reproducing the tests
@@ -366,6 +382,8 @@ adb pull /sdcard/Android/data/com.umrainpath.app/files/eval/ai_perf_log.csv docs
 | Raw timing / privacy CSVs and screenshots | `docs/test-evidence/timing/`, `privacy/`, `performance/` |
 | AI evaluation report | [AI-Performance.md](AI-Performance.md) |
 | Raw AI evaluation results (36 rows + summary JSON) | `docs/test-evidence/ai-eval/` |
+| Supplemental real UM photo evaluation (11 photos, exploratory) | [real-um-photo-evaluation.md](test-evidence/v21-supplemental/ai-um/real-um-photo-evaluation.md) · [CSV](test-evidence/v21-supplemental/ai-um/real-um-photo-evaluation.csv) · [sources/rights](test-evidence/v21-supplemental/ai-um/SOURCES.md) |
+| Supplemental UI / offline / accessibility session (31 Dec 2026) | [v21-supplemental/README.md](test-evidence/v21-supplemental/README.md) · [UI record](test-evidence/v21-supplemental/ui/UI-Test-Record.md) · [Offline record](test-evidence/v21-supplemental/offline/Offline-Test-Record.md) · [Accessibility record](test-evidence/v21-supplemental/accessibility/Accessibility-Test-Record.md) |
 | Eval image credits/manifest | `UM-RainPath/app/src/androidTest/assets/eval/CREDITS.md`, `manifest.json` |
 | Current UI screenshots (8) | `screenshots/v21_*.png` |
 | 9-user feedback report (archived) | [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) |
@@ -377,10 +395,27 @@ adb pull /sdcard/Android/data/com.umrainpath.app/files/eval/ai_perf_log.csv docs
 
 ## 10. Known gaps and honest reporting notes
 
-1. AI evaluation covers only the local rule engine on 36 curated non-UM photos; cloud model accuracy is not measured; local exact accuracy is 13.9% and heavily biased high. Report this as a limitation, not as a passed accuracy target.
+1. AI evaluation covers the local rule engine only: the primary 36-photo Openverse set (exact 13.9%) and a supplemental 11-real-UM-photo exploratory check (exact 0/11, within ±1 4/11; floods under-called, dry scenes over-called, 10/11 High confidence). Cloud model accuracy is not measured. Report both as limitations, not as passed accuracy targets.
 2. NFR measurements are from one isolated emulator, with 10 runs per series; they do not prove performance on all physical devices or live campus networks.
 3. First-ever offline cold launch without previously cached map tiles was not verified; offline checks followed an online map load.
-4. Consent guards for password login and registration were code-reviewed only; Google and demo paths were verified in UI.
+4. Consent for password login and registration was verified in the UI on 31 December 2026 (blocked without consent, succeeded with consent); Google and demo paths were verified earlier. See the [supplemental UI record](test-evidence/v21-supplemental/ui/UI-Test-Record.md).
 5. User-testing figures come from the archived team report ([UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx)); the team confirmed the testing is real and participant consent has been obtained. Attach the original report as an appendix when quoting it in the assessed report.
 6. Release v2.1 APK and a later `master` debug build may differ by commit; state which APK/commit the demo video uses.
 7. Stakeholder interviews are in progress as recorded videos and will be uploaded later; until the recordings are available, this document makes no claims about stakeholder interview findings.
+8. Accessibility is **not fully compliant**: the 31 December 2026 run found an unreadable default-light-theme AuthScreen input (1.08:1 contrast), WCAG-AA-failing amber/green status colours on light surfaces, unlabeled icon-only actions, missing selected-state semantics on planner/filter chips, and a clipped Home weather sub-line at font scale 1.5. See [Accessibility-Test-Record.md](test-evidence/v21-supplemental/accessibility/Accessibility-Test-Record.md).
+9. Supplemental real-photo evidence uses public press/Commons photos under attribution; press images are not open-licence assets and must be replaced with own consented photos before public redistribution. The 11-photo sample is small, mostly one flood event/gate area, and ground truth is evaluator-assigned.
+
+---
+
+## 11. Supplemental test session — 31 December 2026
+
+A second hands-on emulator session on `v2.1-demo` (Android 17 / API 37, `emulator-5554`) added the records requested after the audit. Full bundle: [docs/test-evidence/v21-supplemental/README.md](test-evidence/v21-supplemental/README.md).
+
+| Test | Result | Record |
+| --- | --- | --- |
+| FR4.3 follow-up photo re-check + dispute (demo ticket) | Pass for exercised branches: dry-path sample returned index 34 / P2 / 66% local and did **not** clear the path; dispute note was logged as a “Me (objection)” entry and the ticket returned to **Site inspection** (12%, 3 log entries). Positive `<30 → clear` branch not exercised because the demo sample scored 34. | [UI-Test-Record.md](test-evidence/v21-supplemental/ui/UI-Test-Record.md) |
+| Password registration / login consent | Pass functionally: blocked with “Please accept the notice before continuing” when unchecked; succeeded after checking consent; sign-out and password sign-in also verified. | [UI-Test-Record.md](test-evidence/v21-supplemental/ui/UI-Test-Record.md) |
+| Offline (airplane mode, Wi-Fi/data off, cold relaunch) | Pass for exercised branches: “Offline · fallback” badge, 10 segments (6 passable / 4 caution / 0 avoid), Safe Route 19 min / 100% covered / worst P1, local demo P4 86/100 with `rain-rule-2.0.0`. Network restored afterwards. | [Offline-Test-Record.md](test-evidence/v21-supplemental/offline/Offline-Test-Record.md) |
+| Accessibility (TalkBack, font 1.5, contrast, descriptions) | Partially passing / not fully compliant. TalkBack bound and focus navigation worked with TTS synthesis logged; found critical AuthScreen light-theme input contrast (1.08:1), amber/green status contrast failures, unlabeled icon controls, missing chip selected-state semantics and a clipped weather line at 1.5×. | [Accessibility-Test-Record.md](test-evidence/v21-supplemental/accessibility/Accessibility-Test-Record.md) |
+
+No application source code was changed in this session; only documentation and test evidence were added. The QA account and disputed demo ticket existed only in emulator storage and the emulator app data was cleared after evidence collection.
