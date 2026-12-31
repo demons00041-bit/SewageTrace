@@ -5,9 +5,13 @@
 完整的需求、架构、NFR 实测与 AI 评估见仓库根目录文档：
 
 - [README.md](../README.md) — 项目总览与代码目录
+- [docs/Requirements-Specification.md](../docs/Requirements-Specification.md) — 需求规格（5 模块 × 3 FR + 2 NFR）
 - [docs/Functional-Requirements.md](../docs/Functional-Requirements.md) — 功能需求
+- [docs/Design-Document.md](../docs/Design-Document.md) — 架构与设计文档（UI、配色、数据库、AI 架构）
+- [docs/Implementation-and-Testing-Evidence.md](../docs/Implementation-and-Testing-Evidence.md) — 实现与测试证据
 - [docs/Non-Functional-Testing.md](../docs/Non-Functional-Testing.md) — NFR 测试证据
 - [docs/AI-Performance.md](../docs/AI-Performance.md) — AI 性能评估
+- [docs/References.md](../docs/References.md) — 参考文献与引用指南
 - [CHANGELOG.md](../CHANGELOG.md) — v2.0–v2.1 版本变更
 
 ---

@@ -41,7 +41,7 @@
 
 ## 三、核心功能体系（五大模块）
 
-[Functional requirements (FR1.1–FR5.3)](docs/Functional-Requirements.md)
+[Requirements specification](docs/Requirements-Specification.md) · [Functional requirements (FR1.1–FR5.3)](docs/Functional-Requirements.md) · [Design document](docs/Design-Document.md) · [Implementation and testing evidence](docs/Implementation-and-Testing-Evidence.md) · [References](docs/References.md)
 
 应用采用 4 个主导航页（Tab）承载以下五大功能模块：
 
@@ -193,7 +193,7 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 .
 ├─ README.md                 UM RainPath 项目需求变更与技术总览（本文档）
 ├─ CHANGELOG.md              版本历史记录（v2.0–v2.1）
-├─ docs/                     功能需求、NFR 实测、AI 评估与测试证据（docs/test-evidence/）；SewageTrace-History.md 为早期主题归档
+├─ docs/                     需求规格、设计文档、功能需求、实现与测试证据、NFR 实测、AI 评估、参考文献与 test-evidence/；SewageTrace-History.md 为早期主题归档
 ├─ scripts/                  AI 评估样本抓取与规范化、NFR/AI 证据收集脚本
 ├─ UM-RainPath/              Android 工程（Kotlin + Jetpack Compose Material 3，保留原目录名与包名 com.umrainpath.app）
 │  ├─ README.md              工程构建细节、云端接口硬约束与排错指南
