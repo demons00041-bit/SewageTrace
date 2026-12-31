@@ -233,9 +233,9 @@ Command: `./gradlew :app:testDebugUnitTest` (from the inner `UM-RainPath/` proje
 | `Nfr1DeadlineTest.kt` | Repeats the staged slow-response scenario 10 times; asserts ≤20 s and `timeout` fallback |
 | `Nfr2PrecisionTest.kt` | Writes one report per precision and checks stored coordinate shift against the selected grid |
 
-### 5.3 User testing with UM students (workspace report)
+### 5.3 User testing with UM students (archived report)
 
-Source: `UM-RainPath-9人测试反馈.docx` in the workspace root (not inside the git repository). It reports a structured test with **9 non-team UM students** (UG/PG, local and international, residential-college and faculty scenarios) on `v2.1-demo` (versionCode 5), each following sign-in, forecast/route, photo report, map/ticket, community and settings flows.
+Source: [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) (archived in this repository under `docs/test-evidence/user-testing/`). It reports a structured test with **9 non-team UM students** (UG/PG, local and international, residential-college and faculty scenarios) on `v2.1-demo` (versionCode 5), each following sign-in, forecast/route, photo report, map/ticket, community and settings flows.
 
 | Item | Reported result |
 | --- | --- |
@@ -244,7 +244,7 @@ Source: `UM-RainPath-9人测试反馈.docx` in the workspace root (not inside th
 | Positives noted | Colour-coded P-levels are easy to read at a glance; explainable AI result with engine/fallback label; duplicate-report dialog with retry time and "view existing report"; consent gate and anonymity/precision controls |
 | Issues / suggestions | (1) Local rule engine is uncalibrated for road rain photos; (2) `Safe Route` preferences (Covered / Avoid mud / Balanced) produced the same result for the same FSKTM→Library pair; (3) manual P-level selector needed scrolling on the confirmation screen and the AI-suggestion label was easy to tap by mistake; (4) "86/100" obstruction index can be misread as an official measurement; (5) anonymous/self rows in the leaderboard can look like duplicate identities |
 
-> **Reporting note:** the original workspace report should be checked for participant consent/pseudonymisation and attached as an appendix if quoted in the final report. The numbers above are reproduced as recorded in that report; they were not re-run during this documentation pass.
+> **Reporting note:** the team confirmed that the nine-user testing is real and that participant consent has been obtained; the original report is archived in this repository. The numbers above are reproduced as recorded in that report; they were not re-run during this documentation pass. Attach the original report as an appendix when quoting it in the assessed report.
 
 ### 5.4 Functional verification highlights
 
@@ -368,7 +368,8 @@ adb pull /sdcard/Android/data/com.umrainpath.app/files/eval/ai_perf_log.csv docs
 | Raw AI evaluation results (36 rows + summary JSON) | `docs/test-evidence/ai-eval/` |
 | Eval image credits/manifest | `UM-RainPath/app/src/androidTest/assets/eval/CREDITS.md`, `manifest.json` |
 | Current UI screenshots (8) | `screenshots/v21_*.png` |
-| 9-user feedback report | `UM-RainPath-9人测试反馈.docx` in workspace root (not yet in git) |
+| 9-user feedback report (archived) | [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) |
+| Stakeholder interview videos | In production — currently being recorded and will be uploaded later; cite per [References.md](References.md) §4 once available |
 | Architecture and design | [Design-Document.md](Design-Document.md) |
 | References | [References.md](References.md) |
 
@@ -380,5 +381,6 @@ adb pull /sdcard/Android/data/com.umrainpath.app/files/eval/ai_perf_log.csv docs
 2. NFR measurements are from one isolated emulator, with 10 runs per series; they do not prove performance on all physical devices or live campus networks.
 3. First-ever offline cold launch without previously cached map tiles was not verified; offline checks followed an online map load.
 4. Consent guards for password login and registration were code-reviewed only; Google and demo paths were verified in UI.
-5. User-testing figures come from the team's workspace report (`UM-RainPath-9人测试反馈.docx`); verify participant consent and attach the original as an appendix before quoting it in the assessed report.
+5. User-testing figures come from the archived team report ([UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx)); the team confirmed the testing is real and participant consent has been obtained. Attach the original report as an appendix when quoting it in the assessed report.
 6. Release v2.1 APK and a later `master` debug build may differ by commit; state which APK/commit the demo video uses.
+7. Stakeholder interviews are in progress as recorded videos and will be uploaded later; until the recordings are available, this document makes no claims about stakeholder interview findings.

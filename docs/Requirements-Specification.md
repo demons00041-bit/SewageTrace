@@ -57,7 +57,7 @@ The previous SDG 6 prototype theme is retained only as a historical record in [S
 | UM Security Division (Auxiliary Police) | Emergency/urgent hazard escalation; 24-hour hotline 03-7967 7070 is shown in the app's safety guide |
 | UM Sustainability Centre / wider UM community | Sustainability education and climate-adaptation awareness (SDG 13 target 13.3) |
 
-**Evidence note for the report.** Requirement statements below were derived from team observation and the prototype review recorded in the repository. User testing with nine non-team UM students is summarised in the workspace report `UM-RainPath-9人测试反馈.docx` (see [Implementation-and-Testing-Evidence.md](Implementation-and-Testing-Evidence.md)). Formal interviews or engagement with UM offices (e.g. JPPHB, Security) were not found in the repository; the report should not claim such engagement unless the team has the supporting notes or recordings.
+**Evidence note for the report.** Requirement statements below were derived from team observation and the prototype review recorded in the repository. User testing with nine non-team UM students is summarised in the archived report [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) (see [Implementation-and-Testing-Evidence.md](Implementation-and-Testing-Evidence.md)); the team confirmed the testing is real and participant consent has been obtained. Stakeholder interviews are being recorded on video by the team and will be uploaded later; the report should cite them only once available and must not claim stakeholder findings before the recordings are uploaded.
 
 ---
 

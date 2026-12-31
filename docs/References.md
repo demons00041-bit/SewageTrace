@@ -94,6 +94,11 @@ Treat it like an unpublished interview: in-text personal communication, transcri
 
 All items in §§1–3 above were found through web search and have stable URLs (news pages, official PDFs, DOI links). Before submitting, keep only the items you actually cite in the report body, and make sure every in-text citation has a matching entry here (and vice versa). Do not pad the list with unread or unrelated sources.
 
+### 4.5 Current team status (31 December 2026)
+
+- The nine-user testing report is archived at [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx); the team confirmed the testing is real and participant consent has been obtained.
+- Stakeholder interviews are being recorded on video and will be uploaded later. Once available, cite them using the personal-communication format in §4.1 (unless published online, in which case use §4.2) and place the recordings/transcripts in an appendix; do not claim findings before they are uploaded.
+
 ---
 
 ## 5. Suggested mapping to report sections
@@ -104,7 +109,7 @@ All items in §§1–3 above were found through web search and have stable URLs 
 | System Requirements / Design | [15]–[21] (Android/Compose/Material/WCAG), [22]–[28] (data sources and technologies) |
 | Implementation & Testing | [15]–[19] (Compose, Room, Credential Manager, Keystore), [22]–[27] (weather/maps/AI/Openverse), [28] (MetMalaysia as future official data) |
 | Impact, Limitations, Future Work & Ethics | [2], [4]–[7] (UM policies and sustainability reporting), [8]–[9] (climate policy & PDPA), [28] (MetMalaysia) |
-| Interviews / user testing | §4 of this document (personal communications + appendix) |
+| Interviews / user testing | §4 of this document (personal communications + appendix); nine-user report archived in `test-evidence/user-testing/`; stakeholder interview videos in production and to be uploaded later |
 
 ---
 
@@ -114,4 +119,5 @@ These are the team's own documents and should be referenced as project documenta
 
 - WIA2007 Mobile Application Development Group Project 2026/2027 S1 brief (CTK, course document).
 - `README.md`, `docs/Functional-Requirements.md`, `docs/Requirements-Specification.md`, `docs/Design-Document.md`, `docs/Non-Functional-Testing.md`, `docs/AI-Performance.md`, `docs/Implementation-and-Testing-Evidence.md`.
-- `UM-RainPath-9人测试反馈.docx` (workspace user-testing report — attach as appendix if cited; verify consent/pseudonymisation).
+- [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) (archived user-testing report — confirmed real and consented by the team; attach as appendix if cited).
+- Stakeholder interview videos — currently being recorded and to be uploaded later; cite per §4 once available and attach as an appendix.
