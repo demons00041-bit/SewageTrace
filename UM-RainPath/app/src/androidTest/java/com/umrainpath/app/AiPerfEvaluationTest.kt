@@ -122,7 +122,7 @@ class AiPerfEvaluationTest {
         // 同时把 CSV 路径写到宿主易读的位置
         File(ctx.getExternalFilesDir(null), "eval_copied.txt").writeText(outFile.absolutePath + "\n" + summary.toString(1))
         // 本测试只保证评估跑完并产出 36 行结果，不对准确率设门槛：
-        // 本机引擎是移植自 v1 污水评分的规则引擎，准确率是本次评估要报告的结论，不是断言条件。
+        // 本机引擎是 rain-rule-2.0.0 路况规则引擎，准确率是本次评估要报告的结论，不是断言条件。
         assertTrue("应写出每个样本的一行结果", rows.size == samples.length())
     }
 

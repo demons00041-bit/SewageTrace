@@ -89,10 +89,11 @@ low_confidence -> P4   3        blocked -> P3   2        blocked -> P4   2
 
 ## Why
 
-`OnDeviceClassifier` was ported from the v1 sewage-scoring rubric: six weighted features
-(`colorTurbidity`, `floatables`, `foamOil`, `state`, `eutrophication`, `qualityGood`) tuned on
-turbid water, plus `ScenePrior` from the demo scene. Rain scenes score high on darkness/low luminance and
-low saturation, which the legacy weights read as "polluted", so dry roads land at P2 and floodwater at P3.
+`OnDeviceClassifier` inherited the legacy v1 rule-engine feature weights rather than being retrained
+for roads: six weighted features (`colorTurbidity`, `floatables`, `foamOil`, `state`, `eutrophication`,
+`qualityGood`) tuned on water-surface scenes, plus `ScenePrior` from the demo scene. Rain scenes score
+high on darkness/low luminance and low saturation, which the inherited weights read as "severely obstructed",
+so dry roads land at P2 and floodwater at P3.
 The quality gate requires both low contrast and low detail density, which night city photos (bright lights,
 high contrast) do not trigger. This is an architecture mismatch, not a threshold that one number can fix —
 a model trained on labelled road-passability photos would be the right next step.

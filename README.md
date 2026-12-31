@@ -4,7 +4,7 @@
 
 本应用综合**实时与短临天气状况（Open-Meteo + 离线情景模拟）、校园历史泥泞/积水上报记录及现场视觉识别结果**，动态评估并预测 UM 校园内 10 条核心步行与通勤路段的通行便利度（方便通行 / 谨慎通行 / 不便通行），在 2D/3D 校园矢量地图上直观呈现 P0–P4 路段热力线、遮雨连廊与避泥绕行路线，同时支持师生上报路况隐患、跟踪校内排障进度，并提供自定义用户头像、常驻校片区与雨天出行偏好设置。
 
-> **文档状态与声明**：本应用已完成从早期 SDG 6 污水治理版本到「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.1）**」的全量业务重构与验证（**51 项** JVM 单元测试通过、中英双语 729 条文案 1:1 对齐、OpenStreetMap 真实道路折线贴合、Open-Meteo 每 1 分钟实时天气同步 + 暴雨测试场景、NFR 实测证据、AI 评估结果、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.umrainpath.app`、工程目录保留 `UM-RainPath/`。  
+> **文档状态与声明**：本应用已完成「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.1）**」的全量验证（**51 项** JVM 单元测试通过、中英双语 729 条文案 1:1 对齐、OpenStreetMap 真实道路折线贴合、Open-Meteo 每 1 分钟实时天气同步 + 暴雨测试场景、NFR 实测证据、AI 评估结果、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.umrainpath.app`、工程目录保留 `UM-RainPath/`。  
 > **使用免责声明**：本应用为校园气候适应与出行辅助演示系统，不构成官方气象预警、交通管制或法定检测结论。极端强降雨、雷暴、深积水或倒树等场景下，请以现场实际状况及马来亚大学官方安全通告（校安 24h 热线 `03-7967-7070`）为准。
 
 ---
@@ -30,34 +30,12 @@
 
 ---
 
-## 二、需求变更说明：变更动因与演进方案
+## 二、项目演进记录
 
-### 2.1 变更背景与原因记录（Why）
+当前版本（v2.0 起）的产品主题为 **UM RainPath（马大雨行）— SDG 13 Target 13.3 校园雨季道路通行预测与互助应用**。团队早期（v1.0–v1.2）曾制作名为 SewageTrace 的 SDG 6 校园污水治理原型；经校园调研与需求复盘，v2.0 起全面转型为当前主题。旧主题的截图、资产、开发说明与安装包已从当前仓库和 Releases 移除，仅保留一份 Markdown 历史记录：[docs/SewageTrace-History.md](docs/SewageTrace-History.md)。
 
-项目早期版本（v1.0–v1.2）以「SDG 6 校园水体污染识别与治理追踪（UM-RainPath）」为主题，已完成完整的 Android 客户端、MapLibre 矢量地图、Room 数据库、UM 师生认证及 AI 反代网关验证。经团队结合校园调研与需求复盘，决定将业务主题正式调整为「UM 雨季道路泥泞与积水通行预测」，核心原因如下：
-
-1. **校园问题发生频次与用户覆盖面更广**：UM 校内具备工业/严重水污染特征的点位较为稀少，多数师生日常接触频次低；相比之下，强降雨引发的道路泥泞、积水绕行与滑倒隐患几乎每周发生，直接覆盖全体学生、讲师、宿舍管理者与后勤人员。
-2. **数据采集与实地验证更具可行性**：雨季路面泥泞、积水点、排水口堵塞及遮雨连廊分布可在校园内直接观察、拍摄并结合公开气象数据验证，有利于提升 AI 识别样本的真实性与用户测试反馈质量。
-3. **AI 与数据能力价值更突出**：相较单一图像静态打分，将「实时降雨预报 + 历史众包上报 + 现场图像识别」融合为**事前通行度预测与事中避泥指引**，能够更充分体现 AI 在解决本地实际问题中的必要性与实用价值。
-4. **工程资产可平滑继承**：前期已完成的核心底层基础设施（UM 身份认证、MapLibre 地图、Room 持久化、双引擎 AI 与安全网关）均属于通用移动应用能力，可在保留底层稳定性的前提下低风险完成业务迁移。
-
-### 2.2 架构演进与改造方案（How）
-
-本次改版遵循**「底层能力保留复用、领域模型平滑迁移、冗余模块有序退场、核心场景增量扩展」**四项原则：
-
-| 演进类别 | 涉及模块与能力 | 具体改动方式 | 变更理由 |
-|---|---|---|---|
-| **1. 保留与复用** | Kotlin + Jetpack Compose Material 3 架构；SDK 37 / AGP 9.4.1 构建体系；UM 师生身份认证（Credential Manager Google 登录 + `@siswa.um.edu.my` / `@um.edu.my` 域校验 + 密码登录）；MapLibre + OpenFreeMap 2D/3D 矢量地图；Room（SQLite）本地持久化与 `PersistentList` 自动事务落库；系统相机/相册、可选真实 GPS、中英双语实时切换、`gateway/` 零依赖反代网关 | **保持原有架构与接口不变**，直接作为新版本底座继续演进 | 底层基础设施已通过 29 项单元测试与真机/模拟器验证，复用可降低回归风险并集中精力打磨新业务 |
-| **2. 领域迁移** | ① 严重度体系：`R0–R4` 污染等级 → **`P0–P4` 道路通行阻碍等级**；<br>② 视觉识别引擎：`OnDeviceClassifier` 规则维度与 `CloudClassifier` Prompt 切换为积水/泥泞/堵沟/倒树识别；<br>③ 校内两层受理：保留 `Campus.kt` 1.4 km 校园围栏与 8 阶段工单状态机，维护主体聚焦 **JPPHB / 宿舍管理处 / UM 校安**，严重积水或倒树封路时联动外部市政；<br>④ 地图点位 CRUD 与社区排行：延续长按标注、进工单锁定、多人印证提级与有效发现护航榜 | **保留状态机与业务规则骨架，重构领域文案、评分维度与校园点位数据** | 现场众包采集、人工复核防漏报（`max(人工, AI)`）与校园分级响应机制同样高度契合雨季路况治理 |
-| **3. 退场与清理** | 线下水质检测实验室送检预约（`Booking`）、污水处理厂与水质自动监测站图层、国家污水排放标准说明页（`Standards`） | **下线移除**，原入口替换为雨天遮雨避险指引与校园应急联络信息 | 与雨季道路通行预测主题无直接关联，移除可保证产品聚焦度与界面简洁性 |
-| **4. 增量新增** | ① **天气驱动通行度预测引擎**：接入实时/短临降雨预报与离线雨量情景模拟；<br>② **方便/不便通行区域可视化与避泥路线建议**：地图叠加遮雨连廊、避雨点、校巴站及推荐绕行指引；<br>③ **用户个性化自定义能力**：支持自定义用户头像、校园常驻区与雨天出行偏好设置 | **新增独立服务层（天气/预测）、扩展 Room 用户表字段及个人中心交互** | 补齐“依据天气预测通行便利度”的核心产品闭环，并提升校园用户的个性化使用体验 |
-
-### 2.3 分阶段实施路线与完成状态
-
-- **Phase 1（✅ 已完成）**：完成正式需求与架构变更说明（PR #6），锁定五大功能模块、数据模型扩展字段与接口契约。
-- **Phase 2（✅ 已完成）**：引入 `WeatherService`（Open-Meteo 实时天气 + 晴/小/中/暴雨情景模拟）与 `PassabilityEngine`（10 条 UM 路段融合预测 + Dijkstra 避泥/遮雨路线引擎），升级 Room Schema 至 v3（新增 `avatarPath`、`avatarPreset`、`campusZone`、`routePreference`），迁移 UM 校园设施与 AI 识别引擎至 P0–P4 体系。
-- **Phase 3（✅ 已完成）**：品牌重命名为 **UM RainPath / 马大雨行**，默认首页切至路况预测地图，上线天气预测条、P0–P4 路段线图层、避泥路线规划弹窗、UM 雨天避险与应急指南、自定义用户头像（相册/拍照/6 款预设/重置）与出行偏好，完成 721 条中英双语资源 1:1 对齐。
-- **Phase 4（✅ 已完成）**：**51 项** JVM 单元测试、中英双语 **729 条** 1:1 对齐、NFR 实测与修复（云端单次调用整体 **≤20 s** 截止时间；位置精度在写库前真正按 50 m / 500 m / 1 km 吸附坐标）、AI 评估样本与结果（[docs/AI-Performance.md](docs/AI-Performance.md)，36 张 Openverse 检索的 CC 许可雨天城市图片）、v2.1 演示截图与 Release 更新，详见 [CHANGELOG.md](CHANGELOG.md)。
+- **v2.0（2026-12-26）**：接入 Open-Meteo 实时降雨与 10 条 UM 路段融合通行度预测（`PassabilityEngine`），上线 MapLibre 2D/3D 真实 OSM 路网与避泥/遮雨路线（Dijkstra）、P0–P4 通行阻碍等级、自定义头像与雨天出行偏好、Room v3。
+- **v2.1（2026-12-28）**：云端调用统一 20 s 端到端截止时间、位置精度写库前吸附、首次 AI 性能评估（36 张样本）、SDG target 收窄为 13.3，详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
 
@@ -153,7 +131,7 @@ The table lists targets. [Emulator results and evidence](docs/Non-Functional-Tes
 
 ### 4.1 本地持久化（Room / SQLite）
 
-- 核心数据表包含 `users` / `reports` / `tickets` / `ticket_logs` / `bookings`，Room 数据库已升级至 **version 3**（`users` 表已扩展 `avatarPath`、`avatarPreset`、`campusZone`、`routePreference` 自定义字段，旧版送检预约入口已在界面层下线）。
+- 核心数据表包含 `users` / `reports` / `tickets` / `ticket_logs` / `bookings`，Room 数据库已升级至 **version 3**（`users` 表已扩展 `avatarPath`、`avatarPreset`、`campusZone`、`routePreference` 自定义字段，旧版预约入口已在界面层下线）。
 - `DemoRepo` 通过 `PersistentList` 在 250 ms 内自动合并写操作为单次后台事务，并在应用退至后台（`onStop`）时即时落盘。
 - 历史工单日志与视觉证据持久化采用**字符串资源名**而非编译期 `R.string` 整数 ID，避免版本升级或语言切换时出现文本错位。
 
@@ -214,8 +192,8 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 ```text
 .
 ├─ README.md                 UM RainPath 项目需求变更与技术总览（本文档）
-├─ CHANGELOG.md              版本历史记录（v1.0–v2.1）
-├─ docs/                     功能需求、NFR 实测、AI 评估与测试证据（docs/test-evidence/）
+├─ CHANGELOG.md              版本历史记录（v2.0–v2.1）
+├─ docs/                     功能需求、NFR 实测、AI 评估与测试证据（docs/test-evidence/）；SewageTrace-History.md 为早期主题归档
 ├─ scripts/                  AI 评估样本抓取与规范化、NFR/AI 证据收集脚本
 ├─ UM-RainPath/              Android 工程（Kotlin + Jetpack Compose Material 3，保留原目录名与包名 com.umrainpath.app）
 │  ├─ README.md              工程构建细节、云端接口硬约束与排错指南
@@ -228,7 +206,7 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 │  ├─ app/src/main/assets/   UM 校园设施、P0–P4 评分规则与清障流程 JSON 配置
 │  └─ app/src/main/res/      英 / 中双语资源（各 729 条，严格 1:1 对齐）
 ├─ gateway/                  零依赖 Node.js DeepSeek 反代网关及自测脚本
-└─ screenshots/              历史与当前版本流程截图（v2.1 实机截图为 `v21_*`）
+└─ screenshots/              当前版本 v2.1 实机流程截图（`v21_*`）
 ```
 
 ---

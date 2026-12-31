@@ -899,7 +899,7 @@ class AppViewModel : ViewModel() {
         }
     }
 
-    /** 示例照片里合成的水质实测值文案（演示用，非真实检测） */
+    /** 示例照片里合成的演示采样值文案（演示用，非真实检测） */
     fun sampleText(key: String): String {
         val prefix = when (key) {
             "ph" -> "pH"

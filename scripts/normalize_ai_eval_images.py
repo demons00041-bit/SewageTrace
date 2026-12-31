@@ -3,7 +3,7 @@ import json
 import os
 from PIL import Image
 
-BASE = r"d:\Project for Everything\Mobile phone Application\wastewater treatment system\UM-RainPath-repo"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(BASE, "UM-RainPath", "app", "src", "androidTest", "assets", "eval")
 
 man = json.load(open(os.path.join(D, "manifest.json"), encoding="utf-8"))
