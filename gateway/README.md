@@ -1,88 +1,88 @@
-# 云端识别反代网关
+# Cloud Recognition Reverse-Proxy Gateway
 
-把 DeepSeek 密钥关进服务端，让 APK 里**不含任何第三方密钥**。
+Keeps the DeepSeek key on the server so that the APK **contains no third-party keys at all**.
 
 ```
-手机 App ──X-ST-Token: st:xxxx──▶ 本网关 ──Authorization: Bearer <真 key>──▶ api.deepseek.com
-                                      │
-                                      └─ 白名单模型 / 限流 / 日配额 / 令牌吊销
+Mobile app ──X-ST-Token: st:xxxx──▶ This gateway ──Authorization: Bearer <real key>──▶ api.deepseek.com
+                                        │
+                                        └─ Model whitelist / rate limiting / daily quota / token revocation
 ```
 
-## 为什么这么做
+## Why do it this way
 
-直连方案里，`sk-...` 一旦进了 APK 或用户手机，就等于交出去了：
+With a direct connection, once `sk-...` is inside the APK or on a user's phone, it has effectively been given away:
 
-| 泄露渠道 | 直连 | 走网关 |
+| Leak channel | Direct connection | Through the gateway |
 |---|---|---|
-| 反编译 APK | 如果硬编码 → **key 直接暴露** | 只有网关 URL |
-| root / 备份导出 SharedPreferences | 能拿到明文 key | 只能拿到设备令牌 |
-| 用户截图/贴日志 | 可能带出 key | 只能带出 `st:` 令牌 |
-| 令牌被滥用 | 无法限制 | 配额 + 速率 + 一键吊销 |
-| 换 key | 要发版 | 改 `.env` 重启 |
+| Decompiling the APK | If hard-coded → **key exposed directly** | Only the gateway URL |
+| Exporting SharedPreferences via root / backup | Plaintext key obtainable | Only the device token obtainable |
+| User shares a screenshot/log | May reveal the key | Can only reveal the `st:` token |
+| Token abuse | Cannot be limited | Quota + rate limit + one-step revocation |
+| Changing the key | Requires an app release | Edit `.env` and restart |
 
-关键点：**令牌不是密钥**。攻击者拿到 `st:xxxx` 只能刷这个令牌的配额（默认 50 次/天、6 次/分钟），
-拿不到 DeepSeek 密钥，也无法换成别的模型。
+Key point: **a token is not a key**. An attacker who obtains `st:xxxx` can only use up that token's quota (50 calls/day and 6 calls/minute by default);
+they cannot obtain the DeepSeek key or switch to another model.
 
-## 部署
+## Deployment
 
 ```bash
 cd gateway
 cp .env.example .env
-# 填 DEEPSEEK_API_KEY 和 ISSUE_SECRET
+# Fill in DEEPSEEK_API_KEY and ISSUE_SECRET
 node server.js
 ```
 
-只依赖 Node 18+ 内置模块，**不需要 npm install**（少装包就少一份供应链风险）。
+It relies only on built-in modules of Node 18+, so **no npm install is needed** (fewer packages mean less supply-chain risk).
 
-### 生成令牌
+### Issue a token
 
 ```bash
 curl -X POST http://localhost:8787/v1/admin/issue \
-  -H "X-Issue-Secret: <你的 ISSUE_SECRET>"
+  -H "X-Issue-Secret: <your ISSUE_SECRET>"
 # {"token":"st:9f2a...e1"}
 ```
 
-这个令牌只显示一次，库里存的是 `sha256(token)`，磁盘上看不到明文。
-把 `st:9f2a...e1` 连同网关地址填进 App 的「云端识别凭据」页即可。
+The token is shown only once. The store keeps `sha256(token)`, so the plaintext never appears on disk.
+Enter `st:9f2a...e1` together with the gateway address on the app's "Cloud AI credential" page.
 
-### 吊销 / 换令牌
+### Revoke / replace a token
 
 ```bash
-curl -X POST "http://localhost:8787/v1/admin/revoke?id=<令牌 id>" \
-  -H "X-Issue-Secret: <你的 ISSUE_SECRET>"
+curl -X POST "http://localhost:8787/v1/admin/revoke?id=<token id>" \
+  -H "X-Issue-Secret: <your ISSUE_SECRET>"
 ```
 
-App 里点「生成新的设备令牌」会本地造一个新 `st:` 令牌；旧令牌需要在网关上吊销
-（本地生成是为了零配置能跑通，正式环境应改成「先找网关签发、再存本地」）。
+Tapping "Generate a new device token" in the app creates a new `st:` token locally; the old token must be revoked on the gateway
+(local generation exists so the app can run with zero configuration; a production setup should instead "request a token from the gateway first, then store it locally").
 
-### 看用量
+### View usage
 
 ```bash
-curl -H "X-Issue-Secret: <你的 ISSUE_SECRET>" http://localhost:8787/v1/admin/stats
+curl -H "X-Issue-Secret: <your ISSUE_SECRET>" http://localhost:8787/v1/admin/stats
 # {"tokens":3,"active":2,"todayCalls":17}
 ```
 
-## 端点
+## Endpoints
 
-| 方法 | 路径 | 鉴权 | 说明 |
+| Method | Path | Authentication | Description |
 |---|---|---|---|
-| `POST` | `/v1/ai/analyze` | `X-ST-Token` | 识别，请求体同 DeepSeek `/chat/completions` |
-| `GET` | `/v1/ai/health` | `X-ST-Token` | 健康检查 + 剩余配额，不消耗 token |
-| `POST` | `/v1/admin/issue` | `X-Issue-Secret` | 签发令牌 |
-| `POST` | `/v1/admin/revoke?id=` | `X-Issue-Secret` | 吊销令牌 |
-| `GET` | `/v1/admin/stats` | `X-Issue-Secret` | 用量统计 |
+| `POST` | `/v1/ai/analyze` | `X-ST-Token` | Recognition; request body is the same as DeepSeek `/chat/completions` |
+| `GET` | `/v1/ai/health` | `X-ST-Token` | Health check + remaining quota; consumes no tokens |
+| `POST` | `/v1/admin/issue` | `X-Issue-Secret` | Issue a token |
+| `POST` | `/v1/admin/revoke?id=` | `X-Issue-Secret` | Revoke a token |
+| `GET` | `/v1/admin/stats` | `X-Issue-Secret` | Usage statistics |
 
-## 自测
+## Self-test
 
 ```bash
 node test/forward.test.js
 ```
 
-不需要真实 API key：脚本会拉起一个假上游（`test/fake-upstream.js`），
-把网关的 `UPSTREAM_OVERRIDE` 指向它，然后断言 12 项行为。
-全部通过时最后一行输出 `ALL PASS`，退出码 0。
+No real API key is needed: the script starts a fake upstream (`test/fake-upstream.js`),
+points the gateway's `UPSTREAM_OVERRIDE` at it, and then asserts 12 behaviours.
+When everything passes, the last output line is `ALL PASS` and the exit code is 0.
 
-实测输出（本机 Node v24.20.0）：
+Actual output (local machine, Node v24.20.0):
 
 ```
 PASS  issue returns 201
@@ -100,37 +100,37 @@ PASS  stats counts the token
 ALL PASS
 ```
 
-其中最关键的两条：客户端传 `model: "deepseek-v4-pro"` 被改写成 `deepseek-flash`；
-客户端塞的 `Authorization` 头被丢弃，上游只看到网关自己的密钥。
+The two most important checks: `model: "deepseek-v4-pro"` sent by the client is rewritten to `deepseek-flash`;
+and the `Authorization` header inserted by the client is dropped, so the upstream sees only the gateway's own key.
 
 
-## 网关做了什么保护
+## Protections provided by the gateway
 
-1. **模型白名单**：客户端传 `model` 不在 `ALLOWED_MODELS` 里就被强制改成第一个，
-   防止有人拿你的 key 去跑贵模型。
-2. **字段白名单**：只转发 `model / messages / temperature / max_tokens / response_format`，
-   `stream` 强制 `false`，客户端塞的任何额外字段一律丢弃。
-3. **丢弃客户端 Authorization**：上游请求头由网关自己重建，防止被当成跳板。
-4. **限流**：每分钟 + 每天双闸，超限返回 `429` 带具体原因。
-5. **请求体上限**：默认 8 MB，超过直接 `413`，防止有人拿它传大文件。
-6. **CORS 拒绝浏览器**：只放行 `Origin: null`，正常浏览器页面无法直接调用。
-7. **令牌只存哈希**：`data/tokens.json` 泄露也无法直接伪造请求。
+1. **Model whitelist**: If the `model` sent by the client is not in `ALLOWED_MODELS`, it is forced to the first entry,
+   which prevents anyone from using your key to run expensive models.
+2. **Field whitelist**: Only `model / messages / temperature / max_tokens / response_format` are forwarded;
+   `stream` is forced to `false`, and any extra field from the client is dropped.
+3. **Client Authorization dropped**: The gateway rebuilds the upstream request headers itself so it cannot be used as a relay.
+4. **Rate limiting**: Two limits, per minute and per day; exceeding either returns `429` with the specific reason.
+5. **Request body limit**: 8 MB by default; anything larger gets `413` immediately, which prevents the gateway from being used to transfer large files.
+6. **CORS rejects browsers**: Only `Origin: null` is allowed, so normal browser pages cannot call it directly.
+7. **Only token hashes are stored**: Even if `data/tokens.json` leaks, it cannot be used directly to forge requests.
 
-## 还需要自己补的（生产环境）
+## What you still need to add (production)
 
-- **HTTPS**：本网关是裸 HTTP。前面必须挂 Nginx / Caddy / 云负载均衡做 TLS，
-  Android 9+ 默认禁止明文 HTTP，只有调试才放宽。
-- **反向代理限流**：nginx 层再加一层按 IP 的限流，挡掉扫描。
-- **IP 白名单 / 国内出网**：DeepSeek 需要稳定出网，建议部署在香港或国内云。
-- **日志脱敏**：本网关只打状态码和错误消息，不打请求体（里面有照片 base64）。
-- **令牌与管理端分离**：正式环境把 `/v1/admin/*` 绑到内网或换成独立的运维端口。
+- **HTTPS**: This gateway is plain HTTP. Nginx / Caddy / a cloud load balancer must be placed in front for TLS.
+  Android 9+ blocks cleartext HTTP by default; relax this only for debugging.
+- **Reverse-proxy rate limiting**: Add another per-IP limit at the nginx layer to block scanning.
+- **IP whitelist / outbound access from mainland China**: DeepSeek needs stable outbound access; deploying in Hong Kong or on a mainland China cloud is recommended.
+- **Log redaction**: This gateway logs only status codes and error messages, never the request body (which contains the photo in base64).
+- **Separate tokens from administration**: In production, bind `/v1/admin/*` to the internal network or move it to a separate operations port.
 
-## App 侧对应
+## Matching settings in the app
 
-| App 设置 | 值 |
+| App setting | Value |
 |---|---|
-| 设备令牌 | `st:` 开头的字符串 |
-| 网关地址 | `https://你的域名`（可带子路径，自动去尾斜杠） |
-| 模型 | `deepseek-flash`（必须在服务端白名单内） |
+| Device token | A string starting with `st:` |
+| Gateway address | `https://your-domain` (a sub-path is allowed; trailing slashes are removed automatically) |
+| Model | `deepseek-flash` (must be in the server-side whitelist) |
 
-App 的判断逻辑很简单：令牌以 `st:` 开头就走网关，否则视为直连原厂 key（并在 UI 上红字警告）。
+The app's logic is simple: if the token starts with `st:`, it goes through the gateway; otherwise it is treated as a direct vendor key (with a red warning in the UI).

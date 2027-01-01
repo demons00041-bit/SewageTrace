@@ -149,11 +149,11 @@ This implements FR2.1 and NFR-1: Auto/Local/Cloud selection, gateway-token path,
 `ai/CloudClassifier.kt` (companion constants, lines 396–406):
 
 ```kotlin
-/** NFR-1 云端超时总预算 ≤20s（连接 8s + 读取 12s，且整体受同一截止时间约束） */
+/** NFR-1 total cloud timeout budget ≤20s (connect 8s + read 12s, all bound by one deadline) */
 const val CONNECT_TIMEOUT_SECONDS = 8
 const val DEFAULT_READ_TIMEOUT_SECONDS = 12
 const val TOTAL_BUDGET_SECONDS = 20
-// 留 500 ms 余量给看门狗断连、异常传播与线程调度
+// Keep a 500 ms margin for watchdog disconnect, exception propagation and thread scheduling
 private const val SAFETY_MARGIN_MS = 500L
 const val TOTAL_BUDGET_MS = TOTAL_BUDGET_SECONDS * 1000L - SAFETY_MARGIN_MS
 ```
@@ -165,13 +165,13 @@ const val TOTAL_BUDGET_MS = TOTAL_BUDGET_SECONDS * 1000L - SAFETY_MARGIN_MS
 `data/CoarseLocation.kt` (lines 27–38):
 
 ```kotlin
-/** 把坐标吸附到约 [precision] 米网格的中心点（floor 到格再取格中心，始终返回格中心） */
+/** Snaps coordinates to the centre of a grid of about [precision] metres (floor to the cell, then take its centre; always returns a cell centre) */
 fun round(lat: Double, lng: Double, precision: Int): Pair<Double, Double> {
     val p = normalizePrecision(precision)
     if (p <= 0) return lat to lng
     val latStep = p / METERS_PER_DEGREE
     val rLat = (kotlin.math.floor(lat / latStep) + 0.5) * latStep
-    // 经度步长用「已取整后的纬度」算，保证 round(round(x)) == round(x)（幂等）
+    // Longitude step uses the already rounded latitude, so round(round(x)) == round(x) (idempotent)
     val lngStep = p / (METERS_PER_DEGREE * cos(Math.toRadians(rLat)).coerceAtLeast(0.1))
     val rLng = (kotlin.math.floor(lng / lngStep) + 0.5) * lngStep
     return rLat to rLng
@@ -235,7 +235,7 @@ Command: `./gradlew :app:testDebugUnitTest` (from the inner `UM-RainPath/` proje
 
 ### 5.3 User testing with UM students (archived report)
 
-Source: [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) (archived in this repository under `docs/test-evidence/user-testing/`). It reports a structured test with **9 non-team UM students** (UG/PG, local and international, residential-college and faculty scenarios) on `v2.1-demo` (versionCode 5), each following sign-in, forecast/route, photo report, map/ticket, community and settings flows.
+Source: [UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx) (English translation; the Chinese original is archived in the same folder, `docs/test-evidence/user-testing/`). It reports a structured test with **9 non-team UM students** (UG/PG, local and international, residential-college and faculty scenarios) on `v2.1-demo` (versionCode 5), each following sign-in, forecast/route, photo report, map/ticket, community and settings flows.
 
 | Item | Reported result |
 | --- | --- |
@@ -386,7 +386,7 @@ adb pull /sdcard/Android/data/com.umrainpath.app/files/eval/ai_perf_log.csv docs
 | Supplemental UI / offline / accessibility session (31 Dec 2026) | [v21-supplemental/README.md](test-evidence/v21-supplemental/README.md) · [UI record](test-evidence/v21-supplemental/ui/UI-Test-Record.md) · [Offline record](test-evidence/v21-supplemental/offline/Offline-Test-Record.md) · [Accessibility record](test-evidence/v21-supplemental/accessibility/Accessibility-Test-Record.md) |
 | Eval image credits/manifest | `UM-RainPath/app/src/androidTest/assets/eval/CREDITS.md`, `manifest.json` |
 | Current UI screenshots (8) | `screenshots/v21_*.png` |
-| 9-user feedback report (archived) | [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) |
+| 9-user feedback report (archived) | [UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx) |
 | Stakeholder interview videos | In production — currently being recorded and will be uploaded later; cite per [References.md](References.md) §4 once available |
 | Architecture and design | [Design-Document.md](Design-Document.md) |
 | References | [References.md](References.md) |
@@ -399,7 +399,7 @@ adb pull /sdcard/Android/data/com.umrainpath.app/files/eval/ai_perf_log.csv docs
 2. NFR measurements are from one isolated emulator, with 10 runs per series; they do not prove performance on all physical devices or live campus networks.
 3. First-ever offline cold launch without previously cached map tiles was not verified; offline checks followed an online map load.
 4. Consent for password login and registration was verified in the UI on 31 December 2026 (blocked without consent, succeeded with consent); Google and demo paths were verified earlier. See the [supplemental UI record](test-evidence/v21-supplemental/ui/UI-Test-Record.md).
-5. User-testing figures come from the archived team report ([UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx)); the team confirmed the testing is real and participant consent has been obtained. Attach the original report as an appendix when quoting it in the assessed report.
+5. User-testing figures come from the archived team report ([UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx)); the team confirmed the testing is real and participant consent has been obtained. Attach the original report as an appendix when quoting it in the assessed report.
 6. Release v2.1 APK and a later `master` debug build may differ by commit; state which APK/commit the demo video uses.
 7. Stakeholder interviews are in progress as recorded videos and will be uploaded later; until the recordings are available, this document makes no claims about stakeholder interview findings.
 8. Accessibility is **not fully compliant**: the 31 December 2026 run found an unreadable default-light-theme AuthScreen input (1.08:1 contrast), WCAG-AA-failing amber/green status colours on light surfaces, unlabeled icon-only actions, missing selected-state semantics on planner/filter chips, and a clipped Home weather sub-line at font scale 1.5. See [Accessibility-Test-Record.md](test-evidence/v21-supplemental/accessibility/Accessibility-Test-Record.md).

@@ -1,175 +1,175 @@
-# SewageTrace 历史记录（已归档）
+# SewageTrace History (Archived)
 
-> 状态：**历史档案**，非当前应用文档。当前产品为 **UM RainPath（马大雨行）**。
+> Status: **historical archive**, not documentation for the current app. The current product is **UM RainPath (马大雨行)**.
 
-## 概况
+## Overview
 
-- **产品名**：SewageTrace（早期阶段沿用工程目录名 UM-RainPath）
-- **阶段**：WIA2007 课程项目早期原型，v1.0.0 – v1.2.0（2026-10-17 至 2026-12-23）
-- **主题**：SDG 6（Clean Water and Sanitation）校园水体污染识别与治理追踪 —— 拍下照片 → AI 判定污染等级（R0–R4）→ 自动生成工单 → 跟踪治理进度。
-- **团队与课程**：Universiti Malaya · WIA2007 Mobile Application Development Group Project。
-- **演进**：经校园调研与需求复盘，团队自 2026-12-26 的 v2.0.0 起将主题全面重构为 **SDG 13 Target 13.3 · UM RainPath 雨季校园道路通行预测与互助应用**。
+- **Product name**: SewageTrace (the project directory name UM-RainPath was used in the early stage)
+- **Stage**: Early prototype of the WIA2007 course project, v1.0.0 – v1.2.0 (2026-10-17 to 2026-12-23)
+- **Theme**: SDG 6 (Clean Water and Sanitation), campus water-pollution recognition and treatment tracking — take a photo → AI determines the pollution level (R0–R4) → a ticket is generated automatically → treatment progress is tracked.
+- **Team and course**: Universiti Malaya · WIA2007 Mobile Application Development Group Project.
+- **Evolution**: After campus research and a requirements review, the team fully refactored the theme from v2.0.0 on 2026-12-26 into **SDG 13 Target 13.3 · UM RainPath, a rainy-season campus path passability forecast and mutual-aid app**.
 
-## 保留与清理说明
+## What was kept and what was removed
 
-- 本文件是当前仓库中**唯一**保留的 SewageTrace 记录。
-- SewageTrace 时期的流程截图、水质排放标准资产（`standards.json`）、旧版开发交接 README 与 v1.x 变更日志已从当前仓库工作树移除；三个旧版发布包（`SewageTrace-demo.apk` / `SewageTrace-source.zip`）及其 Release 已从 GitHub Releases 删除。
-- 旧代码与旧截图仍可在 Git 提交历史中查阅；本记录不随当前版本功能更新。
-- 归档日志中提到的 `screenshots/` 文件（`p01_*`–`p03_*`、`r01_*`–`r30_*`、`v12_*`、`v13_*`）均已从当前仓库移除，仅存在于 Git 历史。
+- This file is the **only** SewageTrace record kept in the current repository.
+- Flow screenshots from the SewageTrace period, the water-quality discharge standards asset (`standards.json`), the old developer handover README and the v1.x changelog have been removed from the current working tree. The three old release packages (`SewageTrace-demo.apk` / `SewageTrace-source.zip`) and their Releases have been deleted from GitHub Releases.
+- The old code and screenshots can still be found in the Git commit history; this record is not updated with features of the current version.
+- The `screenshots/` files mentioned in the archived log (`p01_*`–`p03_*`, `r01_*`–`r30_*`, `v12_*`, `v13_*`) have all been removed from the current repository and exist only in the Git history.
 
-- 当前代码中部分内部标识符（如 `R0–R4` 兼容映射、`Booking`、`AgencyType`、`EvidenceDim.EUTROPHICATION` 等）为兼容既有数据库/接口而保留原名，其用户可见内容均已映射为 UM RainPath 的雨季路况功能，不属于 SewageTrace 资产。
+- Some internal identifiers in the current code (such as the `R0–R4` compatibility mapping, `Booking`, `AgencyType` and `EvidenceDim.EUTROPHICATION`) keep their original names for compatibility with the existing database/interfaces. Everything users see from them has been mapped to UM RainPath's rainy-season path features, and they are not SewageTrace assets.
 
-## 原更新日志（v1.2.0 – v1.0.0，归档）
+## Original changelog (v1.2.0 – v1.0.0, archived)
 
-## v1.2.0 — 2026-12-23（versionName `1.2-demo`，versionCode 3）
+## v1.2.0 — 2026-12-23 (versionName `1.2-demo`, versionCode 3)
 
-这一版把「拍照识别」做深、把地图换成真实矢量地图、把场景落到 UM 校园，
-并把数据从内存搬进 Room 数据库。合并了 PR #1–#5（含 bug 修复、UM 师生账号、
-真实 Google 登录）。
+This version deepens photo recognition, replaces the map with a real vector map, moves the scenarios to the UM campus,
+and moves data from memory into a Room database. It merges PR #1–#5 (including bug fixes, UM student and staff accounts, and
+real Google sign-in).
 
-### 1. 拍照识别：场景描述 + 五档人工等级（PR #1，`8a745ce`）
+### 1. Photo recognition: scene description + five manual levels (PR #1, `8a745ce`)
 
-- 识别页新增**场景描述**输入框：可选，最多 500 字，实时计数，带清空按钮。
-  切换图片时保留已填内容，「重拍」时清空。
-- 新增**五档人工污水等级**选择器（R0 无 → R4 重度，绿→红）：
-  必选、不预选、只显示「AI 建议」；编号 + 文字 + 勾选图标 + 加粗边框，
-  不只靠颜色区分。
-- **上报路由改为 `max(人工, AI)`**：人工只能把情况往严重里改，不能把严重的事说轻，
-  避免低估导致漏报。未选等级时提交按钮禁用并提示。
-- 数据模型：`Report` 新增 `manualLevel`、`levelSource`；此前声明但未使用的
-  `aiLevel`、`aiIndex`、`userAdjusted` 开始写入；新增派生属性
-  `displayLevel`（展示用，人工优先）、`effectiveLevel`（路由用）、
-  `levelMismatch`（人工 ≠ AI，详情页高亮）。`SeverityLevel` 新增 `rank`。
-- 详情页并列显示「人工等级」与「AI 等级」，不一致时出现橙色提示卡。
-- **修复**：英文等级名有两套文案且错位一档（同一 R4 结果卡写 Heavy、AI 建议写 Severe），
-  已统一。英文徽标由 `R4 Heavy` 变为 `R4 Severe`，中文不受影响。
+- Added a **scene description** field to the recognition page: optional, up to 500 characters, live count, with a clear button.
+  Text is kept when switching images and cleared on "Retake".
+- Added a **five-level manual sewage level** selector (R0 none → R4 severe, green → red):
+  mandatory, not preselected, showing only an "AI suggestion"; code + text + tick icon + bold border,
+  so levels are not distinguished by colour alone.
+- **Report routing changed to `max(manual, AI)`**: the manual level can only make a case more severe, never play down a serious one,
+  which avoids missed reports caused by underestimation. The submit button is disabled with a prompt until a level is chosen.
+- Data model: added `manualLevel` and `levelSource` to `Report`; `aiLevel`, `aiIndex` and `userAdjusted`,
+  previously declared but unused, are now written; added the derived properties
+  `displayLevel` (for display, manual first), `effectiveLevel` (for routing) and
+  `levelMismatch` (manual ≠ AI, highlighted on the detail page). Added `rank` to `SeverityLevel`.
+- The detail page shows "Manual level" and "AI level" side by side, with an orange notice card when they differ.
+- **Fix**: English level names existed in two sets that were one level out of step (for the same R4 result, the card said Heavy while the AI suggestion said Severe);
+  they are now unified. The English badge changed from `R4 Heavy` to `R4 Severe`; Chinese was not affected.
 
-### 2. 地图：Canvas 手绘 → MapLibre + OpenFreeMap 真实矢量地图（PR #2，`dbf491a`）
+### 2. Map: hand-drawn Canvas → real vector map with MapLibre + OpenFreeMap (PR #2, `dbf491a`)
 
-- 底图换成 **MapLibre Native + OpenFreeMap** 矢量瓦片：开源、免 Key、免费用，
-  支持 3D 倾斜视角与 2D 切换。依赖 `org.maplibre.gl:android-sdk-opengl:13.7.1`。
-- 控件：全览、我的位置、放大/缩小、2D/3D 切换；缩放范围硬限制 3–19。
-- 布局：整屏地图 + 顶部筛选胶囊 + 可拖动底部面板；点标记镜头飞入并弹详情卡。
-- 署名可点击，打开 OSM 版权页。
-- **离线降级**：底图加载失败时显示提示与重试按钮，下方列表照常可用。
+- The basemap now uses **MapLibre Native + OpenFreeMap** vector tiles: open source, no key, no cost,
+  with a tilted 3D view and 2D switching. Dependency: `org.maplibre.gl:android-sdk-opengl:13.7.1`.
+- Controls: overview, my location, zoom in/out, 2D/3D switch; the zoom range is hard-limited to 3–19.
+- Layout: full-screen map + filter chips at the top + draggable bottom panel; tapping a marker flies the camera to it and opens a detail card.
+- The attribution is tappable and opens the OSM copyright page.
+- **Offline degradation**: if the basemap fails to load, a message and a retry button are shown, and the list below remains usable.
 
-### 3. UM 校园两层受理（PR #2，`6f5b924`）
+### 3. Two-tier handling on the UM campus (PR #2, `6f5b924`)
 
-- 新增 `data/Campus.kt`，校园范围与分流规则只在这一处定义。
-- 上报位置在 UM 校园 1.4 km 内时，先交最近的校内部门
-  （JPPHB / UM Sustainability Centre / 宿舍管理处）；满足以下任一条件移交外部机构：
-  ① 人工或 AI 判为 **R4**（建单即抄送）；② 校内 300 m、72 h 内 ≥3 位不同用户印证。
-  移交后校内部门仍是主办方，外部机构只作协办，工单详情单独显示「外部协办」。
-- 新增 4 个校内机构（3 个职能部门 + Faculty of Science 教学实验室，可预约送检），
-  原有 6 个外部机构全部保留。
-- 演示场景带坐标：Tasik Varsiti、宿舍排水渠、Sungai Pantai 在校内；
-  Klang River 工业段、Sungai Kerayong 在校外。
-- 预置上报 7 条（校内 4 / 校外 3），其中 2 条在 72 h 内的 Tasik Varsiti：
-  用「绿藻与泡沫」场景再报一次，可现场演示「3 人印证 → 提级 → 移交外部机构」。
-- 地图首次打开框住校园（粉色虚线），筛选新增「校内」。
-- **修复**：打开被提级工单的处理记录会闪退（文案格式用 `%1$d` 但传入的是字符串）。
+- Added `data/Campus.kt`; the campus boundary and routing rules are defined only here.
+- When a report is within 1.4 km of the UM campus, it goes first to the nearest campus unit
+  (JPPHB / UM Sustainability Centre / Residential College Management Office). It is referred to an external agency if either condition is met:
+  ① graded **R4** manually or by AI (copied as soon as the ticket is created); ② corroborated by ≥3 different users within 300 m and 72 h on campus.
+  After referral the campus unit remains the lead and the external agency only assists; the ticket detail shows "External support" separately.
+- Added 4 campus units (3 functional departments + the Faculty of Science teaching laboratory, where sample testing can be booked);
+  all 6 original external agencies are kept.
+- Demo scenes carry coordinates: Tasik Varsiti, the residential college drain and Sungai Pantai are on campus;
+  the Klang River industrial section and Sungai Kerayong are off campus.
+- 7 preloaded reports (4 on campus / 3 off campus), 2 of them at Tasik Varsiti within 72 h:
+  reporting once more with the "Algae and foam" scene demonstrates "3-person corroboration → escalation → referral to an external agency" live.
+- The map frames the campus on first open (pink dashed line), and an "On campus" filter was added.
+- **Fix**: opening the processing log of an escalated ticket crashed the app (the string format used `%1$d` but received a string).
 
-### 4. Room 持久化 + 地图标记增删改查（PR #2，`01f8acf`）
+### 4. Room persistence + create/read/update/delete for map markers (PR #2, `01f8acf`)
 
-- **持久化**：Room（SQLite）5 张表 `users` / `reports` / `tickets` / `ticket_logs` /
-  `bookings`，机构是静态配置不落库。杀进程再打开数据仍在。
-  表结构与设计取舍写在 `data/db/AppDatabase.kt` 顶部注释。
-- 调用方零改动：`DemoRepo` 的列表换成 `PersistentList`，写操作 250 ms 内合并成一次
-  后台事务，App 退到后台时立即写一次。
-- 日志文案存的是**资源名**而不是 `R.string` 整数 id，避免重新编译后旧日志显示错句。
-- 个人页新增「重置演示数据」。录视频前建议点一下，否则依赖时间的演示会失效。
-- **地图标记（方案 B：标记 = 自己的上报点位）**：
+- **Persistence**: 5 Room (SQLite) tables, `users` / `reports` / `tickets` / `ticket_logs` /
+  `bookings`; agencies are static configuration and are not stored in the database. Data remains after the process is killed and the app is reopened.
+  The table structure and design trade-offs are described in the comment at the top of `data/db/AppDatabase.kt`.
+- No changes for callers: the lists in `DemoRepo` were replaced with `PersistentList`; writes within 250 ms are merged into one
+  background transaction, and data is written immediately when the app goes to the background.
+- Log text is stored as a **resource name** rather than an `R.string` integer ID, so old logs do not show the wrong sentence after recompilation.
+- Added "Reset demo data" to the profile page. Tapping it before recording a video is recommended; otherwise time-dependent demos will stop working.
+- **Map markers (option B: marker = your own report point)**:
 
-  | 操作 | 怎么用 | 规则 |
+  | Action | How to use | Rules |
   |---|---|---|
-  | 新增 | 长按地图 → 填名称、人工等级、描述 | 生成无照片草稿（`engine = manual`），不建工单、不计日限、不参与查重与多人印证 |
-  | 编辑 | 点自己的点位 → 编辑 | 名称、人工等级、描述可改；拍照记录路由仍取 `max(人工, AI)` |
-  | 移动 | 点自己的点位 → 移动 → 拖地图对准准星 → 确认 | 只能移动**未进工单**的点位 |
-  | 删除 | 点自己的点位 → 删除 → 确认 | 同上，已进工单的位置是证据 |
+  | Create | Long-press the map → enter name, manual level, description | Creates a photo-free draft (`engine = manual`); no ticket, not counted towards the daily limit, not included in duplicate checks or multi-user corroboration |
+  | Edit | Tap your own point → Edit | Name, manual level and description can be changed; routing for photo records still uses `max(manual, AI)` |
+  | Move | Tap your own point → Move → drag the map to align the crosshair → Confirm | Only points **not yet in a ticket** can be moved |
+  | Delete | Tap your own point → Delete → Confirm | Same as above; a location already in a ticket is evidence |
 
-- 按污染等级筛选标记（R4–R0）；记录详情页「在地图上查看」聚焦到 16 级。
-- 别人的草稿不显示；自己的点位描边更粗，草稿半透明。
-- **修复**：别人的草稿也会被计入多人印证，现在只统计真正上报过的记录。
-- 单元测试 19 项：`MarkerAndCampusTest`（10）与 `PersistenceMappingTest`（9）。
+- Filter markers by pollution level (R4–R0); "View on map" on the record detail page focuses at zoom level 16.
+- Other people's drafts are not shown; your own points have a thicker outline, and drafts are semi-transparent.
+- **Fix**: other people's drafts were also counted towards multi-user corroboration; only records actually reported are counted now.
+- 19 unit tests: `MarkerAndCampusTest` (10) and `PersistenceMappingTest` (9).
 
-### 5. 版本号（PR #3，`1d121ec`）
+### 5. Version number (PR #3, `1d121ec`)
 
-- `versionCode` 2 → 3，`versionName` `1.1-demo` → `1.2-demo`。
+- `versionCode` 2 → 3, `versionName` `1.1-demo` → `1.2-demo`.
 
-### 产物
+### Artifacts
 
-| 文件 | 大小 | SHA-256 |
+| File | Size | SHA-256 |
 |---|---|---|
-| `UM-RainPath-demo.apk` | 63,699,783 字节（60.7 MiB） | `173A68239B0B71257CFFC33B8FFCADE4E539E1E4EC8D59ECA84A5E7885DAB01E` |
+| `UM-RainPath-demo.apk` | 63,699,783 bytes (60.7 MiB) | `173A68239B0B71257CFFC33B8FFCADE4E539E1E4EC8D59ECA84A5E7885DAB01E` |
 
-- debug 构建，APK Signature Scheme v2，已 zipalign；minSdk 26，targetSdk 37。
-- **APK 从约 20 MB 涨到约 64 MB**：MapLibre 原生库 `libmaplibre.so` 按 4 个 ABI
-  （`arm64-v8a` / `armeabi-v7a` / `x86` / `x86_64`）各打一份，每份约 10 MB。
-  正式版可按 ABI 拆包（App Bundle）瘦身。
+- Debug build, APK Signature Scheme v2, zipaligned; minSdk 26, targetSdk 37.
+- **The APK grew from about 20 MB to about 64 MB**: the MapLibre native library `libmaplibre.so` is packaged once for each of 4 ABIs
+  (`arm64-v8a` / `armeabi-v7a` / `x86` / `x86_64`), at about 10 MB each.
+  A release version can be slimmed down by splitting per ABI (App Bundle).
 
-### 验证记录（2026-12-23）
+### Verification record (2026-12-23)
 
-| 项目 | 结果 |
+| Item | Result |
 |---|---|
-| `./gradlew :app:testDebugUnitTest` | 19 项全部通过（0 失败 0 错误） |
+| `./gradlew :app:testDebugUnitTest` | All 19 passed (0 failures, 0 errors) |
 | `./gradlew :app:assembleDebug` | BUILD SUCCESSFUL |
-| APK 安装到模拟器（API 37） | 成功，`versionName=1.2-demo`、`versionCode=3` |
-| 启动 | 进入登录页，`topResumedActivity` 为 `.ui.MainActivity` |
-| 地图 Tab | MapLibre 底图正常渲染，底部显示 `© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors` |
-| 长按新增标记 | 弹出「New marker」对话框，显示 `3.11360, 101.65538 · On campus`；未选等级时按钮提示「Choose a level to save」；选 R2 + 填名称后保存成功 |
-| 持久化 | `am force-stop` 后重新打开，标记仍在；Room 库 5 张业务表，`reports` 共 8 行，其中 `m-mxzs7ef4` / `Tasik Varsiti` / `R2` / `engine=manual` / `status=DRAFT` |
-| 拍照识别（场景描述 + 人工等级） | 场景「Moderate · algae and foam」→ 指数 72、R4 Severe、本机引擎 `rule-engine-1.1.0`；人工等级未选时无法提交；选 R2 后提交被拒「Already reported within 24 hours: Tasik Varsiti · north bank」（预置数据，属预期行为） |
-| 源码与 APK 一致性 | 512 个条目完全一致；5 个 assets JSON 仅 CRLF 换行差异，归一化后字节相同 |
+| APK installed on emulator (API 37) | Succeeded, `versionName=1.2-demo`, `versionCode=3` |
+| Launch | Opens the sign-in page; `topResumedActivity` is `.ui.MainActivity` |
+| Map tab | MapLibre basemap renders normally, with `© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors` at the bottom |
+| Long-press to add a marker | The "New marker" dialog opens, showing `3.11360, 101.65538 · On campus`; with no level chosen, the button says "Choose a level to save"; saving succeeds after choosing R2 and entering a name |
+| Persistence | After `am force-stop` and reopening, the marker is still there; the Room database has 5 business tables, with 8 rows in `reports`, including `m-mxzs7ef4` / `Tasik Varsiti` / `R2` / `engine=manual` / `status=DRAFT` |
+| Photo recognition (scene description + manual level) | Scene "Moderate · algae and foam" → index 72, R4 Severe, on-device engine `rule-engine-1.1.0`; cannot submit without a manual level; submitting after choosing R2 is rejected with "Already reported within 24 hours: Tasik Varsiti · north bank" (preloaded data, expected behaviour) |
+| Source and APK consistency | 512 entries fully identical; 5 assets JSON files differ only in CRLF line endings and are byte-identical after normalisation |
 
-### 6. 缺陷修复与功能补全（PR #4，`32a557f` 等 6 个提交）
+### 6. Bug fixes and feature completion (PR #4, 6 commits including `32a557f`)
 
-- **云证据崩溃**：`noteResId = 0` 时展示崩溃，已改为 `null` 并新增 `resolveEvidenceNote`，兼容资源 ID、键名与云端自由文本。
-- **预约**：重复时段状态未重置已修；「改期」真正可用（`ReportFlow.rescheduleBooking` + `startReschedule`）。
-- **工单**：视觉复核按工单隔离（`resolveResults` Map，不再串台）并改为真实拍照复核（`CameraCapture` + 权限申请）。
-- **等级展示**：记录列表、统计与排行榜统一用 `displayLevel` / `effectiveLevel`；统计与排名排除草稿。
-- **反馈卡片**：排行页的 4 个反馈动作可点击并弹出对话框，可填写说明。
-- **账号**：支持 `@siswa.um.edu.my` 与 `@um.edu.my`；新增校邮箱 + 密码登录（本地 SHA-256）；Google 选择框动态列出已注册校邮箱；Room v2 增 `passwordHash` 列。
-- **AI**：仅云端模式严格报错不回退（`CloudException`）；`no_gateway` 提示本地化。
-- **定位**：新增可选真实 GPS（`LocationHelper` + 设置开关），默认关闭。
-- **其他**：`agencies.json` 与 `DemoRepo` 对齐并同步版本号；新增 `BugFixesTest`（9 项），共 28 项单测。
+- **Cloud evidence crash**: the display crashed when `noteResId = 0`; it now uses `null`, and the new `resolveEvidenceNote` handles resource IDs, key names and free text from the cloud.
+- **Booking**: fixed the state not being reset for duplicate time slots; "Reschedule" now actually works (`ReportFlow.rescheduleBooking` + `startReschedule`).
+- **Tickets**: visual re-checks are isolated per ticket (`resolveResults` Map, no more cross-talk) and now use real photo re-checks (`CameraCapture` + permission request).
+- **Level display**: the record list, statistics and leaderboard consistently use `displayLevel` / `effectiveLevel`; statistics and rankings exclude drafts.
+- **Feedback cards**: the 4 feedback actions on the ranking page are tappable and open a dialog where notes can be entered.
+- **Accounts**: supports `@siswa.um.edu.my` and `@um.edu.my`; added UM email + password sign-in (local SHA-256); the Google selector dynamically lists registered UM email addresses; added a `passwordHash` column in Room v2.
+- **AI**: cloud-only mode strictly reports errors without falling back (`CloudException`); the `no_gateway` message is localised.
+- **Location**: added optional real GPS (`LocationHelper` + settings switch), off by default.
+- **Other**: aligned `agencies.json` with `DemoRepo` and synchronised version numbers; added `BugFixesTest` (9 tests), for 28 unit tests in total.
 
-### 7. 真实 Google 登录（PR #5，`a08bef2`）
+### 7. Real Google sign-in (PR #5, `a08bef2`)
 
-- 引入 Android **Credential Manager + Google ID**（`credentials:1.5.0`、`credentials-play-services-auth:1.5.0`、`googleid:1.1.1`）。
-- `GoogleAuthHelper.kt`：从 `local.properties` 读 `GOOGLE_WEB_CLIENT_ID`（经 `resValue` 注入），
-  未配置自动降级演示账号选择框；登录前必须勾选同意条款；登出时清 Google 会话。
-- 返回邮箱经 UM 域校验（学生 `@siswa.um.edu.my` / 教职工 `@um.edu.my`）。
-- 新增 1 项单元测试，共 **29 项**。
+- Introduced Android **Credential Manager + Google ID** (`credentials:1.5.0`, `credentials-play-services-auth:1.5.0`, `googleid:1.1.1`).
+- `GoogleAuthHelper.kt`: reads `GOOGLE_WEB_CLIENT_ID` from `local.properties` (injected through `resValue`);
+  automatically degrades to the demo account selector if it is not configured; the terms must be ticked before sign-in; signing out clears the Google session.
+- The returned email goes through a UM domain check (students `@siswa.um.edu.my` / staff `@um.edu.my`).
+- Added 1 unit test, for **29** in total.
 
-### 已知限制（来自各 PR）
+### Known limitations (from the individual PRs)
 
-1. 移动标记用「准星定位」（拖地图对准屏幕中心），不是直接拖拽点位，与需求文档的「拖拽」有出入。
-2. 校内部门名称参照 UM 实际设置，**坐标和电话是占位值**，录视频前建议换成真实点位。
-3. 数据库表结构一变就直接重建（演示版做法），正式版要写数据迁移。
-4. 演示照片仍是 `DemoPhotoFactory` 程序生成的占位图，建议后续换成校园实拍。
-5. `screenshots/` 已补拍 `v12_*` / `v13_*`（MapLibre 地图、标记、人工等级、反馈等）；
-   `r01_*`–`r30_*` 仍为 v1.1 旧图，保留作对照。
-6. Google 登录的 ID Token 当前只在本地做域校验、未发后端验证；密码为本地未加盐 SHA-256——均属演示实现。
-
----
-
-## v1.1.0 — 2026-11-06（versionName `1.1-demo`，versionCode 2）
-
-- 拍照真正调起系统相机：运行时申请 `CAMERA`，`ACTION_IMAGE_CAPTURE` + `FileProvider`；
-  拒绝授权显示引导卡；新增「从相册选择」；小于 1 KB 的抓拍判为失败。
-- 账号仅限马大学生：登录为 `Sign in with Google`，注册必须使用
-  `学号@siswa.um.edu.my`，其他域名拒绝。
-- 修复：同一张照片被分析两遍；上报被拒原因硬编码英文，现随界面语言切换。
+1. Moving a marker uses "crosshair positioning" (dragging the map to align with the screen centre) rather than dragging the point directly, which differs from the "drag" described in the requirements document.
+2. Campus unit names follow UM's actual structure, but **coordinates and phone numbers are placeholders**; replacing them with real points before recording a video is recommended.
+3. The database is rebuilt whenever the table structure changes (a demo-version approach); a release version needs data migrations.
+4. Demo photos are still placeholder images generated by `DemoPhotoFactory`; replacing them with real campus photos later is recommended.
+5. `v12_*` / `v13_*` have been added to `screenshots/` (MapLibre map, markers, manual levels, feedback, etc.);
+   `r01_*`–`r30_*` are still the old v1.1 images, kept for comparison.
+6. The ID Token from Google sign-in currently only goes through a local domain check and is not sent to a back end for verification; passwords use local unsalted SHA-256. Both are demo implementations.
 
 ---
 
-## v1.0.0 — 2026-10-17（versionName `1.0-demo`，versionCode 1）
+## v1.1.0 — 2026-11-06 (versionName `1.1-demo`, versionCode 2)
 
-首个可安装演示版：四个 Tab（识别污水 / 地图 / 社区 / 我的）、污染指数与 R0–R4 分级、
-自动上报与工单 8 阶段进度、地图与线下送检预约、同城与全国排行榜、中英双语、
-DeepSeek 云端识别与反代网关。
+- Photo capture now actually opens the system camera: requests `CAMERA` at runtime, using `ACTION_IMAGE_CAPTURE` + `FileProvider`;
+  a guidance card is shown if permission is denied; added "Choose from gallery"; captures smaller than 1 KB are treated as failed.
+- Accounts are limited to UM students: sign-in uses `Sign in with Google`, and registration requires
+  `studentID@siswa.um.edu.my`; other domains are rejected.
+- Fixes: the same photo was analysed twice; the reason for a rejected report was hard-coded in English and now follows the UI language.
 
 ---
 
-演示项目，不是法定检测工具。识别结果是画面视觉异常程度的评分，与国家标准限值无关，
-不得作为执法依据。机构名称与工单数据均为虚构。
+## v1.0.0 — 2026-10-17 (versionName `1.0-demo`, versionCode 1)
+
+First installable demo version: four tabs (Recognise sewage / Map / Community / Me), pollution index and R0–R4 levels,
+automatic reporting and 8-stage ticket progress, map and booking for in-person sample testing, city and national leaderboards, English and Chinese,
+DeepSeek cloud recognition and the reverse-proxy gateway.
+
+---
+
+This is a demo project, not a statutory testing tool. Recognition results score how visually abnormal an image looks; they are unrelated to national standard limits
+and must not be used as a basis for law enforcement. Agency names and ticket data are fictional.
