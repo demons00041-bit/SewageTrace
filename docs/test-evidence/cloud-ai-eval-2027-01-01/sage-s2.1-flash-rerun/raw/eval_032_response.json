@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 18,\n \"level\": \"P1\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Night view of a tram and road interchange; surfaces appear dry with only light-trail glare, no visible flooding or mud.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Road and tram platform surfaces look dry and grey; no brown runoff or muddy wash visible under streetlights.\",\"score\":10},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, litter, or debris blocking the tracks, walkway, or drains; a bin sits at the foreground platform.\",\"score\":10},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Long white and red light trails create glare on the asphalt, but this is vehicle lighting, not oil sheen or foam.\",\"score\":25},\n   {\"dimension\":\"state\",\"observation\":\"No standing floodwater, submerged kerbs, or blocked drains; tram tracks and road lanes are clear and passable.\",\"score\":10},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No moss or algae slick visible; paved surfaces appear dry despite the night setting.\",\"score\":10},\n   {\"dimension\":\"quality\",\"observation\":\"Long-exposure night shot from an overpass; distant surfaces are small and lighting is uneven, limiting detail.\",\"score\":55}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736723,
+  "id": "chatcmpl-o92rh5vhnTunGVh5xBoQbw",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_b4712d4d-04eb-428f-a45a-485be7a57228",
+  "usage": {
+    "prompt_tokens": 1329,
+    "total_tokens": 1611,
+    "completion_tokens": 282,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

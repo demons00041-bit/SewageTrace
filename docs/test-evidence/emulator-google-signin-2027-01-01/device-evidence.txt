@@ -1,0 +1,96 @@
+﻿=== emulator ===
+sdk_gphone16k_x86_64
+17
+37
+google/sdk_gphone16k_x86_64/emu64xa16k:17/CP41.260831.007/16416850:user/dev-keys
+=== accounts (emulator) ===
+  Accounts: 1
+    Account {name=25057798@siswa.um.edu.my, type=com.google}
+  
+  AccountId, Action_Type, timestamp, UID, TableName, Key
+=== installed app ===
+    versionCode=5 minSdk=26 targetSdk=37
+    versionName=2.1-demo
+    lastUpdateTime=2026-12-31 19:12:05
+      firstInstallTime=2026-12-31 19:12:05
+=== session prefs ===
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="session">u-myby6hx6</string>
+</map>
+=== users table row (pulled DB) ===
+u-myby6hx6 | Jun Jiang | isDemoUser=0 | 25057798@siswa.um.edu.my | FSKTM | covered | createdAt=1798744747579
+=== credential / auth logcat extract (UTC 2026-12-31 19:16:30 - 19:19:30) ===
+12-31 19:16:39.115 I/CredentialManager(  687): starting executeGetCredential with callingPackage: com.umrainpath.app
+12-31 19:16:39.119 I/CredentialManager(  687): Service does not have the required capabilities: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.Passwor
+12-31 19:16:39.126 I/CredentialManager(  687): Filtering request options for: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.GoogleIdService}
+12-31 19:16:39.129 W/CredentialManager(  687): Could not parse hybrid service while filtering options
+12-31 19:16:39.129 I/CredentialManager(  687): Option of type: com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL meets all filteringconditions
+12-31 19:16:39.130 I/CredentialManager(  687): Provider session created and being added for: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.GoogleIdSe
+12-31 19:16:39.130 I/CredentialManager(  687): Service does not have the required capabilities: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.RemoteS
+12-31 19:16:39.403 I/Auth.Api.Credentials( 1382): [GetGoogleIdOperation] Operation started. [CONTEXT service_id=68 ]
+12-31 19:16:39.850 I/Auth.Api.Credentials( 1382): [GenerateCallerVerificationTokenOperation] Operation started. [CONTEXT service_id=179 ]
+12-31 19:16:39.887 I/Auth.Api.Credentials( 1382): [GenerateCallerVerificationTokenOperation] Operation started. [CONTEXT service_id=179 ]
+12-31 19:16:40.435 I/Auth.Api.Credentials( 1382): (REDACTED) [GenerateCallerVerificationTokenOperation] Operation succeeded with result: %s.
+12-31 19:16:40.838 I/Auth.Api.Credentials( 1382): (REDACTED) [GenerateCallerVerificationTokenOperation] Operation succeeded with result: %s.
+12-31 19:16:41.203 I/Auth.Api.Credentials( 1382): (REDACTED) [GetGoogleIdOperation] Operation succeeded with result: %s.
+12-31 19:16:41.250 I/CredentialManager(  687): Remote provider responded with a valid response: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.GoogleI
+12-31 19:16:41.401 I/CredentialManager(  687): Status changed for: ComponentInfo{com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.GoogleIdService}, with status: CREDE
+12-31 19:16:41.402 I/CredentialManager(  687): Provider status changed - ui invocation is needed
+12-31 19:16:41.402 I/CredentialManager(  687): For ui, provider data size: 1
+12-31 19:16:46.287 V/ActivityTaskManager(  687): TaskLaunchParamsModifier: phase=2 task=Task{25d7154 #58 type=standard A=10233:com.umrainpath.app} activity=ActivityRecord{24896430 u0 com.google.androi
+12-31 19:16:46.287 I/ActivityTaskManager(  687): START u0 {act=com.google.android.gms.auth.api.credentials.GOOGLE_SIGN_IN xflg=0x4 pkg=com.google.android.gms cmp=com.google.android.gms/.auth.api.crede
+12-31 19:16:46.381 V/WindowManagerShell(  994): Transition requested (#33): android.os.BinderProxy@2f79dfe TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=58 effectiveUid=1
+12-31 19:16:50.195 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step started: %s.
+12-31 19:16:50.431 I/Auth.Api.Credentials( 1382): [VerifyCallerOperation] Operation started. [CONTEXT service_id=179 ]
+12-31 19:16:50.827 I/Auth.Api.Credentials( 1382): (REDACTED) [VerifyCallerOperation] Operation succeeded with result: %s.
+12-31 19:16:50.934 D/WindowManager(  687): setClientSurface Surface(name=VRI-com.google.android.gms/com.google.android.gms.auth.api.credentials.assistedsignin.ui.GoogleSignInActivity#415)/@0x5ef99be f
+12-31 19:16:51.185 I/BLASTSyncEngine(  687): Unfinished container: ActivityRecord{24896430 u0 com.google.android.gms/.auth.api.credentials.assistedsignin.ui.GoogleSignInActivity t58}
+12-31 19:16:51.185 I/BLASTSyncEngine(  687):   Window{d8d772f u0 com.google.android.gms/com.google.android.gms.auth.api.credentials.assistedsignin.ui.GoogleSignInActivity} COMMIT_DRAW_PENDING viewVisi
+12-31 19:16:51.185 I/BLASTSyncEngine(  687):   Window{1cff3e6 u0 com.google.android.gms/com.google.android.gms.auth.api.credentials.assistedsignin.ui.GoogleSignInActivity} NO_SURFACE viewVisibility=4 
+12-31 19:16:51.462 V/WindowManagerShell(  994):         {m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{24896430 u0 com.google.android.gms/.auth.api.credentials.assistedsignin.ui.Go
+12-31 19:16:51.489 D/CoreBackPreview(  687): Window{d8d772f u0 com.google.android.gms/com.google.android.gms.auth.api.credentials.assistedsignin.ui.GoogleSignInActivity}: Setting back callback OnBackI
+12-31 19:16:51.498 D/WindowManager(  687): setClientSurface Surface(name=VRI-com.google.android.gms/com.google.android.gms.auth.api.credentials.assistedsignin.ui.GoogleSignInActivity#416)/@0xd8fc3ed f
+12-31 19:16:51.578 V/WindowManagerShell(  994): Transition doesn't have explicit remote, search filters for match for {id=33 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK le
+12-31 19:16:51.623 V/WindowManagerShell(  994): start default transition animation, info = {id=33 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRe
+12-31 19:16:51.629 I/ActivityTaskManager(  687): Displayed com.google.android.gms/.auth.api.credentials.assistedsignin.ui.GoogleSignInActivity for user 0: +5s115ms
+12-31 19:16:51.695 D/CoreBackPreview(  687): Window{1cff3e6 u0 com.google.android.gms/com.google.android.gms.auth.api.credentials.assistedsignin.ui.GoogleSignInActivity}: Setting back callback OnBackI
+12-31 19:16:51.803 V/WindowManager(  687): Sent Transition (#33) createdAt=12-31 19:16:46.159 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=58 effectiveUid=10
+12-31 19:16:51.807 V/WindowManager(  687):         {m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{24896430 u0 com.google.android.gms/.auth.api.credentials.assistedsignin.ui.GoogleS
+12-31 19:16:57.331 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step completed: %s; successful=%s.
+12-31 19:16:57.334 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step started: %s.
+12-31 19:17:34.691 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step completed: %s; successful=%s.
+12-31 19:17:34.703 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step started: %s.
+12-31 19:17:34.832 I/Auth.Api.Credentials( 4030): (REDACTED) [AccountReauth_flowRunner] Flow step started: %s.
+12-31 19:17:45.063 I/Auth.Api.Credentials( 4030): (REDACTED) [AccountReauth_flowRunner] Flow step completed: %s; successful=%s.
+12-31 19:17:45.087 I/Auth.Api.Credentials( 4030): [AccountReauth_flowRunner] Flow completed. [CONTEXT service_id=68 ]
+12-31 19:17:45.287 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step completed: %s; successful=%s.
+12-31 19:17:45.303 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step started: %s.
+12-31 19:17:46.117 I/Auth.Api.Credentials( 1382): [FetchGoogleIdTokenCredentialOperation] Operation started. [CONTEXT service_id=179 ]
+12-31 19:18:18.986 I/Auth.Api.Credentials( 1382): (REDACTED) [FetchGoogleIdTokenCredentialOperation] Operation succeeded with result: %s.
+12-31 19:18:19.175 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step completed: %s; successful=%s.
+12-31 19:18:19.187 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step started: %s.
+12-31 19:18:25.077 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step completed: %s; successful=%s.
+12-31 19:18:25.078 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step started: %s.
+12-31 19:18:55.734 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step completed: %s; successful=%s.
+12-31 19:18:55.735 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step started: %s.
+12-31 19:18:55.853 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step completed: %s; successful=%s.
+12-31 19:18:55.853 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step started: %s.
+12-31 19:18:56.213 I/Auth.Api.Credentials( 1382): [RecordGrantsOperation] Operation started. [CONTEXT service_id=179 ]
+12-31 19:18:56.263 I/Auth.Api.Credentials( 1382): [UpdateDefaultAccountOperation] Operation started. [CONTEXT service_id=179 ]
+12-31 19:18:56.690 I/Auth.Api.Credentials( 1382): [CompleteSignInOperation] Operation started. [CONTEXT service_id=179 ]
+12-31 19:18:56.722 I/Auth.Api.Credentials( 1382): (REDACTED) [UpdateDefaultAccountOperation] Operation succeeded with result: %s.
+12-31 19:19:05.471 I/Auth.Api.Credentials( 1382): (REDACTED) [RecordGrantsOperation] Operation succeeded with result: %s.
+12-31 19:19:05.775 I/Auth.Api.Credentials( 1382): (REDACTED) [CompleteSignInOperation] Operation succeeded with result: %s.
+12-31 19:19:06.175 I/Auth.Api.Credentials( 4030): (REDACTED) [GoogleSignIn_flowRunner] Flow step completed: %s; successful=%s.
+12-31 19:19:06.187 I/Auth.Api.Credentials( 4030): [GoogleSignIn_flowRunner] Flow completed. [CONTEXT service_id=68 ]
+12-31 19:19:06.298 I/Auth.Api.Credentials( 4030): [GoogleSignInChimeraActivity] Activity finished successfully. [CONTEXT service_id=363 ]
+12-31 19:19:06.976 I/CredentialManager(  687): onUiEntrySelected with entryType: credential_key, and entryKey: 45d04070-e8b5-4e6c-bf33-5c3ca3b64a02
+12-31 19:19:06.978 I/CredentialManager(  687): onFinalResponseReceived from: com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.GoogleIdService
+12-31 19:19:06.995 I/CredManProvService(20437): GetCredentialResponse returned from framework
+12-31 19:19:07.001 I/CredentialManager(  687): finishing session with propagateCancellation false
+12-31 19:19:07.002 I/CredentialManager(  687): Input timestamps are too far apart and unsupported, falling back to default int
+12-31 19:19:07.375 V/WindowManager(  687):         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{24896430 u0 com.google.android.gms/.auth.api.credentials.assistedsignin.ui.Google
+12-31 19:19:07.590 V/WindowManagerShell(  994):         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{24896430 u0 com.google.android.gms/.auth.api.credentials.assistedsignin.ui.G
+12-31 19:19:07.599 V/WindowManagerShell(  994): Transition doesn't have explicit remote, search filters for match for {id=34 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK 
+12-31 19:19:07.609 V/WindowManagerShell(  994): start default transition animation, info = {id=34 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=Activity

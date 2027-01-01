@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 8, \"level\": \"P0\", \"confidence\": \"high\", \"suspected_type\": \"unknown\", \"summary\": \"Dry desert highway shoulder with clear asphalt, no standing water, mud, or drain blockage visible.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Dry grey asphalt and sandy gravel shoulder; no muddy runoff or murky water on the road surface.\", \"score\": 5}, {\"dimension\": \"floatables\", \"observation\": \"Only scattered sand, small stones, and a few dry twigs on the gravel verge; no leaves, litter, or debris blocking the path or drain.\", \"score\": 10}, {\"dimension\": \"foam_oil\", \"observation\": \"Matte dry road surface with no reflective sheen, puddle glare, or foam visible.\", \"score\": 5}, {\"dimension\": \"state\", \"observation\": \"Completely dry road and shoulder; no floodwater, submerged kerbs, or blocked drains; a vehicle is visible in the distance.\", \"score\": 5}, {\"dimension\": \"eutrophication\", \"observation\": \"No moss, algae, or soft wet earth on the road; only arid sand and rock in the surrounding terrain.\", \"score\": 5}, {\"dimension\": \"quality\", \"observation\": \"Daylight photo with clear scale reference (road markings, vehicle) and sharp detail; certainty is high.\", \"score\": 10}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735983,
+  "id": "chatcmpl-HaKZfqmbV8JtnDWvgu6HMu",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_391270b9-c881-47cf-a82d-9196abcacd81",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1894,
+    "completion_tokens": 306,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

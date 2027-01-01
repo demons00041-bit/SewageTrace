@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": false, \"index\": 78, \"level\": \"P4\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Flooded track bed beside station platform with murky brown standing water and pump hoses in use.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Murky brown standing water covering the track bed with reflective sheen\", \"score\": 85}, {\"dimension\": \"floatables\", \"observation\": \"Scattered litter and debris floating on the water surface near the platform edge\", \"score\": 55}, {\"dimension\": \"foam_oil\", \"observation\": \"Light reflective sheen on the murky water surface, no visible foam\", \"score\": 45}, {\"dimension\": \"state\", \"observation\": \"Deep standing floodwater submerging tracks and lower platform edge, workers pumping water out\", \"score\": 90}, {\"dimension\": \"eutrophication\", \"observation\": \"Dark wet surfaces and possible algae slick along track edges\", \"score\": 40}, {\"dimension\": \"quality\", \"observation\": \"Well-lit indoor station, clear detail visible, good image quality\", \"score\": 15}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736452,
+  "id": "chatcmpl-3LDPc5WBjdEozkQJJAkt24",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_9c998dd6-8fec-44f4-bcf8-5efb883f9d33",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1727,
+    "completion_tokens": 250,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

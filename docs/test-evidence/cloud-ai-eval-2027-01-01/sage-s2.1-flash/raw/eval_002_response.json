@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 88, \"level\": \"P4\", \"confidence\": \"high\", \"suspected_type\": \"unknown\", \"summary\": \"Deep floodwater submerges the entire street; pedestrians wade through murky water near submerged parking meters.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Murky grey floodwater covers the road with reflective sheen; water appears turbid where disturbed by pedestrians.\", \"score\": 85}, {\"dimension\": \"floatables\", \"observation\": \"Scattered debris and small floating items visible on the water surface near the wading pedestrians.\", \"score\": 60}, {\"dimension\": \"foam_oil\", \"observation\": \"Strong reflective glare across the wide expanse of standing water; possible sheen on the surface.\", \"score\": 75}, {\"dimension\": \"state\", \"observation\": \"Entire street flooded to knee-thigh depth; parking meters and signposts partially submerged; road impassable.\", \"score\": 95}, {\"dimension\": \"eutrophication\", \"observation\": \"Prolonged standing water suggests slippery submerged surfaces and possible algal slick beneath.\", \"score\": 60}, {\"dimension\": \"quality\", \"observation\": \"Black-and-white photo with good detail and scale reference from people and street furniture.\", \"score\": 20}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735706,
+  "id": "chatcmpl-u8ERZt73EykX6znu4sGi4D",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_af30f4cf-f5e4-4ca2-a57c-e310abf94a04",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1757,
+    "completion_tokens": 280,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

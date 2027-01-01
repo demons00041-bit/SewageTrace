@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": false, \"index\": 62, \"level\": \"P3\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Flooded rail yard with extensive standing water covering tracks and ground.\", \"evidence\": [{\"dimension\": \"state\", \"observation\": \"Large expanse of standing floodwater submerging tracks and ground surface\", \"score\": 85}, {\"dimension\": \"color\", \"observation\": \"Murky grey-brown water with reflective sheen across the yard\", \"score\": 60}, {\"dimension\": \"floatables\", \"observation\": \"Minimal visible debris or litter on the water surface\", \"score\": 20}, {\"dimension\": \"foam_oil\", \"observation\": \"Strong reflective sheen on water suggesting possible oil film from yard\", \"score\": 55}, {\"dimension\": \"eutrophication\", \"observation\": \"No visible moss or algae due to full water coverage\", \"score\": 15}, {\"dimension\": \"quality\", \"observation\": \"Overcast daylight photo, moderately clear with visible scale reference\", \"score\": 30}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735741,
+  "id": "chatcmpl-p3FaHi6iCxKxWFTurDUvFk",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_dbf132a0-a915-4714-a4dc-c7793628f2c5",
+  "usage": {
+    "prompt_tokens": 1329,
+    "total_tokens": 1563,
+    "completion_tokens": 234,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

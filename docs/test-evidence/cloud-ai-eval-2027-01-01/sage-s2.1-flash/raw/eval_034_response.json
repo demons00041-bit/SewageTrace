@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": false,\n \"index\": 0,\n \"level\": \"P0\",\n \"confidence\": \"low\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Portrait photo of a person; no path, road, or drain surface visible to assess.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"No walkway or road surface visible; only a person and building facade in background.\",\"score\":0},\n   {\"dimension\":\"state\",\"observation\":\"No standing water, flooding, or drain visible; surface passability cannot be judged.\",\"score\":0}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736079,
+  "id": "chatcmpl-QMqR7d9QRQZzdUoNfpxjSo",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_c26e7f34-7694-4881-9ab9-9fbe0819cc29",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1710,
+    "completion_tokens": 122,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

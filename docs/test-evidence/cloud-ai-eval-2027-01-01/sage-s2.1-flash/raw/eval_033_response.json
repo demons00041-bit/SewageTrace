@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": false, \"index\": 0, \"level\": \"P0\", \"confidence\": \"low\", \"suspected_type\": \"unknown\", \"summary\": \"Aerial city skyline photo, no walkway or road surface visible for passability assessment.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"No path or road surface visible; only rooftops and river water from aerial view\", \"score\": 0}, {\"dimension\": \"state\", \"observation\": \"No standing water, submerged kerbs, or blocked drains observable on any walkway or road\", \"score\": 0}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736071,
+  "id": "chatcmpl-9RVQ5wbHP2tsZNj3eJuYBa",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_200a8bb0-94af-4a21-9cc6-2fe065e23e70",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1606,
+    "completion_tokens": 129,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

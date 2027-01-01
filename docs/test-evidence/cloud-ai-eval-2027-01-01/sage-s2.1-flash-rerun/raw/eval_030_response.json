@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 34, \"level\": \"P2\", \"confidence\": \"low\", \"suspected_type\": \"unknown\", \"summary\": \"Wet cobbled road at night with shiny reflective surface and damp kerbside, passable but slippery.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Dark wet cobbles with yellowish streetlight sheen; no brown muddy runoff visible\", \"score\": 25}, {\"dimension\": \"floatables\", \"observation\": \"No leaves, litter, or debris visible on the wet road surface\", \"score\": 10}, {\"dimension\": \"foam_oil\", \"observation\": \"Strong glossy reflections and wet glare across the cobbled surface suggesting slippery sheen\", \"score\": 55}, {\"dimension\": \"state\", \"observation\": \"Road appears rain-soaked with shallow reflective film; no standing floodwater or submerged kerbs\", \"score\": 35}, {\"dimension\": \"eutrophication\", \"observation\": \"No moss or algae visible on the dark wet surface\", \"score\": 15}, {\"dimension\": \"quality\", \"observation\": \"Blurry night photo with motion blur and glare, limiting certainty\", \"score\": 65}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736703,
+  "id": "chatcmpl-QRfoNDViG2SJaUETZieQ2d",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_bea10725-79f4-4c53-a88b-f8d8d98729be",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1847,
+    "completion_tokens": 259,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 22,\n \"level\": \"P1\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Wet asphalt path with damp patches and minor puddling; passable for pedestrians and runners.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Dark grey asphalt with faint wet sheen; no brown muddy runoff or soil wash visible on the surface.\",\"score\":15},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, branches, or litter blocking the path; roadside edge appears clear of debris.\",\"score\":10},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Slight wet-look glare on the asphalt suggesting recent rain, but no oily rainbow sheen or foam.\",\"score\":25},\n   {\"dimension\":\"state\",\"observation\":\"Surface is damp with small shallow wet patches; no standing floodwater, submerged kerbs, or blocked drains visible.\",\"score\":20},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Green vegetation and grass verge beside the path looks wet; no visible algae slick or mud on the walkway itself.\",\"score\":20},\n   {\"dimension\":\"quality\",\"observation\":\"Photo is sharp with good daylight and a person for scale, though the runner partially blocks the path view.\",\"score\":25}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736552,
+  "id": "chatcmpl-WUw8evHJrP836jZxC6qCft",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_cc9e7b6b-9f4f-4892-81c2-54f43b89eca0",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1748,
+    "completion_tokens": 271,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

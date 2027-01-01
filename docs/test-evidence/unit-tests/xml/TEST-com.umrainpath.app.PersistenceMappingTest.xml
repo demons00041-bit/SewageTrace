@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.umrainpath.app.PersistenceMappingTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-31T15:26:05.801Z" hostname="江珺的苍龙16ULT" time="0.004">
+  <properties/>
+  <testcase name="ticketLog_textResource_survivesRebuild" classname="com.umrainpath.app.PersistenceMappingTest" time="0.001"/>
+  <testcase name="report_roundTrip_keepsEverything" classname="com.umrainpath.app.PersistenceMappingTest" time="0.0"/>
+  <testcase name="report_evidenceResourceId_survivesRebuild" classname="com.umrainpath.app.PersistenceMappingTest" time="0.0"/>
+  <testcase name="persistentList_notifiesOnWrites_butNotOnSilentLoad" classname="com.umrainpath.app.PersistenceMappingTest" time="0.0"/>
+  <testcase name="booking_roundTrip_withAndWithoutLabReport" classname="com.umrainpath.app.PersistenceMappingTest" time="0.001"/>
+  <testcase name="ticketLog_deletedResource_fallsBackInsteadOfCrashing" classname="com.umrainpath.app.PersistenceMappingTest" time="0.0"/>
+  <testcase name="report_nullManualLevel_staysNull" classname="com.umrainpath.app.PersistenceMappingTest" time="0.0"/>
+  <testcase name="ticket_roundTrip_includingReferral" classname="com.umrainpath.app.PersistenceMappingTest" time="0.001"/>
+  <testcase name="user_roundTrip" classname="com.umrainpath.app.PersistenceMappingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

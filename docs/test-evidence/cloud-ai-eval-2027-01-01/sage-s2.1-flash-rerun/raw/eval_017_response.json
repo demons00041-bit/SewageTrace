@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 74, \"level\": \"P4\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Muddy path flooded with murky grey-brown standing water, soft mud and scattered debris making it impassable.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Murky grey-brown standing water covering the walkway with dark soft mud churned at the edges\", \"score\": 85}, {\"dimension\": \"floatables\", \"observation\": \"Wet leaves, twigs and small debris scattered along the water edges and stuck in the mud\", \"score\": 60}, {\"dimension\": \"foam_oil\", \"observation\": \"Dull reflective sheen on the opaque water surface with slight film, no clear rainbow oil visible\", \"score\": 55}, {\"dimension\": \"state\", \"observation\": \"Deep standing floodwater submerges most of the path with no dry route visible, an impassable muddy bottleneck\", \"score\": 90}, {\"dimension\": \"eutrophication\", \"observation\": \"Dark waterlogged mud and saturated leaf litter at the verges, very soft and slippery underfoot\", \"score\": 75}, {\"dimension\": \"quality\", \"observation\": \"Close-up dim view with no scale reference, but the flooded surface is clearly visible\", \"score\": 35}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736561,
+  "id": "chatcmpl-yt3pkygFKQYHoSWYqYAaC5",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_7df03dde-f5f2-4ade-a5c3-94a9b5c8713a",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1765,
+    "completion_tokens": 288,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

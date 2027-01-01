@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 34,\n \"level\": \"P2\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Wet night street with reflective sheen and shallow puddles, but walkable; grainy low light limits certainty.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Dark asphalt with faint brownish wash and murky reflective puddles along tram tracks\",\"score\":45},\n   {\"dimension\":\"floatables\",\"observation\":\"No visible leaves, litter, or drain-blocking debris on the wet pavement\",\"score\":15},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Strong wet-surface glare and light sheen reflecting shop lights, no distinct oil rainbow\",\"score\":55},\n   {\"dimension\":\"state\",\"observation\":\"Shallow standing water and damp patches, kerbs visible, no flooded bottleneck\",\"score\":35},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No moss or algae slick discernible on the dark roadway\",\"score\":20},\n   {\"dimension\":\"quality\",\"observation\":\"Night shot, motion blur and heavy grain reduce detail despite visible scale reference\",\"score\":55}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736042,
+  "id": "chatcmpl-Nvxn23WPjgK2YcqCvGa93G",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_0707635d-7266-4a85-909b-b53ec86e369c",
+  "usage": {
+    "prompt_tokens": 1777,
+    "total_tokens": 2017,
+    "completion_tokens": 240,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

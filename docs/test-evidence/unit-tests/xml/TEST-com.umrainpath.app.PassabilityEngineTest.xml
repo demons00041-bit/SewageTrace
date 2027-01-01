@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.umrainpath.app.PassabilityEngineTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-31T15:26:05.779Z" hostname="江珺的苍龙16ULT" time="0.019">
+  <properties/>
+  <testcase name="heavyRain_degradesExposedMudPath_whileCoveredWalkwayStaysConvenient" classname="com.umrainpath.app.PassabilityEngineTest" time="0.004"/>
+  <testcase name="heavyRainDemoScenario_flagsExposedPathsAvoidWhileKeepingCoveredPathsPassable" classname="com.umrainpath.app.PassabilityEngineTest" time="0.001"/>
+  <testcase name="recentNearbyReports_elevatePredictedObstructionScore" classname="com.umrainpath.app.PassabilityEngineTest" time="0.0"/>
+  <testcase name="routeRecommendation_avoidsMuddyShortcutUnderHeavyRain_andChoosesCoveredDetour" classname="com.umrainpath.app.PassabilityEngineTest" time="0.003"/>
+  <testcase name="openMeteoJson_parsesCurrentAndFutureHorizons" classname="com.umrainpath.app.PassabilityEngineTest" time="0.01"/>
+  <testcase name="osmRoadService_parsesCurvedGeoJson_andAllSegmentsFollowRealOsmPaths" classname="com.umrainpath.app.PassabilityEngineTest" time="0.001"/>
+  <testcase name="demoModerateScene_isOnCampusWithinCorroborationRadius" classname="com.umrainpath.app.PassabilityEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

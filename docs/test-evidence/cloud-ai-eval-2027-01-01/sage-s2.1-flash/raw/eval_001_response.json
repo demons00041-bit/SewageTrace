@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 93, \"level\": \"P4\", \"confidence\": \"high\", \"suspected_type\": \"unknown\", \"summary\": \"Severe muddy brown floodwater submerges the entire street, with a car half-drowned and only high-clearance vehicles passing.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Fast-flowing, opaque brown floodwater covers the full road surface with visible sediment churn.\", \"score\": 95}, {\"dimension\": \"floatables\", \"observation\": \"White sacks, litter, and debris float along the left kerb and gather against building edges.\", \"score\": 70}, {\"dimension\": \"foam_oil\", \"observation\": \"Churning muddy water shows foam and turbulent ripples around vehicle wheels and along the flow line.\", \"score\": 80}, {\"dimension\": \"state\", \"observation\": \"Deep floodwater submerges kerbs and a parked car up to its windows; street is impassable except for an armored police vehicle.\", \"score\": 100}, {\"dimension\": \"eutrophication\", \"observation\": \"No visible algae or moss; floodwater obscures all ground surfaces.\", \"score\": 20}, {\"dimension\": \"quality\", \"observation\": \"Daylight photo, sharp detail, clear scale reference from vehicles and buildings.\", \"score\": 10}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735692,
+  "id": "chatcmpl-4JrHypASbuszPHh7PhYj9a",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_a9f962e8-886d-48af-b9e6-b0d7d6311ff5",
+  "usage": {
+    "prompt_tokens": 1329,
+    "total_tokens": 1614,
+    "completion_tokens": 285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

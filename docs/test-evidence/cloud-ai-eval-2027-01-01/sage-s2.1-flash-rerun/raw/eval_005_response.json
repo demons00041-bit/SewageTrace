@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": false, \"index\": 62, \"level\": \"P3\", \"confidence\": \"low\", \"suspected_type\": \"unknown\", \"summary\": \"Flooded rail yard with extensive standing water covering tracks and ground, not a campus walkway.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Dark grey standing water with sky reflections; no brown muddy runoff visible on the flooded surface.\", \"score\": 30}, {\"dimension\": \"floatables\", \"observation\": \"No leaves, litter, or debris visible on the water surface; rails and sleepers remain clear.\", \"score\": 10}, {\"dimension\": \"foam_oil\", \"observation\": \"Strong reflective sheen across the large water sheet, suggesting a deep glossy puddle surface.\", \"score\": 60}, {\"dimension\": \"state\", \"observation\": \"Wide standing floodwater submerging tracks and ground; area appears impassable as a walking route.\", \"score\": 85}, {\"dimension\": \"eutrophication\", \"observation\": \"No moss or algae slick visible; submerged surfaces prevent assessment of slippery growth.\", \"score\": 20}, {\"dimension\": \"quality\", \"observation\": \"Overcast dim light and distant perspective reduce detail, but the flooded extent is clearly visible.\", \"score\": 35}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736431,
+  "id": "chatcmpl-Zsvw5M9YNMZ5oCih2mFMR4",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_d5810d99-aa8e-455e-9dea-4c05cd05cb57",
+  "usage": {
+    "prompt_tokens": 1329,
+    "total_tokens": 1603,
+    "completion_tokens": 274,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 8,\n \"level\": \"P0\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Dry, cracked asphalt with a worn white road marking; no water, mud, or debris visible.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Dry grey asphalt with faded white paint; no muddy runoff or standing water.\",\"score\":5},\n   {\"dimension\":\"floatables\",\"observation\":\"Only a few tiny pine needles and grit in cracks; no leaves, litter, or drain blockage.\",\"score\":5},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Matte dry surface with no reflective sheen, puddle glare, or foam.\",\"score\":5},\n   {\"dimension\":\"state\",\"observation\":\"Surface is dry and fully passable; no floodwater, submerged kerbs, or blocked drains.\",\"score\":5},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No moss, algae, or soft wet verge visible on the asphalt.\",\"score\":5},\n   {\"dimension\":\"quality\",\"observation\":\"Sharp close-up of road surface; clear detail but no scale reference or surroundings.\",\"score\":30}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736679,
+  "id": "chatcmpl-AmZdwfRjBQydcyvzTEWmXT",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_b1496a9d-e24b-4486-b80a-a82a272fffff",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1835,
+    "completion_tokens": 247,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

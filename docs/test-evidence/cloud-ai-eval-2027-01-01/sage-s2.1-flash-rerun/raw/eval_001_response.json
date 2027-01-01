@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 92, \"level\": \"P4\", \"confidence\": \"high\", \"suspected_type\": \"unknown\", \"summary\": \"Muddy brown floodwater submerges the entire street, with a car half-submerged and an armored vehicle wading through.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Entire street covered in opaque brown muddy floodwater with strong soil wash.\", \"score\": 95}, {\"dimension\": \"floatables\", \"observation\": \"Scattered litter and debris floating on floodwater near the roadside.\", \"score\": 60}, {\"dimension\": \"foam_oil\", \"observation\": \"Murky brown foam and swirl lines visible around vehicle wheels in the floodwater.\", \"score\": 70}, {\"dimension\": \"state\", \"observation\": \"Deep standing floodwater submerges the road and kerbs; car stranded, only high-clearance vehicles pass.\", \"score\": 100}, {\"dimension\": \"eutrophication\", \"observation\": \"Not clearly visible due to full water coverage.\", \"score\": 40}, {\"dimension\": \"quality\", \"observation\": \"Daylight photo, sharp and clear with vehicles for scale.\", \"score\": 15}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736376,
+  "id": "chatcmpl-iE7d8uSPiwMs8NVhfUX4a6",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_9f74c557-3620-4bf8-b1fc-15f9f1652aa3",
+  "usage": {
+    "prompt_tokens": 1329,
+    "total_tokens": 1588,
+    "completion_tokens": 259,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

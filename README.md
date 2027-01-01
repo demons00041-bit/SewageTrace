@@ -4,7 +4,7 @@ A native Android app for tropical heavy-rain conditions on the **Universiti Mala
 
 The app combines **live and short-range weather (Open-Meteo plus offline scenario simulation), past campus reports of mud and ponding, and on-site visual recognition results** to assess and forecast how passable 10 core walking and commuting segments on the UM campus are (easy to pass / pass with caution / hard to pass). It shows P0–P4 segment lines, covered walkways and mud-avoiding detours on a 2D/3D vector campus map. Students and staff can also report path hazards, follow campus clearance progress, and set a custom avatar, home campus zone and rainy-day travel preferences.
 
-> **Document status and statement**: The app has completed full verification for "**SDG 13 UM Rainy-Season Path Passability Forecast (UM RainPath v2.1)**": **51** JVM unit tests pass, 729 English and Chinese strings are aligned 1:1, routes follow real OpenStreetMap road polylines, Open-Meteo live weather syncs every minute with a heavy-rain test scenario, NFR measurements and AI evaluation results are recorded, and the Debug APK builds successfully. To stay compatible with the configured Google OAuth SHA-1 and the existing directory structure, the internal Android package name remains `com.umrainpath.app` and the project directory remains `UM-RainPath/`.  
+> **Document status and statement**: The app has completed full verification for "**SDG 13 UM Rainy-Season Path Passability Forecast (UM RainPath v2.1)**": **51** JVM unit tests pass, 730 English and Chinese strings are aligned 1:1, routes follow real OpenStreetMap road polylines, Open-Meteo live weather syncs every minute with a heavy-rain test scenario, NFR measurements and AI evaluation results are recorded, and the Debug APK builds successfully. To stay compatible with the configured Google OAuth SHA-1 and the existing directory structure, the internal Android package name remains `com.umrainpath.app` and the project directory remains `UM-RainPath/`.  
 > **Disclaimer**: This app is a demonstration system for campus climate adaptation and travel assistance. It is not an official weather warning, traffic control measure or statutory inspection finding. In extreme rainfall, thunderstorms, deep ponding or fallen-tree situations, rely on actual site conditions and official Universiti Malaya safety notices (24-hour campus security hotline `03-7967-7070`).
 
 ---
@@ -159,7 +159,7 @@ node test/forward.test.js # Run 12 self-tests against a fake upstream (uses no r
 ### Requirements
 
 - **Android Studio**: Narwhal or later (with AGP 9.4.1 support)
-- **JDK**: 17 or 21
+- **JDK**: 17 or later (the final build and tests were verified on Temurin 25)
 - **Android SDK**: **Platform 37** (`compileSdk = 37` / `targetSdk = 37`) + **Build-Tools 36.0.0**
 - **Minimum supported system**: Android 8.0 (API 26)
 
@@ -184,6 +184,14 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 ```
 
 Also register an Android client for the project in Google Cloud Console (package name `com.umrainpath.app` + the SHA-1 fingerprint of the matching signature). If this is not configured, the app automatically degrades to the local demo account selector.
+### AI Usage Log and Submission Documents
+
+- [AI Usage Log — Appendix 2(b) draft (v0.1)](docs/AI-Usage-Log-Appendix-2b-DRAFT.md) — Appendix 2(b) declaration + 19-entry prompt log; **draft**, each member must confirm tool/date/prompt before submission. No AI conversation links are recorded by design. Word version: `docs/AI-Usage-Log-Appendix-2b-DRAFT.docx`; workbook: [AI-Usage-Log.xlsx](docs/AI-Usage-Log.xlsx).
+- [Submission Manifest](docs/Submission-Manifest.md) — single source of truth for the final commit, APK SHA-256, Release asset, test evidence and known open items.
+- [Submission Readiness Review](docs/Submission-Readiness-Review.md) — PR #14 merge record, six-member roles with git evidence, gap analysis and remaining submission items.
+- [JVM unit-test evidence (51 tests, 31 Dec 2026)](docs/test-evidence/unit-tests/README.md) — archived JUnit XML + Gradle HTML report from a forced re-run.
+- [Stakeholder interview templates](docs/research/stakeholder-interviews/README.md) — pending; no interviews have been collected yet.
+
 
 ---
 
@@ -204,7 +212,7 @@ Also register an Android client for the project in Google Cloud Console (package
 │  │  ├─ model/              Domain models, P0–P4 passability grades, weather snapshot and segment forecast models
 │  │  └─ ui/                 4 main tabs (default home: path forecast map), detail pages and safety guide page
 │  ├─ app/src/main/assets/   JSON configuration for UM campus facilities, P0–P4 scoring rules and the clearance workflow
-│  └─ app/src/main/res/      English / Chinese resources (729 entries each, strictly aligned 1:1)
+│  └─ app/src/main/res/      English / Chinese resources (730 entries each, strictly aligned 1:1)
 ├─ gateway/                  Zero-dependency Node.js DeepSeek reverse-proxy gateway and self-test scripts
 └─ screenshots/              Device screenshots of the current v2.1 flows (`v21_*`)
 ```

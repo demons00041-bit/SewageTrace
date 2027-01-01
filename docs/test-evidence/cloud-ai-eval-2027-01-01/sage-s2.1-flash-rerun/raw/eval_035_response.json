@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 24,\n \"level\": \"P1\",\n \"confidence\": \"low\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Narrow alley path appears dry and clear; black-and-white photo limits assessment of surface wetness.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Path surface shows uniform grey tone with no visible muddy runoff or standing water; monochrome image prevents true color assessment.\",\"score\":15},\n   {\"dimension\":\"floatables\",\"observation\":\"Dense overhanging foliage may shed leaves onto path, but no visible leaf litter, branches, or debris blocking the walkway or drain.\",\"score\":25},\n   {\"dimension\":\"foam_oil\",\"observation\":\"No reflective sheen, puddle glare, or foam visible on the path surface in this monochrome image.\",\"score\":10},\n   {\"dimension\":\"state\",\"observation\":\"Walkway appears fully exposed and passable with no standing floodwater, submerged kerbs, or blocked drains visible.\",\"score\":10},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Vegetation edges the path closely; possible damp or mossy verge near plants, but no clear algae slick visible.\",\"score\":30},\n   {\"dimension\":\"quality\",\"observation\":\"Black-and-white photo with soft focus and no scale reference; color-dependent wetness cues cannot be verified.\",\"score\":70}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736747,
+  "id": "chatcmpl-LaXCF9wkQcXTHLJavHFNiJ",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_5af2df1e-d77f-47d7-8d1d-dc90a350883e",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1763,
+    "completion_tokens": 286,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

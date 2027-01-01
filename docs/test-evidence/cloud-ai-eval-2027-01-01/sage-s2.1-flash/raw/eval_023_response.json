@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 8,\n \"level\": \"P0\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Dry cracked asphalt with faded red paint; no water, mud, or debris visible.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Dry grey asphalt with no muddy runoff or standing water; surface looks pale and dusty.\",\"score\":5},\n   {\"dimension\":\"floatables\",\"observation\":\"Only tiny bits of organic debris settled inside the cracks; no leaves, litter, or drain blockage visible.\",\"score\":10},\n   {\"dimension\":\"foam_oil\",\"observation\":\"No sheen, foam, or wet glare; the surface appears completely dry.\",\"score\":5},\n   {\"dimension\":\"state\",\"observation\":\"No floodwater or submerged kerbs; wide cracks and worn red paint but path remains passable.\",\"score\":10},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No moss or algae slick; a tiny weed sprout in one crack only.\",\"score\":5},\n   {\"dimension\":\"quality\",\"observation\":\"Sharp daylight close-up, but no scale reference or horizon; surface condition is still clearly readable.\",\"score\":30}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735953,
+  "id": "chatcmpl-ATRMqWicZG4uzkiTf45vj5",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_759bc18b-3677-46b4-929a-b204c80976d9",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1839,
+    "completion_tokens": 251,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 24,\n \"level\": \"P1\",\n \"confidence\": \"low\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Narrow alley path appears dry but darkened; black-and-white photo limits assessment of surface wetness.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Path surface looks uniformly dark grey with no visible muddy runoff or brown standing water; monochrome tone prevents true color check.\",\"score\":20},\n   {\"dimension\":\"floatables\",\"observation\":\"Dense overhanging foliage likely sheds leaves onto the walkway, but no distinct leaf piles or drain-blocking debris can be confirmed.\",\"score\":30},\n   {\"dimension\":\"foam_oil\",\"observation\":\"No reflective sheen, foam, or oily glare visible on the path surface in this image.\",\"score\":10},\n   {\"dimension\":\"state\",\"observation\":\"Walkway appears fully exposed with no standing floodwater, submerged kerbs, or blocked drains; a drain grate is faintly visible mid-path.\",\"score\":15},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Vegetation presses close to the path edges with possible damp moss or soil verge, but slip risk cannot be verified in monochrome.\",\"score\":25},\n   {\"dimension\":\"quality\",\"observation\":\"Black-and-white photo, shallow depth of field, and subject blocking the foreground reduce certainty about surface conditions.\",\"score\":60}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736087,
+  "id": "chatcmpl-sJbBZiKSYdxkZbKZiCFpDn",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_29950146-8cf5-41b6-98c6-67b96d6d8339",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1769,
+    "completion_tokens": 292,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

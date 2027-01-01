@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 8, \"level\": \"P0\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Dry pavement in front of a stone pub; no flooding, mud, or drain blockage visible.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Pavement appears uniformly grey with no muddy runoff or brown standing water.\", \"score\": 5}, {\"dimension\": \"state\", \"observation\": \"Walkway surface is dry and clear; no submerged kerbs or blocked drains in view.\", \"score\": 5}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735767,
+  "id": "chatcmpl-Z8m9Wh5gppCXhJN3fMEXaV",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_ef1dbe0a-e048-4210-8d35-b6ffb2f59247",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1716,
+    "completion_tokens": 128,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

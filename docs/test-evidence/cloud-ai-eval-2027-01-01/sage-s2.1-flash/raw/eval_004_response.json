@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 38,\n \"level\": \"P2\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"construction\",\n \"summary\": \"Tunnel walkway with wet dark asphalt, damp patches, and a large pipe/dewatering pump setup along the kerb.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Dark wet asphalt with greyish damp patches; no brown muddy runoff visible on the walking surface.\",\"score\":30},\n   {\"dimension\":\"floatables\",\"observation\":\"Scattered small debris bits and white paper-like litter near the pump; no major leaf or branch blockage.\",\"score\":25},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Damp sheen on dark asphalt with reflective wet glare in the lower area; no foam or rainbow oil sheen.\",\"score\":35},\n   {\"dimension\":\"state\",\"observation\":\"Surface is damp with shallow wet patches, no standing floodwater or submerged kerb; walkway remains passable.\",\"score\":30},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Yellowish algae/moss staining along the kerb edge and drain channel near the pipe outlet.\",\"score\":45},\n   {\"dimension\":\"quality\",\"observation\":\"Decent light and clear detail, but no human scale reference and tunnel perspective; certainty slightly reduced.\",\"score\":25}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735728,
+  "id": "chatcmpl-B23dXYEoNiEREBrtyTBJkg",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_984cd2ed-2897-4114-8a0b-1c2d70d5f096",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1754,
+    "completion_tokens": 277,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

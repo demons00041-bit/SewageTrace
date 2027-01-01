@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 18,\n \"level\": \"P1\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Wet rural road in rain with damp asphalt and faint reflections; no mud, debris, or flooding visible.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Asphalt is dark and wet but uniform in tone, with no brown runoff or soil wash visible on the road surface.\",\"score\":15},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, branches, or litter on the road; only faint rain streaks and a small yellow leaf fragment near the centre line.\",\"score\":10},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Light wet-weather sheen on the asphalt from active rain, but no oily rainbow sheen or foam.\",\"score\":20},\n   {\"dimension\":\"state\",\"observation\":\"Road surface is damp with thin water film; no standing floodwater, submerged kerbs, or blocked drains visible.\",\"score\":20},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Grassy verge at roadside appears wet but no algae slick or soft mud on the walkable surface is visible.\",\"score\":15},\n   {\"dimension\":\"quality\",\"observation\":\"Dim overcast light and rain haze reduce clarity, but lane markings and road texture remain discernible.\",\"score\":35}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735821,
+  "id": "chatcmpl-qznWXudSEHsYmkMMUzu2WN",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_d9062e16-1ce0-43ea-8a68-05774f52f3c6",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1761,
+    "completion_tokens": 284,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

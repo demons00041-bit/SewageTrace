@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 6, \"level\": \"P0\", \"confidence\": \"high\", \"suspected_type\": \"unknown\", \"summary\": \"Dry desert highway shoulder with clear asphalt, no standing water, mud, or drain blockage visible.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Dry grey asphalt and sandy gravel shoulder; no muddy runoff or murky water on the path\", \"score\": 5}, {\"dimension\": \"floatables\", \"observation\": \"Only scattered sand, small stones, and a few dry twigs on the verge; no leaves, litter, or debris blocking any drain\", \"score\": 5}, {\"dimension\": \"foam_oil\", \"observation\": \"Matte dry road surface with no reflective sheen, puddle glare, or foam\", \"score\": 5}, {\"dimension\": \"state\", \"observation\": \"Completely dry road and shoulder; no floodwater, submerged kerbs, or blocked drains\", \"score\": 5}, {\"dimension\": \"eutrophication\", \"observation\": \"No moss, algae, or soft wet earth on the sandy verge; surface looks firm and dry\", \"score\": 5}, {\"dimension\": \"quality\", \"observation\": \"Sharp daylight image with clear road surface and distant vehicles for scale\", \"score\": 15}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736651,
+  "id": "chatcmpl-vby4xR8pDDPLWd7eFLWPhZ",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_ecc2d3fd-2765-4c95-bb3c-22719f302c77",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1869,
+    "completion_tokens": 281,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 8,\n \"level\": \"P0\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Dry pavement outside a stone pub; no flooding, mud, or drain blockage visible.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Pavement appears dry grey concrete with no muddy runoff or standing water.\",\"score\":5},\n   {\"dimension\":\"floatables\",\"observation\":\"A few hanging baskets and a sandwich board near the wall, but no leaves or litter blocking the path.\",\"score\":10},\n   {\"dimension\":\"foam_oil\",\"observation\":\"No reflective sheen or foam; surface looks matte and dry.\",\"score\":5},\n   {\"dimension\":\"state\",\"observation\":\"Walkway fully visible and passable; no submerged kerbs or blocked drains.\",\"score\":5},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No moss or algae slick on the visible paving.\",\"score\":5},\n   {\"dimension\":\"quality\",\"observation\":\"Decent daylight and clear view, but no scale reference and not a campus path.\",\"score\":20}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736463,
+  "id": "chatcmpl-pEysokUMScCgWwnuXAWFHp",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_ed3b8f44-29d9-4bc1-8509-a9bc2416507d",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1822,
+    "completion_tokens": 234,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

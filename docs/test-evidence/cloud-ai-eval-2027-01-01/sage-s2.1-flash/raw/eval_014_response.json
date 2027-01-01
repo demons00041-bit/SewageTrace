@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 62, \"level\": \"P3\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Flooded walkway with large reflective puddles, scattered debris, and wet grass verge after rain.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Murky standing water with grey-blue sheen covering much of the paving; no obvious brown muddy runoff visible in the monochrome-toned image.\", \"score\": 55}, {\"dimension\": \"floatables\", \"observation\": \"Scattered dark debris, small twigs, and leaf fragments floating on the puddle surface and along the water's edge.\", \"score\": 50}, {\"dimension\": \"foam_oil\", \"observation\": \"Strong reflective glare on the wide standing puddle around the bench legs, suggesting a smooth oily-looking sheen on the water.\", \"score\": 65}, {\"dimension\": \"state\", \"observation\": \"Extensive standing floodwater submerging large sections of the paved walkway and lapping at the bench legs and grass verge.\", \"score\": 70}, {\"dimension\": \"eutrophication\", \"observation\": \"Wet grass and damp verge at the path edge; no distinct moss or algae slick visible on the paving itself.\", \"score\": 40}, {\"dimension\": \"quality\", \"observation\": \"Cool blue-toned, soft-focus image with shallow depth of field; path is identifiable but fine surface detail is limited.\", \"score\": 45}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735848,
+  "id": "chatcmpl-LsrkXbG7ie7BixQXGecqLG",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_7a220d97-87db-4921-8537-65f5c4ef8c91",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1795,
+    "completion_tokens": 318,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

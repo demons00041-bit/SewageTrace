@@ -1,0 +1,82 @@
+UM RainPath — in-app cloud end-to-end + FR4.3 positive branch + route preference (emulator, 1 Jan 2027)
+
+Device: emulator-5554, UmRainPath_AVD, Android 17 / API 37, sdk_gphone16k_x86_64
+App: com.umrainpath.app 2.1-demo (versionCode 5) — local Google-enabled rebuild
+     (66,326,508 bytes, SHA-256 4B5932578B27310D78C00CE8B9B18CBBD61389C6708B271A334F5482FACA58C7)
+Test window: 2027-01-01 01:44–02:04 Asia/Singapore
+
+A. Cloud credential configured in the app (Gateway mode)
+   Device token: st:… (51 chars, masked in screenshots/UI dumps; not recorded here)
+   Gateway URL:  http://192.168.100.177:8787  (host gateway/server.js on this machine)
+   Model:        Sage-S2.1-Flash
+   Connection test result: "Key accepted. / Gateway OK · Sage-S2.1-Flash · quota 48"
+   Engine mode on Me page: Auto (cloud first when configured); "Key configured".
+
+B. Host-side chain (only for this test; real key never enters the repository or APK)
+   App (CloudClassifier, proxyMode) -> POST gateway /v1/ai/analyze with X-ST-Token
+   -> gateway/server.js (UPSTREAM_OVERRIDE=http://127.0.0.1:8788, ALLOWED_MODELS=Sage-S2.1-Flash)
+   -> local shim _qa_tmp/gateway-run/shim_upstream.py (adds the real TokenPlan Bearer key)
+   -> https://discovery-api.intern-ai.org.cn/v1/chat/completions
+   Log: tokenplan-gateway-shim.log (no key or token values; only sizes, status, latency, prediction)
+
+C. In-app photo capture through the cloud path (01:55:30 +0800)
+   Request: 37,235 bytes, model_requested Sage-S2.1-Flash, max_tokens 2000, json_object,
+            content parts [text, image_url], image data URL 34,875 chars
+   Response: HTTP 200, response_model Sage-S2.1-Flash, completion_tokens 319, finish_reason stop,
+             elapsed 8,828 ms, prediction index 62 / level P3 / confidence low / is_road true
+   App result screen (02_cloud_result_p3_index62.png): Obstruction index 62/100,
+             P3 Flooded / difficult, Confidence Low · "Unclear surface hazard".
+   (Before cloud was configured the same demo scene gave local index 86 / P4 / Medium.)
+   Confirm P3 -> low-confidence gate: "Not filed — Confidence is low, so no maintenance ticket was
+             opened to prevent false alerts. It is saved locally — retake with better lighting and a
+             kerb or drain in frame." + "Back to retake" (03_low_confidence_not_filed.png).
+   Room DB (after, pulled via run-as; umrainpath_after.db):
+     reports count 11, tickets count 8
+     r-mybv846k-778  engine=cloud  index=62  level=R3  confidence=LOW  status=DRAFT  ticketId=null
+                     userId=u-mybqjnim  waterbodyName="Tasik Varsiti low path"  precision=50
+     r-mybv7wfz-92   engine=cloud  index=62  level=R3  confidence=LOW  status=DRAFT  ticketId=null
+                     (two Confirm taps were made; both saved as DRAFT, no ticket created)
+
+D. FR4.3 positive branch (re-check with fresh photo, score < 30 -> automatic clearance progress)
+   Ticket opened in Clearance feed: t-demo-6 "Lembah Pantai · storm drain overflow" (KL Flood & Civil
+   Defence Response), before: 55% "Clearing & repair" (stage TREATING).
+   Tapped "Re-check with dry-path sample (demo)" -> AutoClassifier used the cloud path (shim log 01:57:58):
+     request 29,019 bytes, content parts [text, image_url], image data URL 26,659 chars
+     HTTP 200, response_model Sage-S2.1-Flash, elapsed 3,262 ms,
+     prediction index 8 / level P0 / confidence low / is_road true
+   App result (04_recheck_cloud_clear.png): "Path looks clear / Index 8 · grade P0 · confidence 33% /
+     Engine: cloud".
+   Room DB after: tickets.t-demo-6 progress = 70 (was 55), stage = TREATING;
+     new ticket_logs row: id l-t-demo-6-1798739881439-t, ticketId t-demo-6, actorRoleKey
+     role_treatment_org, actorName "Municipal road crew", stage TREATING, progressAfter 70,
+     textKey log_treating_mid.
+   So the index < 30 && !isNonWater branch advanced clearance progress from 55 to 70.
+
+E. Route preference difference (Forecast -> "Heavy Rain Test" scenario: 32.0 mm/h, 95% rain, Now)
+   Forecast list at that moment (08_heavy_rain_forecast_list.png): 3 passable / 0 caution / 7 avoid.
+   Segment indexes: FSKTM–Faculty of Science Covered Link 29 P1 (14 min); Faculty of Science – Central
+   Library Spine 29 P1 (5 min); KK12 – KK5 Sheltered Link 17 P1 (5 min); DTC – Faculty of Science Paved
+   Link 53 P3 (8 min); KK5 – Faculty of Science Covered Arcade 52 P3 (18 min); DTC – Engineering
+   Elevated Covered Walk 50 P3 (6 min); FSKTM West Slope – Lingkungan Budi Path 73 P4 (16 min);
+   KK12 – Tasik Varsiti Lowland Road 92 P4 (16 min); Library – Engineering West Lowland Path 94 P4
+   (11 min); Tasik Varsiti Lakeside Trail 96 P4 (9 min).
+
+   Route KK5 -> TASIK (screenshots 05/06/07):
+     Covered walkways     : 26 min · 100% covered · worst P3
+                            KK5 – Faculty of Science Covered Arcade (Covered, 18 min, P3)
+                            DTC – Faculty of Science Paved Link (Covered, 8 min, P3)
+     Avoid mud & floods   : 21 min · 24% covered · worst P4
+                            KK12 – KK5 Sheltered Link (Covered, 5 min, P1)
+                            KK12 – Tasik Varsiti Lowland Road (Open, 16 min, P4)
+     Balanced             : 21 min · 24% covered · worst P4 (same two segments as Avoid mud & floods)
+   Same-preference results for other pairs (no difference observed):
+     FSKTM -> LIBRARY    : all three prefs -> 19 min · 100% covered · worst P1
+                           (FSKTM – Faculty of Science Covered Link + Faculty of Science – Central Library Spine)
+     LIBRARY -> ENGINEERING: all three prefs -> 11 min · 0% covered · worst P4
+                           (Library – Engineering West Lowland Path)
+
+F. Cosmetic observation
+   The result screen and ticket detail print "Model: deepseek-flash" (and Report tab shows
+   "Online · deepseek-flash") because AnalysisResult.engineLabel() / cloudEngineName return
+   Settings.MODEL ("deepseek-flash") regardless of the gateway model. The request actually sent
+   Sage-S2.1-Flash (see shim log). No functional impact observed.

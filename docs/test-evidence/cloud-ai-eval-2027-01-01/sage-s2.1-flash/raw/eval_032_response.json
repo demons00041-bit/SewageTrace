@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 18,\n \"level\": \"P1\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Night view of a tram plaza and road with light trails; surfaces look damp but no flooding or mud is visible.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Paved plaza and road surfaces appear dark and damp with no brown runoff or muddy wash visible.\",\"score\":15},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, litter, or debris blocking the walkway or drains; plaza looks largely clear.\",\"score\":10},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Light trails and lamp glare create sheen-like reflections on the road, but no distinct oil sheen or foam is visible.\",\"score\":25},\n   {\"dimension\":\"state\",\"observation\":\"No standing floodwater or submerged kerbs; tram tracks and walkway appear passable.\",\"score\":10},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No moss or algae slick discernible on the paved surfaces in this night shot.\",\"score\":10},\n   {\"dimension\":\"quality\",\"observation\":\"Long-exposure night photo with glare and limited surface detail, reducing certainty of surface conditions.\",\"score\":55}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736054,
+  "id": "chatcmpl-Jko46vA8PS9AhiyUcjEbMe",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_20367cef-6d0b-47e0-9072-7bb46dc97696",
+  "usage": {
+    "prompt_tokens": 1329,
+    "total_tokens": 1591,
+    "completion_tokens": 262,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

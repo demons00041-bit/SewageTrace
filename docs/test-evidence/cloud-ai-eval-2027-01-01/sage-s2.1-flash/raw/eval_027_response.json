@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 18, \"level\": \"P1\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Dry desert highway with distant mirage-like water sheen; no real flooding on the passable road surface.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Dry grey asphalt with no muddy runoff; only faint bluish reflective patches far ahead resembling a mirage\", \"score\": 10}, {\"dimension\": \"state\", \"observation\": \"Road surface clear and passable; apparent distant water is a mirage effect, no submerged kerbs or blocked drains visible\", \"score\": 15}, {\"dimension\": \"floatables\", \"observation\": \"No leaves, litter, or debris on the road; roadside gravel and sparse shrubs only\", \"score\": 5}, {\"dimension\": \"foam_oil\", \"observation\": \"Slight reflective sheen on distant pavement from heat shimmer, no oil slick or foam on the near lane\", \"score\": 15}, {\"dimension\": \"eutrophication\", \"observation\": \"No moss or algae; dry sandy shoulders with desert vegetation\", \"score\": 5}, {\"dimension\": \"quality\", \"observation\": \"Sharp daylight image with clear lane markings and a truck for scale; slight haze in the distance only\", \"score\": 15}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735994,
+  "id": "chatcmpl-A5hp64KVrkKwagjQcZcwzk",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_33937e27-828f-4acf-b015-6b16bc8f519a",
+  "usage": {
+    "prompt_tokens": 1921,
+    "total_tokens": 2207,
+    "completion_tokens": 286,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

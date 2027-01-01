@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 4,\n \"level\": \"P0\",\n \"confidence\": \"high\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Dry asphalt road with clear markings; no water, mud, or debris on the carriageway.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Asphalt is dry and uniform grey with no muddy runoff or standing water visible.\",\"score\":5},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, litter, or debris on the road; roadside gravel verge is clear of blockage.\",\"score\":5},\n   {\"dimension\":\"foam_oil\",\"observation\":\"No reflective sheen or slippery glare on the dry road surface.\",\"score\":5},\n   {\"dimension\":\"state\",\"observation\":\"Roadway fully dry with no floodwater, submerged kerbs, or blocked drains.\",\"score\":5},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Arid rocky roadside with no moss, algae slick, or soft muddy verge.\",\"score\":5},\n   {\"dimension\":\"quality\",\"observation\":\"Sharp daylight image with clear road surface and scale reference.\",\"score\":10}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736610,
+  "id": "chatcmpl-7zEUAezZ829Q65TH4Hg5Aj",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_35523dc7-ec82-4098-84e9-fd0784037338",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1715,
+    "completion_tokens": 238,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

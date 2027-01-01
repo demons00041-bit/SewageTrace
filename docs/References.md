@@ -2,7 +2,7 @@
 
 **WIA2007 Mobile Application Development · Group Project · SDG 13 Target 13.3**
 
-> Purpose: provide real, searchable sources for the final report, in a consistent **APA 7th edition** style, with links verified by web search/fetch on **31 December 2026**. Numbers in square brackets are only for navigation in this document; in the report use author–date citations (e.g. `(United Nations, n.d.)`, `(New Straits Times, 2026)`).
+> Purpose: provide real, searchable sources for the final report, in a consistent **APA 7th edition** style, with links verified by web search/fetch on **31 December 2026**. Items [29]–[33] were verified against the Crossref metadata record (title, authors, journal/proceedings, volume/issue, pages/article number, year and DOI) on the same date. Numbers in square brackets are only for navigation in this document; in the report use author–date citations (e.g. `(United Nations, n.d.)`, `(New Straits Times, 2026)`).
 
 ---
 
@@ -42,6 +42,30 @@ These are real news items found via web search; use 1–3 of them in the Introdu
     - Reports fallen trees blocking roads in central Kuala Lumpur after heavy rain — supports the fallen-tree hazard mentioned in the app.
 
 > Tip: in APA 7, when no individual author is by-lined, use the news organisation as author. For Chinese-language sources, keep the original title and add a bracketed English translation if your report is in English, e.g. `Sin Chew Daily. (2026, November 2). Haoyu guojing, Long liangdi dashu daota… [Heavy rain sweeps through; large trees fall at two locations in KL…]`.
+
+## 2A. Peer-reviewed journal and conference papers
+
+These are verified peer-reviewed sources for the academic framing of the problem, the mobile-reporting approach and the user-experience evaluation. Use only the items you actually cite in the report body.
+
+29. Massam, A., Smith, H., Filipova, V., Waller, S., Muhamad, N., & Pereira, J. J. (2023). Flood risk in Kuala Lumpur, Malaysia: A consideration of flood defences in a broadscale hydraulic model. *Journal of Flood Risk Management, 16*(3), Article e12907. https://doi.org/10.1111/jfr3.12907
+    - What it supports: KL flood risk is shaped by local-scale defence infrastructure and hydraulic modelling; incorporating defences changed the estimated fluvial flood extent substantially, and the model was validated against known flood-risk zones. Use to justify a campus-scale, location-specific passability view rather than relying only on a city-wide rain forecast.
+    - Suggested in-text placement: **Introduction / Problem Context**, after the description of Kuala Lumpur / UM flood events: *"Flood risk in Kuala Lumpur is not uniform: local-scale defence infrastructure and site-specific conditions substantially change which areas are exposed (Massam et al., 2023)."*
+
+30. Ibrahim, I., Ab Ghani, N., & Asmawi, M. Z. (2024). Flood susceptibility assessment using multi-criteria analysis: Case study in Selangor, Putrajaya, and Kuala Lumpur. *IOP Conference Series: Earth and Environmental Science, 1412*(1), Article 012009. https://doi.org/10.1088/1755-1315/1412/1/012009
+    - What it supports: a GIS-based multi-criteria assessment found widespread flood susceptibility in Selangor, Kuala Lumpur and Putrajaya, with a large share of the study area classified as high or very high susceptibility. Use as regional evidence that urban flood exposure is a persistent planning problem in the Klang Valley.
+    - Suggested in-text placement: **Introduction / Problem Context**, alongside the news reports: *"Regional flood-susceptibility mapping places a substantial share of the Klang Valley, including Kuala Lumpur, in high or very high susceptibility classes (Ibrahim et al., 2024)."*
+
+31. Sulistyo, T., Kusumayudha, S. B., Cahyadi, T. A., & Fajar, R. A. (2025). Mobile and web-based application as a tool for flood data collection based on citizen science. *Earth Science Informatics, 18*(2), Article 344. https://doi.org/10.1007/s12145-024-01664-1
+    - What it supports: mobile and web applications can collect flood data through citizen science; use to motivate the **photo-reporting / community-contribution** design and the discussion of data quality and verification.
+    - Suggested in-text placement: **System Requirements / Design** (FR2 photo reporting, FR4 community clearance) and **Impact / Future Work**: *"Mobile and web applications have been used to collect flood observations through citizen science (Sulistyo et al., 2025); UM RainPath adapts this idea to campus path hazards with manual grade confirmation and duplicate checks."*
+
+32. Meléndez-Landaverde, E. R., & Sempere-Torres, D. (2025). A user experience evaluation of a mobile application for disseminating site-specific impact-based flood warnings: The A4alerts app. *Journal of Flood Risk Management, 18*(1), Article e12951. https://doi.org/10.1111/jfr3.12951 (First published online 2023)
+    - What it supports: end-user experience evaluation of a flood-warning mobile app across usefulness, functional appropriateness and adoption; use to justify the team's user-feedback and usability-testing approach and to discuss actionable, localised warnings.
+    - Suggested in-text placement: **Testing and Validation / User Study** or **Design & Usability**: *"Prior work on flood-warning apps shows that usefulness and adoption depend on how well app functions fit users' emergency actions (Meléndez-Landaverde & Sempere-Torres, 2025); our nine-user feedback therefore asked participants to react to specific app functions rather than only to rate the concept."*
+
+33. Castro, U., Avila, J., Sustaita, C. V., Hernandez, M. A., Larios, V. M., Villanueva-Rosales, N., Mondragon, O., Cheu, R. L., & Maciel, R. (2019). Towards smart mobility during flooding events in urban areas using crowdsourced information. In *2019 IEEE International Smart Cities Conference (ISC2)* (pp. 154–159). IEEE. https://doi.org/10.1109/ISC246665.2019.9071781
+    - What it supports: crowdsourced information can inform urban mobility during flooding, where coarse weather forecasts cannot tell residents which streets are passable. Use to motivate the combination of community reports with route guidance.
+    - Suggested in-text placement: **Introduction / Problem Context** or **System Requirements / Design** (FR1.3 + FR3/FR4): *"Flooding obstructs urban mobility, and crowdsourced street-level information can complement coarse weather forecasts (Castro et al., 2019); UM RainPath combines student reports with a rainy-day route planner."*
 
 ---
 
@@ -95,8 +119,8 @@ All items in §§1–3 above were found through web search and have stable URLs 
 
 ### 4.5 Current team status (31 December 2026)
 
-- The nine-user testing report is archived at [UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx); the team confirmed the testing is real and participant consent has been obtained.
-- Stakeholder interviews are being recorded on video and will be uploaded later. Once available, cite them using the personal-communication format in §4.1 (unless published online, in which case use §4.2) and place the recordings/transcripts in an appendix; do not claim findings before they are uploaded.
+- The nine-user testing report is archived at [UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx) (English) and [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) (Chinese original); the team confirmed the testing is real and participant consent has been obtained. The structured nine-user records and the report generator are archived under [docs/test-evidence/user-testing/raw](test-evidence/user-testing/raw/README.md) with a note on provenance and consent scope.
+- Stakeholder interviews are being recorded on video and will be uploaded later. The working folder, consent information sheet, interview guide and record template are at [docs/research/stakeholder-interviews](research/stakeholder-interviews/README.md). Once material is available, cite it using the personal-communication format in §4.1 (unless published online, in which case use §4.2) and place the recordings/transcripts in an appendix; do not claim findings before they are uploaded.
 
 ---
 
@@ -104,10 +128,10 @@ All items in §§1–3 above were found through web search and have stable URLs 
 
 | Report section | Useful sources |
 | --- | --- |
-| Introduction / Problem Context | [1], [2] (SDG 13 & 13.3), [10]–[12] (UM flash-flood news), [13]–[14] (KL flooding/fallen trees), [4]–[6] (UM sustainability commitments) |
-| System Requirements / Design | [15]–[21] (Android/Compose/Material/WCAG), [22]–[28] (data sources and technologies) |
-| Implementation & Testing | [15]–[19] (Compose, Room, Credential Manager, Keystore), [22]–[27] (weather/maps/AI/Openverse), [28] (MetMalaysia as future official data) |
-| Impact, Limitations, Future Work & Ethics | [2], [4]–[7] (UM policies and sustainability reporting), [8]–[9] (climate policy & PDPA), [28] (MetMalaysia) |
+| Introduction / Problem Context | [1], [2] (SDG 13 & 13.3), [10]–[12] (UM flash-flood news), [13]–[14] (KL flooding/fallen trees), [29], [30] (KL flood risk & susceptibility), [33] (crowdsourced mobility during floods), [4]–[6] (UM sustainability commitments) |
+| System Requirements / Design | [15]–[21] (Android/Compose/Material/WCAG), [22]–[28] (data sources and technologies), [31] (citizen-science flood data collection), [33] (crowdsourced mobility), [32] (UX evaluation of a flood-warning app) |
+| Implementation & Testing | [15]–[19] (Compose, Room, Credential Manager, Keystore), [22]–[27] (weather/maps/AI/Openverse), [28] (MetMalaysia as future official data), [32] (usability/user-experience evaluation) |
+| Impact, Limitations, Future Work & Ethics | [2], [4]–[7] (UM policies and sustainability reporting), [8]–[9] (climate policy & PDPA), [28] (MetMalaysia), [29]–[33] (site-specific flood risk, citizen science, adoption) |
 | Interviews / user testing | §4 of this document (personal communications + appendix); nine-user report archived in `test-evidence/user-testing/`; stakeholder interview videos in production and to be uploaded later |
 
 ---
@@ -118,5 +142,5 @@ These are the team's own documents and should be referenced as project documenta
 
 - WIA2007 Mobile Application Development Group Project 2026/2027 S1 brief (CTK, course document).
 - `README.md`, `docs/Functional-Requirements.md`, `docs/Requirements-Specification.md`, `docs/Design-Document.md`, `docs/Non-Functional-Testing.md`, `docs/AI-Performance.md`, `docs/Implementation-and-Testing-Evidence.md`.
-- [UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx) (archived user-testing report — confirmed real and consented by the team; attach as appendix if cited).
+- [UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx) (English) and [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) (Chinese original) (archived user-testing report — confirmed real and consented by the team; attach as appendix if cited).
 - Stakeholder interview videos — currently being recorded and to be uploaded later; cite per §4 once available and attach as an appendix.

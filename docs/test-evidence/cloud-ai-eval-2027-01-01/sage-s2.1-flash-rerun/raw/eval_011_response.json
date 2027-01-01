@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 22, \"level\": \"P1\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Damp paved walkway with wet sheen and scattered debris, but passable.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Pavement is grey concrete with darker damp patches; no muddy runoff or brown standing water visible on the walking surface.\", \"score\": 15}, {\"dimension\": \"floatables\", \"observation\": \"Small dark specks and a few scattered leaves/twigs on the slabs, but no significant blockage of the path or any drain.\", \"score\": 20}, {\"dimension\": \"foam_oil\", \"observation\": \"Wet surface glare visible on damp slabs in the distance; no reflective sheen, foam, or oily film on puddles.\", \"score\": 20}, {\"dimension\": \"state\", \"observation\": \"Walkway is mostly dry to damp with no standing floodwater, submerged kerbs, or blocked drains; fully passable.\", \"score\": 15}, {\"dimension\": \"eutrophication\", \"observation\": \"Grass and low vegetation at the verge look wet; no visible moss or algae slick on the paved surface itself.\", \"score\": 20}, {\"dimension\": \"quality\", \"observation\": \"Daylight photo with clear scale reference (person), but overcast flat light and some distance to the wettest areas limit certainty slightly.\", \"score\": 30}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736504,
+  "id": "chatcmpl-2cDCyJK579eMn54HeEZwcz",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_6e655ec3-42b5-48f3-a4bc-d07d31bee489",
+  "usage": {
+    "prompt_tokens": 1921,
+    "total_tokens": 2238,
+    "completion_tokens": 317,
+    "prompt_tokens_details": {
+      "cached_tokens": 1920
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}
