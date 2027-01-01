@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 92,\n \"level\": \"P4\",\n \"confidence\": \"high\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Fast-flowing muddy floodwater covers the entire street, submerging kerbs and reaching vehicle wheels.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Turbid brown floodwater with visible sediment churn covers the whole road surface.\",\"score\":95},\n   {\"dimension\":\"floatables\",\"observation\":\"Churning water carries suspended debris and foam patches; no large blockages visible but flow is strong.\",\"score\":70},\n   {\"dimension\":\"foam_oil\",\"observation\":\"White foam streaks and turbulent ripples across the muddy water surface indicate fast runoff.\",\"score\":75},\n   {\"dimension\":\"state\",\"observation\":\"Deep, fast-moving floodwater submerges the kerb and spans the full street width; impassable to pedestrians.\",\"score\":95},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No distinct algae or moss visible; submerged surfaces prevent assessment.\",\"score\":40},\n   {\"dimension\":\"quality\",\"observation\":\"Sharp daylight image with clear scale reference from vehicles and buildings.\",\"score\":10}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735717,
+  "id": "chatcmpl-YiNqaRiXP5GQ2gqVRdnNrT",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_bc9258e8-1018-4f54-8e4a-a59b98673830",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1834,
+    "completion_tokens": 246,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

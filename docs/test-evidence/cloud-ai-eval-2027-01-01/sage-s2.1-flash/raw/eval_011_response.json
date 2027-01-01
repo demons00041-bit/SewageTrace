@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 24,\n \"level\": \"P1\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Damp paved walkway with wet sheen and scattered debris, but passable.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Pavement is grey concrete with no muddy runoff or brown standing water visible.\",\"score\":15},\n   {\"dimension\":\"floatables\",\"observation\":\"Small dark specks and minor scattered debris on the slabs, no drain blockage seen.\",\"score\":20},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Damp surface with slight wet glare on the concrete, no oily sheen or foam.\",\"score\":25},\n   {\"dimension\":\"state\",\"observation\":\"Surface is wet but no standing floodwater, submerged kerbs, or blocked drains visible.\",\"score\":20},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Grass and low vegetation at the verge, no algae slick or soft mud on the walkway itself.\",\"score\":25},\n   {\"dimension\":\"quality\",\"observation\":\"Overcast daylight, decent detail, but the person blocks part of the path view.\",\"score\":30}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735815,
+  "id": "chatcmpl-eQex2GHnkMhJrLfQouhsWL",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_3ec254c8-35a7-47ea-9cb2-92d3584e2683",
+  "usage": {
+    "prompt_tokens": 1921,
+    "total_tokens": 2171,
+    "completion_tokens": 250,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

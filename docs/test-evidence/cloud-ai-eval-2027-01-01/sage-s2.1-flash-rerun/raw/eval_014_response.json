@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 62, \"level\": \"P3\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Large murky puddles cover the walkway with wet reflective glare and scattered debris near a bench.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Murky grey standing water spreads across the pavement with dark sediment patches on the wet surface.\", \"score\": 65}, {\"dimension\": \"floatables\", \"observation\": \"Scattered leaves, twigs, and small debris float in the puddles and collect along the grassy edge.\", \"score\": 55}, {\"dimension\": \"foam_oil\", \"observation\": \"Strong reflective sheen on the standing water and glossy wet glare over the pavement.\", \"score\": 60}, {\"dimension\": \"state\", \"observation\": \"Wide standing water covers much of the walkway around the bench legs, forcing a detour.\", \"score\": 70}, {\"dimension\": \"eutrophication\", \"observation\": \"Wet grass and damp verge border the flooded pavement, likely slippery at the edges.\", \"score\": 45}, {\"dimension\": \"quality\", \"observation\": \"Cool blue tone and shallow depth of field reduce certainty but the flooding is clearly visible.\", \"score\": 35}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736531,
+  "id": "chatcmpl-USxDYwzQiHbZgj4pCWuikg",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_6ba1dfee-dad8-491a-a557-d0197bbf9248",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1751,
+    "completion_tokens": 274,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

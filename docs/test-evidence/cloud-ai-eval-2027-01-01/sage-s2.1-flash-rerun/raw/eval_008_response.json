@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 38, \"level\": \"P2\", \"confidence\": \"low\", \"suspected_type\": \"unknown\", \"summary\": \"Rain-soaked city street seen through a wet window; glare and blur limit assessment of surface passability.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Wet asphalt appears dark and glossy with bluish-grey sheen; no distinct muddy runoff visible through the rain-streaked glass.\", \"score\": 30}, {\"dimension\": \"floatables\", \"observation\": \"No leaves, branches, or litter discernible on the road surface; visibility too poor to confirm drain blockage.\", \"score\": 25}, {\"dimension\": \"foam_oil\", \"observation\": \"Strong reflective glare from vehicle lights and neon signs on the wet road surface suggests possible oily sheen or standing water.\", \"score\": 55}, {\"dimension\": \"state\", \"observation\": \"Road appears wet with possible shallow puddles reflecting lights, but no submerged kerbs or flooded bottlenecks can be confirmed.\", \"score\": 40}, {\"dimension\": \"eutrophication\", \"observation\": \"No moss, algae, or muddy verge visible; scene is a built-up urban road corridor.\", \"score\": 10}, {\"dimension\": \"quality\", \"observation\": \"Photo taken through rain-covered glass at dusk with heavy blur, streaks, and low light, greatly limiting certainty.\", \"score\": 75}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736471,
+  "id": "chatcmpl-AyXZDe4bYWYpumrHuJo2tf",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_31390e04-844d-47fb-bba3-1fc631e5def4",
+  "usage": {
+    "prompt_tokens": 1440,
+    "total_tokens": 1746,
+    "completion_tokens": 306,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

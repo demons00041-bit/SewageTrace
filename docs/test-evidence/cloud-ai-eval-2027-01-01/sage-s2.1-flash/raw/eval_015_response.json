@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 38,\n \"level\": \"P2\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Gravel road with large reflective rain puddles and wet mud, but passable on foot with care.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Wet brown muddy patches and murky standing water reflecting the sky cover parts of the gravel surface.\",\"score\":55},\n   {\"dimension\":\"floatables\",\"observation\":\"Scattered grass debris and small organic bits at puddle edges, no large blockages or litter visible.\",\"score\":30},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Strong sky glare and sheen on the large puddles, no foam or oily rainbow film apparent.\",\"score\":40},\n   {\"dimension\":\"state\",\"observation\":\"Shallow puddles across the path with wet mud, no submerged kerbs or impassable bottleneck; path remains passable.\",\"score\":35},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Lush wet grass and soft muddy verges flanking the path, potential slip hazard at edges.\",\"score\":45},\n   {\"dimension\":\"quality\",\"observation\":\"Sharp daylight image with clear scale reference, though no people or vehicles for exact sizing.\",\"score\":15}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735858,
+  "id": "chatcmpl-nLwYBVGPkN7gEsC2q7m7Ue",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_de62b6db-b7fd-4ca0-b1f4-8ac7efdc2321",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1744,
+    "completion_tokens": 267,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

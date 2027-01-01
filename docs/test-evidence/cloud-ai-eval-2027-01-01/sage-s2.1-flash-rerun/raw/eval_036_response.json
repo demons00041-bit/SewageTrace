@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 12, \"level\": \"P0\", \"confidence\": \"low\", \"suspected_type\": \"unknown\", \"summary\": \"Severely out-of-focus night cityscape; no path surface, water, mud, or drain visible.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"No walkway surface discernible; only blurred dark tones and city-light bokeh, no muddy runoff visible.\", \"score\": 5}, {\"dimension\": \"state\", \"observation\": \"No standing water, submerged kerb, or blocked drain can be confirmed; surface state is indeterminate due to blur.\", \"score\": 10}, {\"dimension\": \"floatables\", \"observation\": \"No leaves, litter, or debris identifiable anywhere in the frame.\", \"score\": 5}, {\"dimension\": \"foam_oil\", \"observation\": \"Light glare and bokeh from traffic and buildings, but no reflective puddle sheen or foam on any surface.\", \"score\": 10}, {\"dimension\": \"eutrophication\", \"observation\": \"No moss, algae slick, or soft muddy verge visible.\", \"score\": 5}, {\"dimension\": \"quality\", \"observation\": \"Extreme blur with no scale reference or clear ground plane; photo is nearly useless for passability assessment.\", \"score\": 95}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736774,
+  "id": "chatcmpl-ePAkZX6rwfxV6H2gmZRzJj",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_5f200b95-1375-4826-86cd-939f554c64fd",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1758,
+    "completion_tokens": 281,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 62, \"level\": \"P3\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Cobblestone path with large murky brown puddles reflecting a building, wet reflective sheen and scattered wet leaves.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Murky brown standing water pooled between cobblestones, with soil-tinted reflections of an ochre building\", \"score\": 75}, {\"dimension\": \"floatables\", \"observation\": \"Wet leaf litter and small debris scattered across stones and floating in puddles, no drain visible\", \"score\": 45}, {\"dimension\": \"foam_oil\", \"observation\": \"Strong reflective sheen on standing water and glossy wet stone surfaces\", \"score\": 60}, {\"dimension\": \"state\", \"observation\": \"Extensive standing water covering much of the walkway, cobbles submerged but path still traceable\", \"score\": 65}, {\"dimension\": \"eutrophication\", \"observation\": \"Damp stones with dark wet patches suggesting algae or slime, slippery surface likely\", \"score\": 55}, {\"dimension\": \"quality\", \"observation\": \"Close-up oblique view with no scale reference, but sharp detail and good daylight\", \"score\": 35}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735789,
+  "id": "chatcmpl-hSFPTRSfQcUfkyfRsnxnEm",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_b1bedc0e-0a13-418a-9b59-4636d0b64987",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1866,
+    "completion_tokens": 278,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

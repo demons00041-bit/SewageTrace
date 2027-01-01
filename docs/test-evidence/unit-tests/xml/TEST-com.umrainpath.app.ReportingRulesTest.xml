@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.umrainpath.app.ReportingRulesTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-31T15:26:05.807Z" hostname="江珺的苍龙16ULT" time="0.008">
+  <properties/>
+  <testcase name="duplicateUsesLatestMatchAndIncludesThe24HourBoundary" classname="com.umrainpath.app.ReportingRulesTest" time="0.006"/>
+  <testcase name="p3AndP4AllowTwoTicketsButOnlyOnePointAtDefaultPrecision" classname="com.umrainpath.app.ReportingRulesTest" time="0.0"/>
+  <testcase name="fiveReportsStillLimitNewLocationsForARollingDay" classname="com.umrainpath.app.ReportingRulesTest" time="0.001"/>
+  <testcase name="onlyEligibleReportsFromTheSameUserCanSuppressAPoint" classname="com.umrainpath.app.ReportingRulesTest" time="0.0"/>
+  <testcase name="p4UsesTasikWatchpointAndKeepsCampusPrimaryWithExternalReferral" classname="com.umrainpath.app.ReportingRulesTest" time="0.001"/>
+  <testcase name="changingWindowDoesNotTurnARepeatIntoANewPoint" classname="com.umrainpath.app.ReportingRulesTest" time="0.0"/>
+  <testcase name="ticketLimitUses200MetresAndIgnoresOtherPeopleDraftsAndRejections" classname="com.umrainpath.app.ReportingRulesTest" time="0.0"/>
+  <testcase name="campusThresholdCountsPeopleWithPointsByReportLocationAndWindow" classname="com.umrainpath.app.ReportingRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

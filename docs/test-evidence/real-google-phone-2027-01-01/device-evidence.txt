@@ -1,0 +1,10 @@
+﻿Device: TD Tech M40 (EVER521B05000991), model TDT-MA01, Android 10 (API 29)
+APK under test: local Google-enabled debug build, 66,326,508 bytes, SHA-256 4B5932578B27310D78C00CE8B9B18CBBD61389C6708B271A334F5482FACA58C7
+Google packages on phone (gms/vending/gsf/google): 0
+
+UI result after tapping "Sign in with Google" with consent ticked:
+Google sign-in failed - check network and OAuth SHA-1 setup (getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added)
+
+Logcat excerpt:
+01-01 01:05:21.414 22711 22711 W GooglePlayServicesUtil: com.umrainpath.app requires the Google Play Store, but it is missing.
+01-01 01:05:39.197 22711 22711 W GooglePlayServicesUtil: com.umrainpath.app requires the Google Play Store, but it is missing.

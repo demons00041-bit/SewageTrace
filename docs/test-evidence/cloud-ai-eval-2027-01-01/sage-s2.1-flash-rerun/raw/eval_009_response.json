@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 62, \"level\": \"P3\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Cobblestone path with large murky brown puddles reflecting a building, passable but heavily waterlogged.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Murky brown standing water pooled between stones, with soil wash visible on wet stone surfaces\", \"score\": 75}, {\"dimension\": \"floatables\", \"observation\": \"Small scattered debris and fine sediment on stones and in water, no large branch or litter blockage\", \"score\": 40}, {\"dimension\": \"foam_oil\", \"observation\": \"Strong reflective sheen on the calm puddle surface giving a glossy, slippery-looking glare\", \"score\": 60}, {\"dimension\": \"state\", \"observation\": \"Extensive standing water covering much of the walkway, stones partially submerged but path still traceable\", \"score\": 65}, {\"dimension\": \"eutrophication\", \"observation\": \"Damp darkened stone surfaces and wet edges suggesting slippery algae or moss film\", \"score\": 45}, {\"dimension\": \"quality\", \"observation\": \"Close-up framing with no scale reference and flat overcast light, limiting certainty of depth and extent\", \"score\": 55}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736486,
+  "id": "chatcmpl-CiM7CeVNTRaLyycjMv28si",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_688315a9-b8a4-44eb-ba9a-a16c0a07b80d",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1866,
+    "completion_tokens": 278,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

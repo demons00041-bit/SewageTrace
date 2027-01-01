@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 34,\n \"level\": \"P2\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Wet night street with reflective sheen and shallow puddles, but tram tracks and walkway remain passable.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Dark wet asphalt with light reflections; no brown muddy runoff or soil wash visible on the road surface.\",\"score\":25},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, branches, litter, or drain-blocking debris visible on the wet pavement or roadside.\",\"score\":15},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Strong glossy reflections and slick glare across the asphalt suggest a wet, possibly oily sheen near the tram tracks.\",\"score\":55},\n   {\"dimension\":\"state\",\"observation\":\"Shallow reflective puddles and damp surface, but no submerged kerbs or impassable flooding; pedestrians walk freely.\",\"score\":35},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No moss or algae slick visible; pavement appears to be hard urban asphalt with no soft muddy verge.\",\"score\":20},\n   {\"dimension\":\"quality\",\"observation\":\"Night shot with motion blur, grain, and foreground obstruction, reducing certainty of surface details.\",\"score\":55}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736713,
+  "id": "chatcmpl-vp6YQGZkvE3XSPDWVxVpHW",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_13b76121-2a78-442d-a848-b4f4ecc56bac",
+  "usage": {
+    "prompt_tokens": 1777,
+    "total_tokens": 2046,
+    "completion_tokens": 269,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

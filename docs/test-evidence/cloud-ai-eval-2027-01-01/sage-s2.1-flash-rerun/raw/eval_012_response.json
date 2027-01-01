@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 24,\n \"level\": \"P1\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Wet rural road in foggy rain; damp asphalt with no visible flooding, mud, or drain blockage.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Asphalt appears dark and wet but no brown runoff or muddy water visible on the road surface.\",\"score\":15},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, branches, or litter visible on the road or roadside; fog limits distant detail.\",\"score\":10},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Slight wet sheen on asphalt from rain, but no reflective oily puddles or foam present.\",\"score\":20},\n   {\"dimension\":\"state\",\"observation\":\"Road surface damp with no standing water, submerged kerbs, or blocked drains; lane markings clearly visible.\",\"score\":20},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Roadside grass verge visible but no algae slick or soft mud on the walkable surface.\",\"score\":15},\n   {\"dimension\":\"quality\",\"observation\":\"Foggy, dim conditions reduce distant visibility, but road surface and markings remain discernible.\",\"score\":35}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736511,
+  "id": "chatcmpl-hCTz77s2FNA9rACEGYmAxY",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_61c9cf89-788e-4e06-b718-d5ad7fde5401",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1740,
+    "completion_tokens": 263,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

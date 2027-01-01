@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.umrainpath.app.MarkerAndCampusTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-31T15:26:05.773Z" hostname="江珺的苍龙16ULT" time="0.004">
+  <properties/>
+  <testcase name="update_manualMarker_changesLevelItself" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.001"/>
+  <testcase name="referral_isAlwaysAnExternalAuthority" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.001"/>
+  <testcase name="offCampusReport_goesToExternalAuthority" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.0"/>
+  <testcase name="geofence_boundaries" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.0"/>
+  <testcase name="reportInTicket_canBeEdited_butNotMovedOrDeleted" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.0"/>
+  <testcase name="campusReport_goesToNearestCampusUnit" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.0"/>
+  <testcase name="create_makesManualDraftWithManualLevel" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.0"/>
+  <testcase name="coarseLocation_snapsToSelectedGrid_regardlessOfRounding" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.0"/>
+  <testcase name="move_and_delete_ownDraft" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.0"/>
+  <testcase name="othersMarkers_cannotBeTouched" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.0"/>
+  <testcase name="update_photoReport_keepsAiVerdict_andRoutesByMax" classname="com.umrainpath.app.MarkerAndCampusTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

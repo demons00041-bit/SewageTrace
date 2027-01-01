@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\":false,\"index\":78,\"level\":\"P4\",\"confidence\":\"medium\",\"suspected_type\":\"unknown\",\"summary\":\"Flooded track bed beside station platform with murky brown standing water being pumped out.\",\"evidence\":[{\"dimension\":\"color\",\"observation\":\"Murky brown standing water covering the track bed, dark sediment-laden appearance\",\"score\":85},{\"dimension\":\"floatables\",\"observation\":\"Debris and litter scattered on water surface and along track edge\",\"score\":55},{\"dimension\":\"foam_oil\",\"observation\":\"Reflective sheen on water surface near platform edge\",\"score\":60},{\"dimension\":\"state\",\"observation\":\"Track bed submerged under standing floodwater, workers pumping water out\",\"score\":90},{\"dimension\":\"eutrophication\",\"observation\":\"Dark wet surfaces and possible algae/slippery film on track structures\",\"score\":50},{\"dimension\":\"quality\",\"observation\":\"Decent lighting but unusual scene, not a typical road/walkway\",\"score\":30}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735754,
+  "id": "chatcmpl-s5SqH6y7z6DX3dEDWwrW2u",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_575f45c0-c546-4240-b0ad-d46fb4171fc9",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1674,
+    "completion_tokens": 197,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

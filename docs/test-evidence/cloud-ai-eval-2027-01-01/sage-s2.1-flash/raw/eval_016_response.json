@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 22,\n \"level\": \"P1\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Wet asphalt road with damp patches and light glare; passable for runners with no flooding or debris.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Dark grey asphalt with faint wet sheen, no muddy runoff or brown water visible\",\"score\":15},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, litter, or debris on the road surface; greenery at roadside only\",\"score\":5},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Damp surface glare and slight reflective sheen on wet asphalt, no foam or oil rainbow\",\"score\":30},\n   {\"dimension\":\"state\",\"observation\":\"Road fully passable, no standing water or submerged kerbs; runner using the road freely\",\"score\":10},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Wet grass and vegetation at verge, no algae slick or mud on the path itself\",\"score\":20},\n   {\"dimension\":\"quality\",\"observation\":\"Sharp daylight photo with clear road surface, though runner partially blocks view\",\"score\":20}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735868,
+  "id": "chatcmpl-MeDJyBA3UFTUfsVvQThKwo",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_dd77da8f-50a1-4a03-9804-b6a9092fc6ce",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1727,
+    "completion_tokens": 250,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 22, \"level\": \"P1\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Wet asphalt path with dark damp patches and light sheen, grassy verge; passable for runners.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Dark grey wet asphalt with slightly murky damp streaks, no brown muddy runoff visible\", \"score\": 15}, {\"dimension\": \"floatables\", \"observation\": \"Path surface mostly clear; no leaves, branches, litter or drain blockage visible\", \"score\": 10}, {\"dimension\": \"foam_oil\", \"observation\": \"Subtle wet sheen on damp asphalt patches, no oily rainbow sheen or foam\", \"score\": 25}, {\"dimension\": \"state\", \"observation\": \"Surface damp with shallow wet film, no standing floodwater or submerged kerbs; fully passable\", \"score\": 20}, {\"dimension\": \"eutrophication\", \"observation\": \"Green grass verge adjacent to path, no visible algae slick or soft mud on the walkway itself\", \"score\": 20}, {\"dimension\": \"quality\", \"observation\": \"Daylight photo, reasonably sharp; path surface clear with runner for scale, minor motion blur\", \"score\": 25}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736579,
+  "id": "chatcmpl-mzgPFoiks7ZUEnUqccEwN3",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_5279573f-6dd8-48b7-ac2c-be97e104e988",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1755,
+    "completion_tokens": 278,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": false, \"index\": 0, \"level\": \"P0\", \"confidence\": \"low\", \"suspected_type\": \"unknown\", \"summary\": \"Indoor shelf with three whisky bottles; no path, road, or drain visible.\", \"evidence\": [{\"dimension\": \"state\", \"observation\": \"No walkway, road surface, or roadside drain present; bottles are on an indoor windowsill.\", \"score\": 0}, {\"dimension\": \"quality\", \"observation\": \"Image is an indoor product shot with no outdoor path or scale reference, so passability cannot be assessed.\", \"score\": 90}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736637,
+  "id": "chatcmpl-TmZbXywPnYaNq6obLny6pC",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_26dfa0f2-dfa8-40e3-9da3-a2fdd3c85ae7",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1610,
+    "completion_tokens": 133,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 本应用综合**实时与短临天气状况（Open-Meteo + 离线情景模拟）、校园历史泥泞/积水上报记录及现场视觉识别结果**，动态评估并预测 UM 校园内 10 条核心步行与通勤路段的通行便利度（方便通行 / 谨慎通行 / 不便通行），在 2D/3D 校园矢量地图上直观呈现 P0–P4 路段热力线、遮雨连廊与避泥绕行路线，同时支持师生上报路况隐患、跟踪校内排障进度，并提供自定义用户头像、常驻校片区与雨天出行偏好设置。
 
-> **文档状态与声明**：本应用已完成「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.1）**」的全量验证（**51 项** JVM 单元测试通过、中英双语 729 条文案 1:1 对齐、OpenStreetMap 真实道路折线贴合、Open-Meteo 每 1 分钟实时天气同步 + 暴雨测试场景、NFR 实测证据、AI 评估结果、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.umrainpath.app`、工程目录保留 `UM-RainPath/`。  
+> **文档状态与声明**：本应用已完成「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.1）**」的全量验证（**51 项** JVM 单元测试通过、中英双语 730 条文案 1:1 对齐、OpenStreetMap 真实道路折线贴合、Open-Meteo 每 1 分钟实时天气同步 + 暴雨测试场景、NFR 实测证据、AI 评估结果、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.umrainpath.app`、工程目录保留 `UM-RainPath/`。  
 > **使用免责声明**：本应用为校园气候适应与出行辅助演示系统，不构成官方气象预警、交通管制或法定检测结论。极端强降雨、雷暴、深积水或倒树等场景下，请以现场实际状况及马来亚大学官方安全通告（校安 24h 热线 `03-7967-7070`）为准。
 
 ---
@@ -159,7 +159,7 @@ node test/forward.test.js # 运行 12 项假上游自测（不消耗真实额度
 ### 环境要求
 
 - **Android Studio**：Narwhal 及以上（支持 AGP 9.4.1）
-- **JDK**：17 或 21
+- **JDK**：17 或更高（本次最终构建与测试在 Temurin 25 上验证）
 - **Android SDK**：**Platform 37**（`compileSdk = 37` / `targetSdk = 37`）+ **Build-Tools 36.0.0**
 - **最低支持系统**：Android 8.0（API 26）
 
@@ -185,6 +185,13 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 
 同时在 Google Cloud Console 为该项目登记 Android 客户端（包名 `com.umrainpath.app` + 对应签名的 SHA-1 指纹）。未配置时自动降级为本地演示账号选择框。
 
+### AI 使用记录与提交清单
+
+- [AI Usage Log — Appendix 2(b) draft (v0.1)](docs/AI-Usage-Log-Appendix-2b-DRAFT.md) — Appendix 2(b) declaration + 19-entry prompt log; **draft**, each member must confirm tool/date/prompt before submission. No AI conversation links are recorded by design. Word version: `docs/AI-Usage-Log-Appendix-2b-DRAFT.docx`; workbook: [AI-Usage-Log.xlsx](docs/AI-Usage-Log.xlsx).
+- [Submission Manifest](docs/Submission-Manifest.md) — single source of truth for the final commit, APK SHA-256, Release asset, test evidence and known open items.
+- [JVM unit-test evidence (51 tests, 31 Dec 2026)](docs/test-evidence/unit-tests/README.md) — archived JUnit XML + Gradle HTML report from a forced re-run.
+- [Stakeholder interview templates](docs/research/stakeholder-interviews/README.md) — pending; no interviews have been collected yet.
+
 ---
 
 ## 六、代码目录与当前演进基线
@@ -204,7 +211,7 @@ GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 │  │  ├─ model/              领域模型、P0–P4 通行等级、天气快照与路段预测模型
 │  │  └─ ui/                 4 个主 Tab（默认首页：路况预测地图）与详情/避险指南页面
 │  ├─ app/src/main/assets/   UM 校园设施、P0–P4 评分规则与清障流程 JSON 配置
-│  └─ app/src/main/res/      英 / 中双语资源（各 729 条，严格 1:1 对齐）
+│  └─ app/src/main/res/      英 / 中双语资源（各 730 条，严格 1:1 对齐）
 ├─ gateway/                  零依赖 Node.js DeepSeek 反代网关及自测脚本
 └─ screenshots/              当前版本 v2.1 实机流程截图（`v21_*`）
 ```

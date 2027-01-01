@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 38,\n \"level\": \"P2\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"oil\",\n \"summary\": \"Wet industrial road at night with reflective sheen and shallow puddles along the kerb, passable with caution.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Road surface is dark and wet with faint brownish tint in kerbside puddles, no heavy mud wash\",\"score\":35},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, branches or litter visibly blocking the road or drains; kerbside appears mostly clear\",\"score\":15},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Strong glossy sheen and light glare across the wet asphalt, suggesting possible oily film\",\"score\":55},\n   {\"dimension\":\"state\",\"observation\":\"Shallow standing water and puddles near the kerb and roadside, no flooded or submerged kerbs\",\"score\":40},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No visible moss or algae slick on the road surface under night lighting\",\"score\":20},\n   {\"dimension\":\"quality\",\"observation\":\"Night photo with glare and limited detail, but road and scale are discernible\",\"score\":45}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735887,
+  "id": "chatcmpl-vhdnvojymsaqhjcyCAHsHS",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_60550f83-5c10-4138-8652-c621e25459d9",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1736,
+    "completion_tokens": 259,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

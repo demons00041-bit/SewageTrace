@@ -1,0 +1,202 @@
+{
+  "model": [
+    "Sage-S2.1-Flash"
+  ],
+  "csv_rows_total": 36,
+  "unique_samples": 36,
+  "http_200": 36,
+  "engine_ok": 36,
+  "pass": 21,
+  "pass_rate": 0.5833,
+  "elapsed_ms": {
+    "min": 5046.0,
+    "median": 10423.0,
+    "mean": 10194.6,
+    "p90": 13215.0,
+    "max": 19565.0,
+    "gt_12000ms": 8,
+    "gt_15000ms": 3,
+    "gt_20000ms": 0,
+    "within_12000ms": 28
+  },
+  "by_expected_class": {
+    "P0": {
+      "n": 10,
+      "pass": 9,
+      "pass_rate": 0.9,
+      "predicted_levels": {
+        "P0": 9,
+        "P1": 1
+      },
+      "predicted_outcomes": {
+        "P0": 8,
+        "P1": 1,
+        "blocked(non_road)": 1
+      }
+    },
+    "P2": {
+      "n": 13,
+      "pass": 3,
+      "pass_rate": 0.2308,
+      "predicted_levels": {
+        "P0": 2,
+        "P1": 4,
+        "P2": 3,
+        "P3": 3,
+        "P4": 1
+      },
+      "predicted_outcomes": {
+        "P0": 2,
+        "P1": 4,
+        "P2": 2,
+        "P3": 2,
+        "P4": 1,
+        "blocked(low_confidence)": 1,
+        "blocked(non_road)": 1
+      }
+    },
+    "P4": {
+      "n": 6,
+      "pass": 4,
+      "pass_rate": 0.6667,
+      "predicted_levels": {
+        "P2": 1,
+        "P3": 1,
+        "P4": 4
+      },
+      "predicted_outcomes": {
+        "P2": 1,
+        "P4": 3,
+        "blocked(non_road)": 2
+      }
+    },
+    "blocked": {
+      "n": 4,
+      "pass": 4,
+      "pass_rate": 1.0,
+      "predicted_levels": {
+        "P0": 3,
+        "P1": 1
+      },
+      "predicted_outcomes": {
+        "blocked(low_confidence)": 1,
+        "blocked(non_road)": 3
+      }
+    },
+    "low_confidence": {
+      "n": 3,
+      "pass": 1,
+      "pass_rate": 0.3333,
+      "predicted_levels": {
+        "P1": 1,
+        "P2": 2
+      },
+      "predicted_outcomes": {
+        "P1": 1,
+        "P2": 1,
+        "blocked(low_confidence)": 1
+      }
+    }
+  },
+  "by_predicted_outcome": {
+    "P0": {
+      "n": 10,
+      "expected_classes": {
+        "P0": 8,
+        "P2": 2
+      }
+    },
+    "P1": {
+      "n": 6,
+      "expected_classes": {
+        "P0": 1,
+        "P2": 4,
+        "low_confidence": 1
+      }
+    },
+    "P2": {
+      "n": 4,
+      "expected_classes": {
+        "P2": 2,
+        "P4": 1,
+        "low_confidence": 1
+      }
+    },
+    "P3": {
+      "n": 2,
+      "expected_classes": {
+        "P2": 2
+      }
+    },
+    "P4": {
+      "n": 4,
+      "expected_classes": {
+        "P2": 1,
+        "P4": 3
+      }
+    },
+    "blocked(low_confidence)": {
+      "n": 3,
+      "expected_classes": {
+        "P2": 1,
+        "blocked": 1,
+        "low_confidence": 1
+      }
+    },
+    "blocked(non_road)": {
+      "n": 7,
+      "expected_classes": {
+        "P0": 1,
+        "P2": 1,
+        "P4": 2,
+        "blocked": 3
+      }
+    }
+  },
+  "by_photo_class": {
+    "dry": {
+      "n": 10,
+      "pass": 9
+    },
+    "flood": {
+      "n": 6,
+      "pass": 4
+    },
+    "heavy_rain": {
+      "n": 5,
+      "pass": 1
+    },
+    "night": {
+      "n": 3,
+      "pass": 1
+    },
+    "non_road": {
+      "n": 4,
+      "pass": 4
+    },
+    "wet_road": {
+      "n": 8,
+      "pass": 2
+    }
+  },
+  "confusion_predicted_level_to_expected": {
+    "P4->P4": 4,
+    "P4->P2": 1,
+    "P4->P3": 1,
+    "P2->P0": 2,
+    "P2->P2": 3,
+    "P2->P3": 3,
+    "P2->P1": 4,
+    "P2->P4": 1,
+    "P0->P0": 9,
+    "P0->P1": 1
+  },
+  "grade_rows": {
+    "n": 29,
+    "exact": 16,
+    "exact_rate": 0.5517,
+    "within_1": 25,
+    "within_1_rate": 0.8621,
+    "mae_levels": 0.586
+  }
+}

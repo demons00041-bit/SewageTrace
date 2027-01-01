@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 3, \"level\": \"P0\", \"confidence\": \"high\", \"suspected_type\": \"unknown\", \"summary\": \"Dry desert highway with clear lane markings, no standing water, mud, or debris on the road surface.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Dry grey asphalt with no muddy runoff, brown water, or soil wash visible on the road.\", \"score\": 0}, {\"dimension\": \"state\", \"observation\": \"Road surface completely dry with no floodwater, submerged kerbs, or blocked drains; passable in both directions.\", \"score\": 0}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735914,
+  "id": "chatcmpl-F97RWVAbaQkM7CLGEzKhVb",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_3c5393e8-52bf-4eb8-9d81-7d5259be42df",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1726,
+    "completion_tokens": 138,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 34,\n \"level\": \"P2\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"construction\",\n \"summary\": \"Dim tunnel walkway with wet dark asphalt, damp patches, and a large pipe/conduit lying along the kerb edge.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Asphalt is dark and damp-looking with grey wet patches, but no brown muddy runoff or murky standing water visible.\",\"score\":30},\n   {\"dimension\":\"floatables\",\"observation\":\"Scattered small light-coloured debris bits across the lane and some staining near the kerb; no leaf litter or drain-blocking debris.\",\"score\":25},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Damp surface shows slight sheen in places under artificial light, but no reflective oily puddle or foam.\",\"score\":30},\n   {\"dimension\":\"state\",\"observation\":\"Surface appears wet/damp with no standing floodwater or submerged kerbs; a large pipe and cable run along the walkway edge, narrowing usable path.\",\"score\":40},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Yellowish moss/algae staining visible along the kerb edge and wall base, suggesting persistent dampness and slip risk.\",\"score\":35},\n   {\"dimension\":\"quality\",\"observation\":\"Photo is dim with artificial lighting and shadows; surface condition is discernible but low light limits certainty.\",\"score\":35}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736423,
+  "id": "chatcmpl-DczcXUos4bb8ZJLUgVubpk",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_709846c9-fb0a-4e83-ae7a-7011a02f525f",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1774,
+    "completion_tokens": 297,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": false, \"index\": 8, \"level\": \"P0\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Dry grassy verge beside a road, mostly clear with no flooding, mud, or drain blockage visible.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Dry yellowed grass with small reddish soil patches; no muddy runoff or standing water on the ground.\", \"score\": 10}, {\"dimension\": \"floatables\", \"observation\": \"Scattered dry leaves and tiny litter specks on grass, not blocking any path or drain.\", \"score\": 10}, {\"dimension\": \"foam_oil\", \"observation\": \"No sheen, foam, or wet glare; surface appears completely dry.\", \"score\": 5}, {\"dimension\": \"state\", \"observation\": \"No floodwater, submerged kerbs, or blocked drains; adjacent road edge is dry and passable.\", \"score\": 5}, {\"dimension\": \"eutrophication\", \"observation\": \"Sparse dry grass and bare soil patches, but no wet algae slick or slippery moss visible.\", \"score\": 10}, {\"dimension\": \"quality\", \"observation\": \"Sharp daylight image, but the frame is mostly grass verge rather than the walkway/road surface itself.\", \"score\": 30}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736693,
+  "id": "chatcmpl-9G9Gc46tWXXfpdpUnmdhYg",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_65d96d17-690b-426b-a97a-48088b3b6252",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1870,
+    "completion_tokens": 282,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

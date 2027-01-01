@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": false,\n \"index\": 8,\n \"level\": \"P0\",\n \"confidence\": \"low\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Aerial city skyline view; no walkway or drain surface visible for passability assessment.\",\n \"evidence\": [\n   {\"dimension\":\"state\",\"observation\":\"Road visible only as distant traffic corridor; no standing water, submerged kerbs, or blocked drains discernible at this range.\",\"score\":10},\n   {\"dimension\":\"quality\",\"observation\":\"Hazy, distant perspective without close-up of path surface; scale and surface detail insufficient for reliable scoring.\",\"score\":85}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736495,
+  "id": "chatcmpl-qvZbXCi7VRyTnTKUaH3cne",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_491c0e7c-8343-48a4-8ea0-781f5c24d576",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1722,
+    "completion_tokens": 134,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

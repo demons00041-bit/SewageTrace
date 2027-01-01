@@ -113,8 +113,11 @@ trained model.
 
 - The primary 36-image set contains **no labelled UM campus photos** (privacy and consent for shooting students / staff were not in place); it is a curated "rainy city streets" set, not UM paths.
 - The sample set is small (36) and hand-curated; no confidence interval is claimed.
-- Only the local engine was evaluated. The cloud engine (`deepseek-flash`) is wired but was not evaluated
-  here — it needs a real API key and network, and the app falls back to local on timeout.
+- The main 36-image in-app evaluation covers only the local engine. A separate host-side cloud API
+  evaluation (`Sage-S2.1-Flash`, same 36 images) was run on 1 January 2027; see
+  [Cloud API evaluation (1 January 2027)](#cloud-api-evaluation-1-january-2027). That harness is not
+  an in-app end-to-end run and allowed 120 s per request, whereas the app's read timeout is 12 s
+  inside a 20 s total budget.
 - Timing here is recognition time only (median 3 ms, max 7 ms on the emulator); UI-level timings are in
   [Non-Functional-Testing.md](Non-Functional-Testing.md).
 
@@ -140,9 +143,51 @@ reading of the image/news context, not independent expert labels.
 The local engine under-called every flooded road and over-called every dry scene on this small
 sample; confidence labels did not reflect correctness. This reinforces the limitation above: the
 local rule engine is not validated for real UM conditions. The cloud `deepseek-flash` engine was
-not evaluated. Do not quote the 36-image or demo-scene numbers as real UM accuracy.
+not evaluated in this in-app session; the separate host-side `Sage-S2.1-Flash` API evaluation is
+reported below. Do not quote the 36-image or demo-scene numbers as real UM accuracy.
 
 Full report, per-photo app output, screenshot/XML evidence, source credits and restrictions:
 [real-um-photo-evaluation.md](test-evidence/v21-supplemental/ai-um/real-um-photo-evaluation.md)
 · [CSV](test-evidence/v21-supplemental/ai-um/real-um-photo-evaluation.csv)
 · [SOURCES.md](test-evidence/v21-supplemental/ai-um/SOURCES.md).
+
+## Cloud API evaluation (1 January 2027)
+
+A host-side harness called the 书生·端砚 OpenAI-compatible Token Plan endpoint directly with
+**`Sage-S2.1-Flash`** on the same 36 curated photos (one request per image, no retries). The
+prompt, image re-encoding (long side ≤ 1280 px, JPEG q82), response parsing and strict pass rules
+were mirrored from `CloudClassifier.kt`, with `max_tokens 2000`. This is **not** an in-app
+end-to-end run, and the harness allowed 120 s per request to record true model latency.
+
+| Metric | Result |
+| --- | ---: |
+| HTTP 200 and parsed prediction | 36 / 36 |
+| Strict pass | **21 / 36 = 58.3%** |
+| Exact grade (expected P0/P2/P4, n = 29) | 16 / 29 = 55.2% |
+| Within ±1 grade (graded subset) | 25 / 29 = 86.2% |
+| Mean absolute grade error | 0.586 levels |
+| Latency min / median / p90 / max | 5.0 / 10.4 / 13.2 / 19.6 s |
+| Requests > 12 s (current app read timeout) | 8 / 36 (4 of them passed) |
+
+Strict pass by expected class: P0 **9/10**, P2 **3/13**, P4 **4/6**, blocked **4/4**,
+low_confidence **1/3**. By photo class: dry 9/10, flood 4/6, heavy_rain 1/5, wet_road 2/8,
+night 1/3, non_road 4/4.
+
+Because `CloudClassifier` defaults to a 12 s read timeout inside its 20 s total budget, the 8
+requests slower than 12 s would time out and fall back to the on-device engine in the current
+app. `deepseek-v4.1-flash-1214` was also tried on one sample; with `max_tokens 2000` it returned
+HTTP 200 but empty `content`, `finish_reason=length` and 2,000 reasoning tokens (5,913 reasoning
+characters), which the app rejects as `empty_content`; it was not run on all 36 images.
+
+A second full `Sage-S2.1-Flash` run on the same day produced **identical predicted levels and
+strict pass for all 36 samples** (21/36 strict pass; 16/29 exact; 25/29 within ±1; MAE 0.586),
+but latency varied: min 4.9 s, median 9.1 s, p90 12.8 s, max 25.2 s, with 7/36 over 12 s,
+4/36 over 15 s and 2/36 over 20 s. Prediction repeatability on this set is therefore good, while
+latency is not stable enough to guarantee the app's 12 s read timeout or 20 s budget on every
+request.
+
+Full record, raw responses and caveats:
+[cloud-ai-eval-2027-01-01/README.md](test-evidence/cloud-ai-eval-2027-01-01/README.md)
+· [CSV](test-evidence/cloud-ai-eval-2027-01-01/sage-s2.1-flash/cloud_eval_log.csv)
+· [summary.json](test-evidence/cloud-ai-eval-2027-01-01/sage-s2.1-flash/summary.json)
+· [repeat-run CSV](test-evidence/cloud-ai-eval-2027-01-01/sage-s2.1-flash-rerun/cloud_eval_log.csv).

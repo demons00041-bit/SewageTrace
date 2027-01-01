@@ -1,0 +1,11 @@
+﻿12-31 17:08:08.586  6660  6837 I System.out: NFR1_SLOW run=1 elapsed_ms=19604 reason=timeout
+12-31 17:08:32.127  6660  6837 I System.out: NFR1_SLOW run=2 elapsed_ms=19519 reason=timeout
+12-31 17:08:55.783  6660  6837 I System.out: NFR1_SLOW run=3 elapsed_ms=19554 reason=timeout
+12-31 17:09:19.438  6660  6837 I System.out: NFR1_SLOW run=4 elapsed_ms=19593 reason=timeout
+12-31 17:09:43.074  6660  6837 I System.out: NFR1_SLOW run=5 elapsed_ms=19550 reason=timeout
+12-31 17:10:06.674  6660  6837 I System.out: NFR1_SLOW run=6 elapsed_ms=19551 reason=timeout
+12-31 17:10:30.217  6660  6837 I System.out: NFR1_SLOW run=7 elapsed_ms=19520 reason=timeout
+12-31 17:10:53.898  6660  6837 I System.out: NFR1_SLOW run=8 elapsed_ms=19630 reason=timeout
+12-31 17:11:17.546  6660  6837 I System.out: NFR1_SLOW run=9 elapsed_ms=19524 reason=timeout
+12-31 17:11:41.131  6660  6837 I System.out: NFR1_SLOW run=10 elapsed_ms=19541 reason=timeout
+12-31 17:11:41.131  6660  6837 I System.out: NFR1_SLOW_SUMMARY median=19550 p95=19630 min=19519 max=19630

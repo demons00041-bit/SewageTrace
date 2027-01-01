@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 8,\n \"level\": \"P0\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Dry, cracked asphalt with a worn white road marking; no water, mud, or debris visible.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Dry grey asphalt with no muddy runoff or standing water; white paint is weathered but the surface shows only dry soil in cracks.\",\"score\":10},\n   {\"dimension\":\"floatables\",\"observation\":\"A few dry pine needles and tiny fragments lodged in cracks; no leaves, litter, or debris blocking the path or drain.\",\"score\":5},\n   {\"dimension\":\"foam_oil\",\"observation\":\"No reflective sheen, oily puddle, or foam; the surface has a dry, matte texture.\",\"score\":5},\n   {\"dimension\":\"state\",\"observation\":\"No standing floodwater, submerged kerbs, or blocked drains; the surface is fully passable despite cracking.\",\"score\":5},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No moss or wet algae visible; cracks contain dry soil and debris only.\",\"score\":5},\n   {\"dimension\":\"quality\",\"observation\":\"Image is sharp with good lighting, but the extreme close-up lacks scale reference, limiting certainty of the wider scene.\",\"score\":30}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736009,
+  "id": "chatcmpl-ch8HYQcw7mDd3fHoqKNA8m",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_197839f7-29e9-431a-be8e-8fdc6f7aed15",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1864,
+    "completion_tokens": 276,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

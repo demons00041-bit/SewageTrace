@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 8, \"level\": \"P0\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Dry grassy roadside verge with scattered fallen leaves; no standing water, mud, or drain blockage visible.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Dry yellow-brown grass and bare soil patches on the verge; no muddy runoff or murky standing water on the path or road.\", \"score\": 10}, {\"dimension\": \"floatables\", \"observation\": \"A few scattered dry leaves and small debris on the grass, but no blockage of the walkway or roadside drain.\", \"score\": 10}, {\"dimension\": \"foam_oil\", \"observation\": \"Matte dry grass surface with no reflective puddle sheen, foam, or oily film visible.\", \"score\": 5}, {\"dimension\": \"state\", \"observation\": \"No standing floodwater, submerged kerbs, or blocked drains; the adjacent road edge and white line are dry and clear.\", \"score\": 5}, {\"dimension\": \"eutrophication\", \"observation\": \"Mostly dry, sparse grass with some reddish-brown patches; no wet algae slick or soft muddy verge visible.\", \"score\": 10}, {\"dimension\": \"quality\", \"observation\": \"Sharp daylight image, but the frame is dominated by grass with only a small road edge, limiting surface assessment.\", \"score\": 30}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736021,
+  "id": "chatcmpl-E9FJfo7BTavfVhRoJMTzHc",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_ccb00fdb-3563-439e-91b8-05a5917e5b05",
+  "usage": {
+    "prompt_tokens": 1588,
+    "total_tokens": 1896,
+    "completion_tokens": 308,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 38, \"level\": \"P2\", \"confidence\": \"low\", \"suspected_type\": \"unknown\", \"summary\": \"Rain-streaked view through a wet window of a city street with reflective wet road glare, not a UM walkway.\", \"evidence\": [{\"dimension\": \"foam_oil\", \"observation\": \"Wet road surface shows strong reflective glare from vehicle lights, indicating heavy rain and slick conditions\", \"score\": 55}, {\"dimension\": \"state\", \"observation\": \"Road appears wet with light traffic, no visible standing floodwater or submerged kerbs, but view is through a rain-covered window\", \"score\": 30}, {\"dimension\": \"quality\", \"observation\": \"Photo taken through a rain-streaked window at dusk with heavy blur, severely limiting assessment of the actual path or road surface\", \"score\": 85}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735773,
+  "id": "chatcmpl-YerWrnhK4ueZ7aGP9Tg4Vw",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_accb13c3-a70f-422c-be08-fe824002f8b0",
+  "usage": {
+    "prompt_tokens": 1440,
+    "total_tokens": 1630,
+    "completion_tokens": 190,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 88, \"level\": \"P4\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Severe urban street flooding with knee-deep murky water submerging the road, parking meters and shopfronts, impassable to vehicles.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Large expanse of grey-brown floodwater covering the entire street, opaque and murky with reflections of buildings; no dry pavement visible.\", \"score\": 90}, {\"dimension\": \"floatables\", \"observation\": \"Scattered ripples and small floating specks across the surface, but no large leaf or litter rafts clearly visible at this resolution.\", \"score\": 55}, {\"dimension\": \"foam_oil\", \"observation\": \"Wide reflective sheen across the water surface with streaks of foam and ripple lines near moving pedestrians, suggesting oily urban runoff.\", \"score\": 75}, {\"dimension\": \"state\", \"observation\": \"Knee-to-shin-deep standing floodwater submerges the road, kerbs and parking meters; pedestrians wade through the middle of the street, indicating an impassable bottleneck.\", \"score\": 95}, {\"dimension\": \"eutrophication\", \"observation\": \"No visible algae or moss; submerged surfaces and soft sediment cannot be assessed under the floodwater.\", \"score\": 40}, {\"dimension\": \"quality\", \"observation\": \"Black-and-white photo of moderate resolution with decent daylight; flood extent is clear but depth and water content are uncertain.\", \"score\": 35}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736392,
+  "id": "chatcmpl-RnzrJwDNtwD5gEm2w6KAjt",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_9a7793d5-7a61-419c-8e55-11025672e72b",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1810,
+    "completion_tokens": 333,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

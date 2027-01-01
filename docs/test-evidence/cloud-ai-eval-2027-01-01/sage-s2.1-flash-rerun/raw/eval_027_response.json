@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": true, \"index\": 18, \"level\": \"P1\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"A dry desert highway with reflective water-like patches ahead that appear to be mirage, not actual flooding.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Road surface is dry grey asphalt with no muddy runoff or brown standing water visible; the shiny bluish patches near the horizon look like a mirage over hot pavement.\", \"score\": 10}, {\"dimension\": \"state\", \"observation\": \"Lane markings are clear and the road is fully passable; the apparent water coverage ahead is not real standing floodwater, no submerged kerbs or blocked drains.\", \"score\": 15}, {\"dimension\": \"floatables\", \"observation\": \"No leaves, litter, or debris on the road or shoulders; desert scrub is far off the pavement.\", \"score\": 5}, {\"dimension\": \"foam_oil\", \"observation\": \"Slight bluish sheen on the distant pavement consistent with sky reflection/mirage, no oil slick or foam.\", \"score\": 20}, {\"dimension\": \"eutrophication\", \"observation\": \"No moss, algae, or soft muddy verge on the road; dry desert vegetation only at the roadside.\", \"score\": 5}, {\"dimension\": \"quality\", \"observation\": \"Image is somewhat soft/low-sharpness with strong distance compression, but lighting is good and the road is clearly identifiable.\", \"score\": 30}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736665,
+  "id": "chatcmpl-oUBimctiVuo6pbEws6YDCP",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_4af14fe7-d2cc-4c34-bce3-3e5d0bdccc10",
+  "usage": {
+    "prompt_tokens": 1921,
+    "total_tokens": 2243,
+    "completion_tokens": 322,
+    "prompt_tokens_details": {
+      "cached_tokens": 1920
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

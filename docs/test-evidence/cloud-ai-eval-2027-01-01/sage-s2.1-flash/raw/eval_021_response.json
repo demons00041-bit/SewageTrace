@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 4,\n \"level\": \"P0\",\n \"confidence\": \"high\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Dry asphalt road with clear markings; no water, mud, or debris on the surface.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Dark asphalt surface is uniform and dry, with no muddy runoff or standing water visible.\",\"score\":5},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, branches, or litter on the road; only gravel and sparse desert scrub on the shoulders.\",\"score\":0},\n   {\"dimension\":\"foam_oil\",\"observation\":\"No reflective sheen or slippery glare on the dry asphalt surface.\",\"score\":0},\n   {\"dimension\":\"state\",\"observation\":\"Road surface is fully dry and clear, with no floodwater, submerged kerbs, or blocked drains.\",\"score\":0},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No moss, algae, or soft muddy verges on the road; dry gravel shoulders only.\",\"score\":0},\n   {\"dimension\":\"quality\",\"observation\":\"Crisp daylight photo with clear scale reference and unobstructed view of the road surface.\",\"score\":10}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735924,
+  "id": "chatcmpl-xptUfz2TjYGtwrJW2v8frk",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_719b21b5-e433-4728-af36-98bea33e143e",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1730,
+    "completion_tokens": 253,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

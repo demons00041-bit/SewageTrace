@@ -1,0 +1,4 @@
+﻿sdk_gphone16k_x86_64
+17
+37
+google/sdk_gphone16k_x86_64/emu64xa16k:17/CP41.260831.007/16416850:user/dev-keys

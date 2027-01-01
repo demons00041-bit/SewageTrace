@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"is_road\": false, \"index\": 62, \"level\": \"P3\", \"confidence\": \"medium\", \"suspected_type\": \"unknown\", \"summary\": \"Flooded agricultural field at sunset with extensive standing water, not a campus walkway or road.\", \"evidence\": [{\"dimension\": \"color\", \"observation\": \"Murky standing water reflecting the sky, with muddy soil visible between crop rows\", \"score\": 70}, {\"dimension\": \"floatables\", \"observation\": \"Scattered crop debris and vegetation poking through the floodwater, no litter visible\", \"score\": 40}, {\"dimension\": \"foam_oil\", \"observation\": \"Calm water surface with strong sky reflection and sheen, no foam or oily rainbow visible\", \"score\": 45}, {\"dimension\": \"state\", \"observation\": \"Large flooded area covering most of the field, vegetation submerged in places\", \"score\": 75}, {\"dimension\": \"eutrophication\", \"observation\": \"Dense green crop growth in standing water, soft muddy earth throughout\", \"score\": 55}, {\"dimension\": \"quality\", \"observation\": \"Sharp image with good light, but scene is a rural field rather than a path or road\", \"score\": 30}]}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736521,
+  "id": "chatcmpl-iQLg2f38yPdg97mQghUTdr",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_86cf77cc-1c53-43d5-9deb-b90f454460fa",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1740,
+    "completion_tokens": 263,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

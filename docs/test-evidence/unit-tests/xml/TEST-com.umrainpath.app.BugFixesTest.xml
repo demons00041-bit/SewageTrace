@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.umrainpath.app.BugFixesTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-31T15:25:55.641Z" hostname="江珺的苍龙16ULT" time="0.078">
+  <properties/>
+  <testcase name="avatarStoreAndProfileCustomizations_workAndPropagateToUser" classname="com.umrainpath.app.BugFixesTest" time="0.027"/>
+  <testcase name="umAuth_acceptsStudentAndStaff_andVerifiesPasswordHash" classname="com.umrainpath.app.BugFixesTest" time="0.005"/>
+  <testcase name="evidenceNote_cloudFreeTextWithZeroResId_doesNotReturnZeroRes" classname="com.umrainpath.app.BugFixesTest" time="0.003"/>
+  <testcase name="evidenceNote_explicitPositiveResId_takesPriority" classname="com.umrainpath.app.BugFixesTest" time="0.0"/>
+  <testcase name="evidenceNote_demoSceneKey_andSeedSampleKey_mapToStringResources" classname="com.umrainpath.app.BugFixesTest" time="0.001"/>
+  <testcase name="passabilityModels_parseCodesAndPersistUserCustomizations" classname="com.umrainpath.app.BugFixesTest" time="0.017"/>
+  <testcase name="onDeviceClassifier_blocksRealBlurryDarkAndOverexposedPhotos_andCloudTimeoutUnder20s" classname="com.umrainpath.app.BugFixesTest" time="0.008"/>
+  <testcase name="evidenceNote_onDeviceKey_mapsToStringResource" classname="com.umrainpath.app.BugFixesTest" time="0.0"/>
+  <testcase name="evidenceNote_cloudFreeTextWithNullResId_returnsText" classname="com.umrainpath.app.BugFixesTest" time="0.0"/>
+  <testcase name="rankAndStats_respectManualUpgrade_andExcludeDrafts" classname="com.umrainpath.app.BugFixesTest" time="0.002"/>
+  <testcase name="booking_reschedule_updatesSlotAndPreservesCode" classname="com.umrainpath.app.BugFixesTest" time="0.006"/>
+  <testcase name="fallbackNotice_handlesNoGatewayAndStandardReasons" classname="com.umrainpath.app.BugFixesTest" time="0.001"/>
+  <testcase name="googleAuthHelper_validatesClientIdAndUmDomain" classname="com.umrainpath.app.BugFixesTest" time="0.002"/>
+  <testcase name="rankService_masksNicknameAndAvatarForAnonymousUsers" classname="com.umrainpath.app.BugFixesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

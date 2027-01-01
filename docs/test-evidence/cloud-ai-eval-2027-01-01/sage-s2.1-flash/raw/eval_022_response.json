@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 4,\n \"level\": \"P0\",\n \"confidence\": \"high\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Dry, clear asphalt road with crisp markings; no water, mud, or debris on the carriageway.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Asphalt is uniform grey and dry; no muddy runoff or murky standing water visible on the road surface.\",\"score\":5},\n   {\"dimension\":\"floatables\",\"observation\":\"No leaves, branches, litter, or debris on the road; roadside verge is dry gravel with sparse vegetation.\",\"score\":5},\n   {\"dimension\":\"foam_oil\",\"observation\":\"No reflective sheen, oily puddle glare, or foam; road surface has a dry matte finish.\",\"score\":5},\n   {\"dimension\":\"state\",\"observation\":\"No standing floodwater, submerged kerbs, or blocked drains; road is fully passable with clear lane markings.\",\"score\":5},\n   {\"dimension\":\"eutrophication\",\"observation\":\"No wet algae slick or soft muddy verge on the carriageway; shoulder is dry rocky ground.\",\"score\":5},\n   {\"dimension\":\"quality\",\"observation\":\"Daylight photo, sharp focus, clear scale reference from road markings and guardrail; certainty is high.\",\"score\":5}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798735935,
+  "id": "chatcmpl-np6vMoqC4xGU2UhNuD3J6E",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_ebf54a8e-8bf9-443d-a322-2d083391d19a",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1753,
+    "completion_tokens": 276,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}

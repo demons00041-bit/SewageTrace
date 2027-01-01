@@ -1,0 +1,33 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n \"is_road\": true,\n \"index\": 34,\n \"level\": \"P2\",\n \"confidence\": \"medium\",\n \"suspected_type\": \"unknown\",\n \"summary\": \"Gravel road with large rain puddles reflecting sky, wet muddy patches, and grassy verges; passable with caution.\",\n \"evidence\": [\n   {\"dimension\":\"color\",\"observation\":\"Wet brown muddy patches across the gravel surface with murky standing water in the largest puddle.\",\"score\":45},\n   {\"dimension\":\"floatables\",\"observation\":\"Scattered wet leaf and grass debris along puddle edges, no large blockage or drain visible.\",\"score\":25},\n   {\"dimension\":\"foam_oil\",\"observation\":\"Puddles show strong sky reflection and slight sheen but no obvious oil rainbow or foam.\",\"score\":30},\n   {\"dimension\":\"state\",\"observation\":\"Shallow puddles cover part of the road width but the road remains passable; no submerged kerb or blocked drain seen.\",\"score\":35},\n   {\"dimension\":\"eutrophication\",\"observation\":\"Lush wet grass and soft muddy verges flanking the track, slippery edge potential.\",\"score\":40},\n   {\"dimension\":\"quality\",\"observation\":\"Sharp daylight image with clear scale reference; certainty is good.\",\"score\":15}\n ]\n}",
+        "reasoning_content": null,
+        "tool_calls": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "created": 1798736541,
+  "id": "chatcmpl-jJgJQJp7BxYNjKQdrkDwJy",
+  "model": "Sage-S2.1-Flash",
+  "object": "chat.completion",
+  "request_id": "req_d6a425d2-bd86-49ad-97d2-2b3b81c3f1f9",
+  "usage": {
+    "prompt_tokens": 1477,
+    "total_tokens": 1741,
+    "completion_tokens": 264,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "accepted_prediction_tokens": null,
+      "rejected_prediction_tokens": null,
+      "audio_tokens": null
+    }
+  }
+}
