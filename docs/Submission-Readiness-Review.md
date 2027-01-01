@@ -2,7 +2,7 @@
 
 > 复查日期：2027-01-01 19:45（Asia/Singapore）；PR #15 合并后更新
 > 依据文件：课程 brief 文本 `_assignment_dump.txt`（WIA2007 Mobile Application Development Group Project, 20%）、`AI修改要求.md`、`仓库修改要求.md`
-> 复查对象：本地仓库 `D:\Project for Everything\Mobile phone Application\UM RainPath\UM-RainPath` 与 GitHub 远程 `demons00041-bit/UM-RainPath`（`master` 已合并 PR #14 “English” `1da1e56` 与 PR #15 `integration/merge-pr14`，后者把本地成果按方案 A 合入英文主线）
+> 复查对象：本地仓库 `D:\Project for Everything\Mobile phone Application\UM RainPath\UM-RainPath` 与 GitHub 远程 `demons00041-bit/UM-RainPath`（`master` 已合并 PR #14 “English” `1da1e56` 与 PR #15 `integration/merge-pr14`（合并提交 `51fecfa`，2027-01-01T11:43:15Z），后者把本地成果按方案 A 合入英文主线）
 > 说明：本地成果已通过 PR #15（分支 `integration/merge-pr14`）合入 `master`。合并时 `README.md` 采用 PR #14 英文版并补译本地 4 处更新（730 strings、JDK 17+ / Temurin 25、AI Usage Log and Submission Documents 段、资源树 730 条）；`docs/References.md` 保留本地新增 §2A [29]–[33] 与映射表更新，并合入 PR #14 的英文修订（Sin Chew Daily 条目、Tip 示例、删除中文 in-text 示例、英文版 9 人报告链接）。`local.properties`、`_qa_tmp/` 与 Word 锁文件未提交。
 
 ---
