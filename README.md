@@ -1,229 +1,229 @@
-# UM RainPath（马大雨行）— UM 雨季校园道路通行预测与互助应用
+# UM RainPath (马大雨行) — Rainy-Season Campus Path Passability Forecast and Mutual-Aid App for UM
 
-面向 **Universiti Malaya（UM）** 校园热带强降雨场景的 Android 移动应用（WIA2007 Mobile Application Development 课程项目，当前版本 **`v2.1-demo` / `versionCode 5`**）。
+A native Android app for tropical heavy-rain conditions on the **Universiti Malaya (UM)** campus (WIA2007 Mobile Application Development course project, current version **`v2.1-demo` / `versionCode 5`**).
 
-本应用综合**实时与短临天气状况（Open-Meteo + 离线情景模拟）、校园历史泥泞/积水上报记录及现场视觉识别结果**，动态评估并预测 UM 校园内 10 条核心步行与通勤路段的通行便利度（方便通行 / 谨慎通行 / 不便通行），在 2D/3D 校园矢量地图上直观呈现 P0–P4 路段热力线、遮雨连廊与避泥绕行路线，同时支持师生上报路况隐患、跟踪校内排障进度，并提供自定义用户头像、常驻校片区与雨天出行偏好设置。
+The app combines **live and short-range weather (Open-Meteo plus offline scenario simulation), past campus reports of mud and ponding, and on-site visual recognition results** to assess and forecast how passable 10 core walking and commuting segments on the UM campus are (easy to pass / pass with caution / hard to pass). It shows P0–P4 segment lines, covered walkways and mud-avoiding detours on a 2D/3D vector campus map. Students and staff can also report path hazards, follow campus clearance progress, and set a custom avatar, home campus zone and rainy-day travel preferences.
 
-> **文档状态与声明**：本应用已完成「**SDG 13 UM 雨季道路通行预测（UM RainPath v2.1）**」的全量验证（**51 项** JVM 单元测试通过、中英双语 729 条文案 1:1 对齐、OpenStreetMap 真实道路折线贴合、Open-Meteo 每 1 分钟实时天气同步 + 暴雨测试场景、NFR 实测证据、AI 评估结果、Debug APK 构建通过）。为保障已配置的 Google OAuth SHA-1 与既有目录结构兼容，内部 Android 包名保留 `com.umrainpath.app`、工程目录保留 `UM-RainPath/`。  
-> **使用免责声明**：本应用为校园气候适应与出行辅助演示系统，不构成官方气象预警、交通管制或法定检测结论。极端强降雨、雷暴、深积水或倒树等场景下，请以现场实际状况及马来亚大学官方安全通告（校安 24h 热线 `03-7967-7070`）为准。
-
----
-
-## 目录
-
-1. [项目定位与 SDG 对齐](#一项目定位与-sdg-对齐)
-2. [需求变更说明：变更动因与演进方案](#二需求变更说明变更动因与演进方案)
-3. [核心功能体系（五大模块）](#三核心功能体系五大模块)
-4. [数据持久化与密钥安全设计](#四数据持久化与密钥安全设计)
-5. [构建环境与快速开始](#五构建环境与快速开始)
-6. [代码目录与当前演进基线](#六代码目录与当前演进基线)
-7. [演示边界与开源许可](#七演示边界与开源许可)
+> **Document status and statement**: The app has completed full verification for "**SDG 13 UM Rainy-Season Path Passability Forecast (UM RainPath v2.1)**": **51** JVM unit tests pass, 729 English and Chinese strings are aligned 1:1, routes follow real OpenStreetMap road polylines, Open-Meteo live weather syncs every minute with a heavy-rain test scenario, NFR measurements and AI evaluation results are recorded, and the Debug APK builds successfully. To stay compatible with the configured Google OAuth SHA-1 and the existing directory structure, the internal Android package name remains `com.umrainpath.app` and the project directory remains `UM-RainPath/`.  
+> **Disclaimer**: This app is a demonstration system for campus climate adaptation and travel assistance. It is not an official weather warning, traffic control measure or statutory inspection finding. In extreme rainfall, thunderstorms, deep ponding or fallen-tree situations, rely on actual site conditions and official Universiti Malaya safety notices (24-hour campus security hotline `03-7967-7070`).
 
 ---
 
-## 一、项目定位与 SDG 对齐
+## Contents
 
-- **所属可持续发展目标**：**SDG 13 — Climate Action（气候行动）**
-  - **Target 13.3**：通过实时风险预警、众包路况共享与安全通行指引，提升社区的减灾与气候适应能力（Improve education, awareness-raising and human and institutional capacity on climate change mitigation, adaptation, impact reduction and early warning）。
-  - 说明：项目只对齐 **一个 target（13.3）**，不把 13.1 列为官方目标；实时天气、避泥/遮雨路线指引与校园路况上报共同服务于 13.3 的「预警—教育—能力建设」路径。
-- **校园问题背景**：马来亚大学位于热带雨林气候区，高频午后雷阵雨与季风期强降雨常导致校内步行道泥泞湿滑、低洼路段短时积水、排水沟淤塞及树枝倒伏，对学生在宿舍区（Kolej Kediaman）、各教学学院与校巴站点之间的日常步行与通勤造成显著不便与安全隐患。
-
----
-
-## 二、项目演进记录
-
-当前版本（v2.0 起）的产品主题为 **UM RainPath（马大雨行）— SDG 13 Target 13.3 校园雨季道路通行预测与互助应用**。团队早期（v1.0–v1.2）曾制作名为 SewageTrace 的 SDG 6 校园污水治理原型；经校园调研与需求复盘，v2.0 起全面转型为当前主题。旧主题的截图、资产、开发说明与安装包已从当前仓库和 Releases 移除，仅保留一份 Markdown 历史记录：[docs/SewageTrace-History.md](docs/SewageTrace-History.md)。
-
-- **v2.0（2026-12-26）**：接入 Open-Meteo 实时降雨与 10 条 UM 路段融合通行度预测（`PassabilityEngine`），上线 MapLibre 2D/3D 真实 OSM 路网与避泥/遮雨路线（Dijkstra）、P0–P4 通行阻碍等级、自定义头像与雨天出行偏好、Room v3。
-- **v2.1（2026-12-28）**：云端调用统一 20 s 端到端截止时间、位置精度写库前吸附、首次 AI 性能评估（36 张样本）、SDG target 收窄为 13.3，详见 [CHANGELOG.md](CHANGELOG.md)。
+1. [Project Scope and SDG Alignment](#1-project-scope-and-sdg-alignment)
+2. [Project Evolution](#2-project-evolution)
+3. [Core Features (Five Modules)](#3-core-features-five-modules)
+4. [Data Persistence and Key Security](#4-data-persistence-and-key-security)
+5. [Build Environment and Quick Start](#5-build-environment-and-quick-start)
+6. [Code Structure and Current Baseline](#6-code-structure-and-current-baseline)
+7. [Demo Limitations and Licensing](#7-demo-limitations-and-licensing)
 
 ---
 
-## 三、核心功能体系（五大模块）
+## 1. Project Scope and SDG Alignment
+
+- **Sustainable Development Goal**: **SDG 13 — Climate Action**
+  - **Target 13.3**: Strengthen the community's disaster-reduction and climate-adaptation capacity through real-time risk warnings, crowdsourced path-condition sharing and safe-passage guidance (Improve education, awareness-raising and human and institutional capacity on climate change mitigation, adaptation, impact reduction and early warning).
+  - Note: the project aligns with **one target only (13.3)** and does not list 13.1 as an official target. Live weather, mud-avoiding/covered route guidance and campus path reporting all serve the "early warning – education – capacity building" path of 13.3.
+- **Campus problem**: Universiti Malaya lies in a tropical rainforest climate zone. Frequent afternoon thunderstorms and heavy monsoon rain often leave campus walkways muddy and slippery, cause short-term ponding on low-lying segments, clog drains and bring down branches. This creates significant inconvenience and safety hazards for students walking and commuting daily between residential colleges (Kolej Kediaman), faculties and campus shuttle stops.
+
+---
+
+## 2. Project Evolution
+
+The product theme of the current version (v2.0 onwards) is **UM RainPath (马大雨行) — an SDG 13 Target 13.3 rainy-season campus path passability forecast and mutual-aid app**. In its early stage (v1.0–v1.2) the team built an SDG 6 campus sewage-management prototype named SewageTrace; after campus research and a requirements review, the project moved fully to the current theme from v2.0. Screenshots, assets, development notes and installation packages from the old theme have been removed from the current repository and Releases. Only one Markdown history record is kept: [docs/SewageTrace-History.md](docs/SewageTrace-History.md).
+
+- **v2.0 (2026-12-26)**: Integrated Open-Meteo live rainfall with fused passability forecasting for 10 UM segments (`PassabilityEngine`); launched the MapLibre 2D/3D map with the real OSM road network and mud-avoiding/covered routes (Dijkstra), P0–P4 obstruction grades, custom avatars and rainy-day travel preferences, and Room v3.
+- **v2.1 (2026-12-28)**: Unified 20 s end-to-end deadline for cloud calls, location precision snapping before database writes, first AI performance evaluation (36 samples), and SDG target narrowed to 13.3. See [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## 3. Core Features (Five Modules)
 
 [Requirements specification](docs/Requirements-Specification.md) · [Functional requirements (FR1.1–FR5.3)](docs/Functional-Requirements.md) · [Design document](docs/Design-Document.md) · [Implementation and testing evidence](docs/Implementation-and-Testing-Evidence.md) · [Supplemental test record (31 Dec 2026)](docs/test-evidence/v21-supplemental/README.md) · [References](docs/References.md)
 
-应用采用 4 个主导航页（Tab）承载以下五大功能模块：
+The app uses 4 main navigation tabs to host the five functional modules:
 
-| 导航 Tab | 核心职责 |
+| Navigation tab | Core responsibilities |
 |---|---|
-| **地图与预测（Map & Forecast）** | 实时天气与短临降雨状态栏、MapLibre 2D/3D 通行度分布图、方便/不便通行路段高亮、避泥/遮雨绕行建议、长按新增与管理自定义路况标记 |
-| **路况上报（Report）** | 相机实拍/相册导入 → AI 识别泥泞积水阻碍等级（P0–P4）→ 填报场景描述与五档人工确认 → 更新实时路况并派发校园排障工单 |
-| **社区与排障（Community）** | 校园雨季护航排行榜、个人排障工单 8 阶段进度追踪、现场拍照复核确认恢复通行、全校最新路况动态与反馈申诉 |
-| **我的与自定义（Me）** | 自定义用户头像、昵称与校园常驻区管理、雨天出行偏好设置、个人上报历史、双语/AI 引擎/定位与隐私设置 |
+| **Map & Forecast** | Live weather and short-range rainfall status bar, MapLibre 2D/3D passability map, highlighting of easy/hard-to-pass segments, mud-avoiding/covered detour suggestions, long-press to add and manage custom path-condition markers |
+| **Report** | Camera capture or gallery import → AI recognition of mud/ponding obstruction grade (P0–P4) → scene description and five-level manual confirmation → live path-condition update and campus clearance ticket dispatch |
+| **Community** | Campus rainy-season contribution leaderboard, 8-stage progress tracking for personal clearance tickets, on-site photo re-check to confirm passability is restored, campus-wide path-condition feed, feedback and disputes |
+| **Me** | Custom avatar, nickname and home campus zone, rainy-day travel preferences, personal report history, language/AI engine/location and privacy settings |
 
-### 模块一：天气驱动的道路通行度预测与路线指引
+### Module 1: Weather-Driven Passability Forecast and Route Guidance
 
-1. **多源融合通行度模型（实时联网 + 规则推算）**：结合 Open-Meteo 实时/短临天气、72 小时内师生实拍上报与路段物理属性，动态计算 UM 10 条核心真实道路的通行阻碍指数（0–100）：
+1. **Multi-source passability model (live data + rule-based estimation)**: Combines Open-Meteo live/short-range weather, photo reports submitted by students and staff within 72 hours, and physical segment attributes to dynamically compute an obstruction index (0–100) for 10 core real UM paths:
    ```text
-   通行阻碍预测分 = 40% × 降雨与天气强度因子（当前降雨量 mm/h 与降水概率；有顶遮雨连廊按 0.30 折减）
-                  + 35% × 近期众包上报因子（72h 内距真实道路折线 320m 内的上报，按时间衰减 + 多人印证加权）
-                  + 25% × 路段固有属性先验（地势低洼度、泥泞易滑性；晴天无雨且无上报时按 0.25 衰减防误报）
+   Predicted obstruction score = 40% × rainfall and weather intensity factor (current rainfall in mm/h and precipitation probability; multiplied by 0.30 on covered walkways)
+                               + 35% × recent crowdsourced report factor (reports within 72 h and within 320 m of the real road polyline, weighted by time decay + multi-user corroboration)
+                               + 25% × inherent segment prior (low-lying terrain, mud/slip susceptibility; scaled by 0.25 when it is dry with no reports, to prevent false alarms)
    ```
-2. **双模式气象与实时路网支持**：
-   - **联网模式（默认，每 1 分钟自动同步）**：通过免密钥公开气象服务（**Open-Meteo**）按 UM 主校区坐标（`3.1209, 101.6538`）拉取实时降水、气温与未来 1h/3h 预报，在地图页每隔 **60 秒**自动刷新并显示同步时间戳；同时通过 **OpenStreetMap 步行路由接口（`OsmRoadService`）**沿真实弯曲校园道路渲染 10–31 节点折线（离线平滑回退同源预提取路网 `UmOsmWaypoints`）；
-   - **演示测试模式（一键「⛈ 暴雨测试」）**：支持在晴天演示时一键切换至「暴雨测试场景（32.0 mm/h、降水率 95%）」及其他降雨情景（同时暂停 1 分钟实时覆盖），切回 `Live (1m)` 即恢复自动同步。
-3. **五档道路通行等级（P0–P4）**：
+2. **Dual-mode weather and live road network**:
+   - **Online mode (default, syncs automatically every minute)**: Uses a key-free public weather service (**Open-Meteo**) to fetch live precipitation, temperature and 1h/3h forecasts at the UM main campus coordinates (`3.1209, 101.6538`). The map page refreshes automatically every **60 seconds** and shows the sync timestamp. The **OpenStreetMap walking-route interface (`OsmRoadService`)** renders 10–31-node polylines along the real curved campus roads (offline, the app falls back smoothly to `UmOsmWaypoints`, a pre-extracted road network from the same source);
+   - **Demo test mode (one-tap "⛈ Heavy Rain Test")**: For demonstrations on dry days, one tap switches to the heavy-rain test scenario (32.0 mm/h, 95% precipitation probability) or other rainfall scenarios, and pauses the 1-minute live overwrite. Switching back to `Live (1m)` resumes automatic sync.
+3. **Five passability grades (P0–P4)**:
 
-| 等级 | 阻碍指数 | 路况特征与通行建议 | 视觉标识 | 派单策略 |
+| Grade | Obstruction index | Path condition and advice | Visual marker | Dispatch policy |
 |---|---|---|---|---|
-| **P4 严重受阻** | ≥ 70 | ❌ **不便通行**：深积水、重度泥泞或倒树阻断，强烈建议绕行 | 红 | 自动建单并联动应急/外部协办 |
-| **P3 明显受阻** | 50–69 | ⚠️ **较不便通行**：明显积水或大面积泥泞湿滑，建议改走遮雨连廊 | 橙 | 自动派单至校内责任单位 |
-| **P2 轻度泥泞** | 30–49 | ⚡ **谨慎通行**：局部积水、轻微泥泞或排水口落叶半堵，注意防滑 | 黄 | 自动派单并标记于校园地图 |
-| **P1 潮湿可通** | 15–29 | 🟢 **基本方便通行**：路面潮湿但无明显积水与泥泞 | 浅绿 | 仅存本地草稿，不触发工单 |
-| **P0 干爽畅通** | < 15 | ✅ **方便通行**：道路干爽通畅或全程有连廊遮蔽 | 绿 | 仅存本地草稿，不触发工单 |
+| **P4 Severely obstructed** | ≥ 70 | ❌ **Hard to pass**: deep ponding, heavy mud or blocked by a fallen tree; detour strongly advised | Red | Ticket created automatically, with emergency/external support involved |
+| **P3 Clearly obstructed** | 50–69 | ⚠️ **Fairly hard to pass**: obvious ponding or large muddy, slippery areas; covered walkway advised instead | Orange | Dispatched automatically to the responsible campus unit |
+| **P2 Lightly muddy** | 30–49 | ⚡ **Pass with caution**: localised ponding, slight mud or a drain half-blocked by leaves; watch for slipping | Yellow | Dispatched automatically and marked on the campus map |
+| **P1 Damp but passable** | 15–29 | 🟢 **Mostly easy to pass**: damp surface without obvious ponding or mud | Light green | Saved as a local draft only; no ticket |
+| **P0 Dry and clear** | < 15 | ✅ **Easy to pass**: dry and clear, or covered by a walkway throughout | Green | Saved as a local draft only; no ticket |
 
-4. **遮雨与避泥指引**：地图支持按设施类别筛选（积水泥泞点 / 遮雨连廊与避雨点 / 校巴站点 / 校内维护单位）及按通行等级（P0–P4）过滤；选择起点与目标学院/宿舍后，优先提示需避开的高风险点位及相对干爽的替代通行路径。
+4. **Covered and mud-avoiding guidance**: The map can be filtered by facility category (ponding/mud points / covered walkways and shelters / campus shuttle stops / campus maintenance units) and by passability grade (P0–P4). After choosing a start point and a destination faculty or residential college, the app first shows the high-risk points to avoid and the relatively dry alternative paths.
 
-### 模块二：AI 视觉路况识别与众包上报
+### Module 2: AI Visual Path Recognition and Crowdsourced Reporting
 
-- **拍照与图片校验**：运行时申请 `CAMERA` 权限，通过 `ACTION_IMAGE_CAPTURE` + `FileProvider` 调用系统相机，同时支持相册选图（复制至私有存储避免临时 URI 失效），相机拍摄与相册导入均拦截 `≤ 1 KB` 的无效/损坏文件。
-- **三档识别引擎与回退机制**：
-  - **自动模式（默认）**：已配置凭据且联网时调用云端多模态视觉引擎（DeepSeek `deepseek-flash`，总超时预算 **≤20 s**：`connect 8s + read 12s`），失败或超时时优雅降级至本机离线规则引擎并向用户展示明确回退原因；
-  - **仅本机模式**：纯离线运行规则引擎（`rain-rule-2.0.0`，基于路面泥水色度、积水反光覆盖、杂物/倒枝纹理及清晰度/亮度质量检测），零网络请求；真实照片若出现严重失焦模糊、夜间极暗或白屏过曝反光也会判定为 `LOW` 置信度并阻断上报；
-  - **仅云端模式**：严格调用云端视觉接口（可额外执行语义级 `is_road` 非道路识别），未配置、断网或接口异常时直接呈现本地化错误提示并提供重试或切换自动模式入口。
-- **人工复核、防滥用与评估日志**：
-  - 支持填写最长 500 字的场景描述，并强制选择五档人工通行等级；
-  - 上报路由采用 `max(人工等级, AI 等级)`，防止低估高风险积水/泥泞点位，人工与 AI 不一致时在详情页高亮标注；
-  - 低置信度或非道路画面自动阻断上报，P0/P1 默认保留为本地草稿。直接上报和手动提交草稿建单时，同一用户 24 小时内最多上报 5 次。按位置精度取整后，200 m 内的重复上报会提示原记录和可重试时间，可直接查看原工单。
-  - **本地 AI 评估日志（`EvalLogger`）**：每次识别自动向应用私有目录 `files/eval/ai_eval_log.csv` 追加一条评估记录（纯本地零上传），便于批量测试校园样本并导出统计混淆矩阵、耗时与阻断率。
+- **Photo capture and image validation**: Requests the `CAMERA` permission at runtime and opens the system camera through `ACTION_IMAGE_CAPTURE` + `FileProvider`. Gallery selection is also supported (images are copied to private storage so temporary URIs do not expire). Both camera capture and gallery import reject invalid/corrupt files of `≤ 1 KB`.
+- **Three recognition modes and fallback**:
+  - **Auto mode (default)**: When credentials are configured and the device is online, the app calls the cloud multimodal vision engine (DeepSeek `deepseek-flash`, total timeout budget **≤20 s**: `connect 8s + read 12s`). On failure or timeout it degrades gracefully to the on-device offline rule engine and shows the user the explicit fallback reason;
+  - **On-device only**: Runs the rule engine fully offline (`rain-rule-2.0.0`, based on muddy-water colour, reflective ponding coverage, debris/fallen-branch texture, and sharpness/brightness quality checks) with zero network requests. Real photos that are severely out of focus, extremely dark at night, or overexposed with white-out glare are also graded `LOW` confidence and blocked from reporting;
+  - **Cloud only**: Strictly calls the cloud vision interface (which can also perform semantic `is_road` non-road detection). If it is not configured, offline or failing, the app shows a localised error message directly, with options to retry or switch to Auto mode.
+- **Manual review, abuse prevention and evaluation log**:
+  - A scene description of up to 500 characters is supported, and choosing one of the five manual passability grades is mandatory;
+  - Report routing uses `max(manual grade, AI grade)` so that high-risk ponding/mud points are not underestimated; a mismatch between the manual and AI grades is highlighted on the detail page;
+  - Low-confidence or non-road images are blocked from reporting automatically, and P0/P1 are kept as local drafts by default. Across direct reports and manually submitted drafts, the same user can report at most 5 times within 24 hours. After coordinates are rounded to the selected location precision, a repeat report within 200 m shows the original record and the time when a retry is allowed, and the original ticket can be opened directly.
+  - **Local AI evaluation log (`EvalLogger`)**: Each recognition automatically appends one evaluation record to `files/eval/ai_eval_log.csv` in the app's private directory (purely local, zero upload), which makes it easy to batch-test campus samples and export the confusion matrix, latency and blocking rate.
 
-### 模块三：UM 校园地图标记与两层排障受理
+### Module 3: UM Campus Map Markers and Two-Tier Clearance Handling
 
-- **两层受理机制（`data/Campus.kt`）**：
-  - **校内范围（UM 1.4 km 围栏）**：优先分派至距离最近的校内责任单位（**JPPHB 发展与资产维护部** / **宿舍管理处** / **UM 校园安全处**）；当判定为 **P4**，或在校内 300 m、72 h 内获 **≥3 位不同用户独立印证**时，自动提级并抄送/移交外部市政排水协办，同时校内部门保留主办责任。
-  - **校外周边**：直接分派至对应外部市政/排水管理渠道。
-  - **P4 演示**使用 Tasik Varsiti 湖畔低洼路监测点，校内主办、校外协办。默认 50 m 精度下，P4 和 FSKTM 斜坡示例可分别建单。选择 1 km 精度时，两处会落在同一个网格内。
-- **地图点位管理（MAP-03）**：支持长按地图创建无照片手动路况草稿，支持对自己点位的编辑、准星移动与删除；已关联至排障工单的点位锁定坐标与删除权限以保障证据完整性。
+- **Two-tier handling (`data/Campus.kt`)**:
+  - **On campus (UM 1.4 km geofence)**: Reports are first assigned to the nearest responsible campus unit (**JPPHB, Department of Development & Estate Maintenance** / **Residential College Management Office** / **UM Security**). When a report is graded **P4**, or is **independently corroborated by ≥3 different users** within 300 m and 72 h on campus, it is escalated automatically and copied/referred to external municipal drainage support, while the campus unit keeps lead responsibility.
+  - **Off-campus surroundings**: Assigned directly to the corresponding external municipal/drainage channel.
+  - **P4 demo**: Uses the low-lying lakeside monitoring point at Tasik Varsiti, led by the campus unit with external support. At the default 50 m precision, the P4 example and the FSKTM slope example can each open a separate ticket. At 1 km precision, the two locations fall within the same grid cell.
+- **Map point management (MAP-03)**: Long-press the map to create a photo-free manual path-condition draft. Users can edit, move (with a crosshair) and delete their own points. Points already linked to a clearance ticket have their coordinates and deletion locked to preserve evidence integrity.
 
-### 模块四：校园社区护航与治理追踪
+### Module 4: Campus Community Contributions and Clearance Tracking
 
-- **8 阶段透明进度追踪**：工单进度严格依据公开阶段权重由服务端公式计算，客户端只读展示；进度低于 25% 且连续 7 天无更新自动触发催办。
-- **现场复核与异议闭环**：支持用户对工单进度提交异议（回退至「现场核实」），或通过「打开相机复检」确认积水/泥泞是否已清理恢复通行。
-- **雨季护航排行榜**按 7 天、30 天或全部时间统计 P2 及以上的有效上报，排除草稿和被驳回的记录。同一人 24 小时内在 1 km 范围内的上报只计首次。匿名用户保留积分，榜单隐藏昵称和头像。校园榜按上报位置筛选，所选时段内得分的校内贡献者不足 5 人时隐藏。全部片区榜同时统计校内和校外上报（PR #12 起）。
+- **Transparent 8-stage progress tracking**: Ticket progress is strictly computed by a server-side formula from published stage weights, and the client displays it read-only. A reminder is triggered automatically when progress is below 25% with no update for 7 consecutive days.
+- **On-site re-check and dispute loop**: Users can dispute ticket progress (which returns the ticket to "Site inspection"), or use "Open camera and re-check" to confirm whether ponding/mud has been cleared and passability restored.
+- **Rainy-season contribution leaderboard**: Counts valid reports of P2 and above over 7 days, 30 days or all time, excluding drafts and rejected records. Reports by the same person within 1 km and 24 hours count only the first time. Anonymous users keep their points while the leaderboard hides their nickname and avatar. The campus leaderboard filters by report location and is hidden when fewer than 5 campus contributors have scored in the selected period. The All Zones leaderboard counts both on-campus and off-campus reports (since PR #12).
 
-### 模块五：UM 身份认证与个性化自定义体系
+### Module 5: UM Authentication and Personalisation
 
-1. **UM 社区专属认证**：
-   - **`Sign in with Google`**：基于 Android Credential Manager + Google ID（`GoogleAuthHelper.kt`），校验返回邮箱须属于 `@siswa.um.edu.my`（学生）或 `@um.edu.my`（教职工）；未配置 `GOOGLE_WEB_CLIENT_ID` 时平滑降级为本地演示账号选择框，登出时清除系统凭据会话。
-   - **UM 校邮箱 + 密码**：支持学生与教职工校邮箱注册及本地 SHA-256 哈希登录校验。
-   - **免注册体验入口**：提供 `Continue with demo account` 以便快速功能演示（与 Google / 校邮箱登录一致，均需先勾选同意用户须知与隐私政策方可进入）。
-2. **自定义用户头像（Custom Avatar）**：
-   - 支持从系统相册选取并裁剪、调用相机现场拍摄、或从内置校园主题预设头像中选择；支持一键恢复默认首字母头像。
-   - 头像缩略图持久化存储在应用私有目录，路径记录于 Room `users.avatarPath` 字段，同步显示于个人主页、社区排行榜与非匿名上报详情中。
-3. **自定义个人资料与出行偏好**：
-   - **校园常驻区设置**：用户可配置所属学院或宿舍（如 FSKTM、KK5、KK12、Faculty of Science、Engineering），地图与预警摘要优先展示常驻区周边路况；
-   - **雨天通行偏好**：支持自定义路线建议策略（`优先遮雨连廊` / `避开 P3–P4 泥泞积水` / `平衡模式`）及强降雨预警提醒阈值；
-   - **隐私与通用偏好**：保留中英双语实时切换（`AppCompatDelegate.setApplicationLocales`）、可选真实设备 GPS 开关（默认关闭使用校园演示坐标，真机实地可一键开启）、**位置模糊精度（50 m / 500 m / 1 km，写库前把坐标吸附到粗网格；见 `data/CoarseLocation.kt`）**及排行榜匿名展示。
+1. **Authentication for the UM community**:
+   - **`Sign in with Google`**: Based on Android Credential Manager + Google ID (`GoogleAuthHelper.kt`). The returned email must belong to `@siswa.um.edu.my` (students) or `@um.edu.my` (staff). If `GOOGLE_WEB_CLIENT_ID` is not configured, the app degrades smoothly to a local demo account selector. Signing out clears the system credential session.
+   - **UM email + password**: Supports registration with student and staff UM email addresses, with local SHA-256 hash verification at sign-in.
+   - **Registration-free demo entry**: `Continue with demo account` allows quick feature demonstrations (as with Google / UM email sign-in, users must first tick agreement to the user notice and privacy policy).
+2. **Custom avatar**:
+   - Users can pick and crop an image from the system gallery, take a photo with the camera, or choose one of the built-in campus-themed preset avatars; one tap restores the default initial-letter avatar.
+   - The avatar thumbnail is stored persistently in the app's private directory, with its path recorded in the Room `users.avatarPath` field. It is shown on the profile page, the community leaderboard and non-anonymous report details.
+3. **Custom profile and travel preferences**:
+   - **Home campus zone**: Users can set their faculty or residential college (e.g. FSKTM, KK5, KK12, Faculty of Science, Engineering); the map and alert summary prioritise path conditions around that zone;
+   - **Rainy-day route preference**: Users can customise the route suggestion strategy (`Covered walkways first` / `Avoid P3–P4 mud and ponding` / `Balanced`) and the heavy-rain alert threshold;
+   - **Privacy and general preferences**: Live switching between English and Chinese (`AppCompatDelegate.setApplicationLocales`), an optional real-device GPS switch (off by default, using demo campus coordinates; can be enabled with one tap for on-site use on a real device), **location blurring precision (50 m / 500 m / 1 km, snapping coordinates to a coarse grid before database writes; see `data/CoarseLocation.kt`)**, and anonymous leaderboard display.
 
-### 核心非功能需求（NFR，严格 ≤2 条）
+### Core Non-Functional Requirements (NFR, strictly ≤2)
 
 The table lists targets. [Emulator results and evidence](docs/Non-Functional-Testing.md) record the re-measurement after the v2.1 fixes: the 20-second cloud deadline is now one end-to-end budget (slow-body case 10/10 within limit, median 19.5 s), and location precision is applied to stored coordinates (50 m / 500 m / 1 km grids measured on device). The AI evaluation is in [docs/AI-Performance.md](docs/AI-Performance.md) — 36 CC-licensed rainy-city photos, local rule engine exact grade 5/36 (13.9%), with the limitations stated there. A supplemental exploratory check on 11 real UM photos is in [real-um-photo-evaluation.md](docs/test-evidence/v21-supplemental/ai-um/real-um-photo-evaluation.md) (exact 0/11, floods under-called, dry scenes over-called; local engine only — not an accuracy claim).
 
-| 编号 | 目标与可测指标 | 验证与实现机制 |
+| ID | Target and measurable indicators | Verification and implementation |
 |---|---|---|
-| **NFR-1 性能与离线可用** | 本机端到端识别 ≤5 s；冷启动与地图首屏 ≤3 s；云端单次调用整体截止时间 **≤20 s**（`connect 8s + read 12s` 但受同一总预算约束）必回退本机并显示原因；飞行模式离线仍可完成拍照识别与本地路网预测 | 实机/模拟器连续 10 次计时取中位数与 P95；慢响应 10 次复测；飞行模式验证离线识别与 `UmOsmWaypoints` 路网渲染 |
-| **NFR-2 隐私与显式同意** | 未启用云端 AI 时抓包 0 个图片上传请求；启用后仅发压缩至长边 ≤1280 px 的图片且不含个人身份信息；位置精度选择 50 m / 500 m / 1 km 时**存储的坐标按该网格吸附**；地图/天气联网仅传马大固定公共坐标；所有登录入口（Google / 密码 / 注册 / demo）均须勾选同意条款 | 抓包验证零图片外发、条款未勾选拦截测试（四条路径实测）、精度吸附后草稿坐标核对、排行榜匿名隐藏昵称与头像验证 |
+| **NFR-1 Performance and offline availability** | End-to-end on-device recognition ≤5 s; cold start and first map frame ≤3 s; the overall deadline of a single cloud call is **≤20 s** (`connect 8s + read 12s`, bound by the same total budget), after which the app must fall back to the device and show the reason; photo recognition and local road-network forecasting still work offline in airplane mode | 10 consecutive timed runs on a device/emulator, reporting median and P95; 10 slow-response re-tests; airplane-mode verification of offline recognition and `UmOsmWaypoints` road-network rendering |
+| **NFR-2 Privacy and explicit consent** | 0 image upload requests in packet captures when cloud AI is not enabled; when enabled, only images compressed to a long edge of ≤1280 px are sent, without personally identifiable information; when location precision is set to 50 m / 500 m / 1 km, **stored coordinates are snapped to that grid**; map/weather requests send only fixed public UM coordinates; every sign-in entry (Google / password / registration / demo) requires ticking agreement to the terms | Packet capture to verify zero outgoing images; blocking test with terms unticked (measured on all four paths); check of draft coordinates after precision snapping; check that anonymous leaderboard mode hides nickname and avatar |
 
 ---
 
-## 四、数据持久化与密钥安全设计
+## 4. Data Persistence and Key Security
 
-### 4.1 本地持久化（Room / SQLite）
+### 4.1 Local Persistence (Room / SQLite)
 
-- 核心数据表包含 `users` / `reports` / `tickets` / `ticket_logs` / `bookings`，Room 数据库已升级至 **version 3**（`users` 表已扩展 `avatarPath`、`avatarPreset`、`campusZone`、`routePreference` 自定义字段，旧版预约入口已在界面层下线）。
-- `DemoRepo` 通过 `PersistentList` 在 250 ms 内自动合并写操作为单次后台事务，并在应用退至后台（`onStop`）时即时落盘。
-- 历史工单日志与视觉证据持久化采用**字符串资源名**而非编译期 `R.string` 整数 ID，避免版本升级或语言切换时出现文本错位。
+- The core tables are `users` / `reports` / `tickets` / `ticket_logs` / `bookings`. The Room database is now at **version 3** (the `users` table has been extended with the custom fields `avatarPath`, `avatarPreset`, `campusZone` and `routePreference`; the old booking entry has been retired from the UI layer).
+- Through `PersistentList`, `DemoRepo` automatically merges write operations within 250 ms into a single background transaction, and flushes immediately when the app goes to the background (`onStop`).
+- Historical ticket logs and visual evidence are persisted using **string resource names** rather than compile-time `R.string` integer IDs, which avoids mismatched text after a version upgrade or language switch.
 
-### 4.2 反向代理网关与密钥隔离
+### 4.2 Reverse-Proxy Gateway and Key Isolation
 
-为防止第三方 AI 密钥（`sk-`）因 APK 反编译或设备导出配置而泄露，云端视觉识别采用反向代理模式，客户端仅通过 Android Keystore（AES-GCM）加密存储网关签发的 `st:` 设备令牌：
+To prevent third-party AI keys (`sk-`) from leaking through APK decompilation or exported device configuration, cloud visual recognition goes through a reverse proxy. The client stores only the `st:` device token issued by the gateway, encrypted with Android Keystore (AES-GCM):
 
 ```text
-Android App ──(X-ST-Token: st:xxxx)──▶ 反向代理网关 (gateway/) ──(Authorization: Bearer sk-key)──▶ api.deepseek.com
+Android App ──(X-ST-Token: st:xxxx)──▶ Reverse-proxy gateway (gateway/) ──(Authorization: Bearer sk-key)──▶ api.deepseek.com
 ```
 
-`gateway/` 为零第三方 npm 依赖的 Node.js 服务，内置模型白名单、请求字段白名单、分钟/日双级限流、令牌哈希存储与一键吊销，附带 12 项自动化转发自测：
+`gateway/` is a Node.js service with zero third-party npm dependencies. It has a built-in model whitelist, request-field whitelist, two-level per-minute/per-day rate limiting, hashed token storage and one-step revocation, and ships with 12 automated forwarding self-tests:
 
 ```bash
 cd gateway
-cp .env.example .env      # 配置 DEEPSEEK_API_KEY 与 ISSUE_SECRET
-node server.js            # 启动反代网关（默认端口 8787）
-node test/forward.test.js # 运行 12 项假上游自测（不消耗真实额度）
+cp .env.example .env      # Set DEEPSEEK_API_KEY and ISSUE_SECRET
+node server.js            # Start the reverse-proxy gateway (default port 8787)
+node test/forward.test.js # Run 12 self-tests against a fake upstream (uses no real quota)
 ```
 
 ---
 
-## 五、构建环境与快速开始
+## 5. Build Environment and Quick Start
 
-### 环境要求
+### Requirements
 
-- **Android Studio**：Narwhal 及以上（支持 AGP 9.4.1）
-- **JDK**：17 或 21
-- **Android SDK**：**Platform 37**（`compileSdk = 37` / `targetSdk = 37`）+ **Build-Tools 36.0.0**
-- **最低支持系统**：Android 8.0（API 26）
+- **Android Studio**: Narwhal or later (with AGP 9.4.1 support)
+- **JDK**: 17 or 21
+- **Android SDK**: **Platform 37** (`compileSdk = 37` / `targetSdk = 37`) + **Build-Tools 36.0.0**
+- **Minimum supported system**: Android 8.0 (API 26)
 
-### 从源码构建与测试
+### Build and Test from Source
 
 ```bash
-git clone <本仓库地址>
+git clone <this repository URL>
 cd UM-RainPath
-./gradlew :app:testDebugUnitTest   # 运行单元测试（51 项全部通过）
-./gradlew :app:assembleDebug       # macOS / Linux 构建 Debug APK
-gradlew.bat :app:assembleDebug     # Windows 构建 Debug APK
+./gradlew :app:testDebugUnitTest   # Run unit tests (all 51 pass)
+./gradlew :app:assembleDebug       # Build the Debug APK on macOS / Linux
+gradlew.bat :app:assembleDebug     # Build the Debug APK on Windows
 ```
 
-构建产物位于 `app/build/outputs/apk/debug/app-debug.apk`（约 62 MB，含 MapLibre 全架构原生库）。
+The build output is at `app/build/outputs/apk/debug/app-debug.apk` (about 62 MB, including MapLibre native libraries for all architectures).
 
-### 可选：启用真实 Google 登录
+### Optional: Enable Real Google Sign-In
 
-在 `UM-RainPath/local.properties`（该文件受 `.gitignore` 保护，请勿提交至仓库）末尾添加：
+Append the following to `UM-RainPath/local.properties` (this file is covered by `.gitignore`; do not commit it to the repository):
 
 ```properties
 GOOGLE_WEB_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
 ```
 
-同时在 Google Cloud Console 为该项目登记 Android 客户端（包名 `com.umrainpath.app` + 对应签名的 SHA-1 指纹）。未配置时自动降级为本地演示账号选择框。
+Also register an Android client for the project in Google Cloud Console (package name `com.umrainpath.app` + the SHA-1 fingerprint of the matching signature). If this is not configured, the app automatically degrades to the local demo account selector.
 
 ---
 
-## 六、代码目录与当前演进基线
+## 6. Code Structure and Current Baseline
 
 ```text
 .
-├─ README.md                 UM RainPath 项目需求变更与技术总览（本文档）
-├─ CHANGELOG.md              版本历史记录（v2.0–v2.1）
-├─ docs/                     需求规格、设计文档、功能需求、实现与测试证据、NFR 实测、AI 评估、参考文献与 test-evidence/；SewageTrace-History.md 为早期主题归档
-├─ scripts/                  AI 评估样本抓取与规范化、NFR/AI 证据收集脚本
-├─ UM-RainPath/              Android 工程（Kotlin + Jetpack Compose Material 3，保留原目录名与包名 com.umrainpath.app）
-│  ├─ README.md              工程构建细节、云端接口硬约束与排错指南
+├─ README.md                 UM RainPath requirement changes and technical overview (this document)
+├─ CHANGELOG.md              Version history (v2.0–v2.1)
+├─ docs/                     Requirements specification, design document, functional requirements, implementation and testing evidence, NFR measurements, AI evaluation, references and test-evidence/; SewageTrace-History.md archives the early theme
+├─ scripts/                  Scripts for fetching and normalising AI evaluation samples and collecting NFR/AI evidence
+├─ UM-RainPath/              Android project (Kotlin + Jetpack Compose Material 3; original directory name and package name com.umrainpath.app retained)
+│  ├─ README.md              Build details, hard constraints of the cloud interface and troubleshooting guide
 │  ├─ app/src/main/java/com/umrainpath/app/
-│  │  ├─ ai/                 离线雨天路况规则引擎（rain-rule-2.0.0）/ DeepSeek 云端视觉（≤20s 超时）/ 相机与相册校验 / 本地 EvalLogger CSV / 演示场景合成
+│  │  ├─ ai/                 Offline rainy-path rule engine (rain-rule-2.0.0) / DeepSeek cloud vision (≤20s timeout) / camera and gallery validation / local EvalLogger CSV / demo scene synthesis
 │  │  ├─ data/               WeatherService / OsmRoadService / UmOsmWaypoints / PassabilityEngine / AvatarStore / DemoRepo / ReportFlow / TicketService / Campus / GoogleAuthHelper
-│  │  ├─ data/db/            Room v3 本地数据库与映射层（含用户头像、校园常驻区与出行偏好字段）
-│  │  ├─ model/              领域模型、P0–P4 通行等级、天气快照与路段预测模型
-│  │  └─ ui/                 4 个主 Tab（默认首页：路况预测地图）与详情/避险指南页面
-│  ├─ app/src/main/assets/   UM 校园设施、P0–P4 评分规则与清障流程 JSON 配置
-│  └─ app/src/main/res/      英 / 中双语资源（各 729 条，严格 1:1 对齐）
-├─ gateway/                  零依赖 Node.js DeepSeek 反代网关及自测脚本
-└─ screenshots/              当前版本 v2.1 实机流程截图（`v21_*`）
+│  │  ├─ data/db/            Room v3 local database and mapping layer (including avatar, home campus zone and travel preference fields)
+│  │  ├─ model/              Domain models, P0–P4 passability grades, weather snapshot and segment forecast models
+│  │  └─ ui/                 4 main tabs (default home: path forecast map), detail pages and safety guide page
+│  ├─ app/src/main/assets/   JSON configuration for UM campus facilities, P0–P4 scoring rules and the clearance workflow
+│  └─ app/src/main/res/      English / Chinese resources (729 entries each, strictly aligned 1:1)
+├─ gateway/                  Zero-dependency Node.js DeepSeek reverse-proxy gateway and self-test scripts
+└─ screenshots/              Device screenshots of the current v2.1 flows (`v21_*`)
 ```
 
 ---
 
-## 七、演示边界与开源许可
+## 7. Demo Limitations and Licensing
 
-### 演示版边界说明
+### Scope of the Demo Version
 
-| 维度 | 课程演示版范围 | 生产级部署所需条件 |
+| Dimension | Course demo scope | Needed for production deployment |
 |---|---|---|
-| 气象与通行预测 | 公开免费实时气象（Open-Meteo 每 1 分钟自动同步）+ 一键「暴雨测试」场景 + 三源规则融合推算（非实体地面传感器） | 对接官方气象雷达数据（如 MetMalaysia）与校园物联网排水/积水传感器 |
-| 地图与路径指引 | MapLibre + OpenFreeMap 矢量底图、OpenStreetMap 实时步行道路折线（`OsmRoadService`）与 Dijkstra 避泥/遮雨路线推荐 | 校园全量精细连廊/楼梯级无障碍拓扑路网与离线瓦片包 |
-| 校内维护工单 | 本地 Room 持久化 + 状态机模拟推进 | 对接 UM 官方设施报修平台与实时推送服务 |
-| 身份认证与用户资料 | Credential Manager Google 登录（本地域校验）+ 本地密码哈希 + 本地头像存储 | 后端 ID Token 验签、UM SSO 与对象存储云端同步 |
+| Weather and passability forecast | Free public live weather (Open-Meteo, synced automatically every minute) + one-tap Heavy Rain Test scenario + rule-based fusion of three sources (no physical ground sensors) | Integration with official weather radar data (e.g. MetMalaysia) and campus IoT drainage/ponding sensors |
+| Map and route guidance | MapLibre + OpenFreeMap vector basemap, live OpenStreetMap walking polylines (`OsmRoadService`) and Dijkstra mud-avoiding/covered route recommendations | A complete, fine-grained accessible campus topology down to walkway/staircase level, and an offline tile package |
+| Campus maintenance tickets | Local Room persistence + simulated state-machine progress | Integration with UM's official facility repair platform and a real-time push service |
+| Authentication and user profile | Credential Manager Google sign-in (local domain check) + local password hash + local avatar storage | Back-end ID Token signature verification, UM SSO and cloud sync with object storage |
 
-### 许可与署名
+### Licensing and Attribution
 
-- 地图底图使用 OpenFreeMap / OpenMapTiles / OpenStreetMap 数据，应用内图例须保留 `© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors`（ODbL）署名。
-- 校内单位联系方式与演示工单数据仅用于教学展示，不代表马来亚大学官方渠道。
-- 本项目仅限 WIA2007 课程学习与技术演示使用。
+- The basemap uses OpenFreeMap / OpenMapTiles / OpenStreetMap data. The in-app legend must keep the attribution `© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors` (ODbL).
+- Campus unit contact details and demo ticket data are for teaching demonstration only and do not represent official Universiti Malaya channels.
+- This project is for WIA2007 coursework and technical demonstration only.
