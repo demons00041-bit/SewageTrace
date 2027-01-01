@@ -38,10 +38,10 @@ These are real news items found via web search; use 1–3 of them in the Introdu
     - Malay-language corroboration of the 26–27 September 2026 UM flash-flood event.
 13. Bernama. (2026, May 12). *DBKL targets 14 flood hotspots to be prioritised under series of mitigation measures*. https://bernama.com/en/general/news.php?id=2556016
     - Kuala Lumpur City Hall (DBKL) context: remaining flash-flood/waterlogging hotspots and mitigation measures in the capital.
-14. 星洲日报. (2026, November 2). 豪雨过境 隆两地大树倒塌 轿车及罗里遭殃. https://metro.sinchew.com.my/news/20261102/metro/8025585
+14. Sin Chew Daily (星洲日报). (2026, November 2). 豪雨过境 隆两地大树倒塌 轿车及罗里遭殃 [Heavy rain sweeps through; large trees fall at two locations in KL, hitting cars and lorries]. https://metro.sinchew.com.my/news/20261102/metro/8025585
     - Reports fallen trees blocking roads in central Kuala Lumpur after heavy rain — supports the fallen-tree hazard mentioned in the app.
 
-> Tip: in APA 7, when no individual author is by-lined, use the news organisation as author. For Chinese-language sources, keep the original title and add a bracketed English translation if your report is in English, e.g. `星洲日报. (2026, November 2). Haoyu guojing, Long liangdi dashu daota… [Heavy rain passes; two big trees fall in KL…]`.
+> Tip: in APA 7, when no individual author is by-lined, use the news organisation as author. For Chinese-language sources, keep the original title and add a bracketed English translation if your report is in English, e.g. `Sin Chew Daily. (2026, November 2). Haoyu guojing, Long liangdi dashu daota… [Heavy rain sweeps through; large trees fall at two locations in KL…]`.
 
 ## 2A. Peer-reviewed journal and conference papers
 
@@ -97,7 +97,6 @@ Use these when describing tools, frameworks, data sources and accessibility cons
 In APA 7, an **unpublished personal interview is a personal communication**: cite it **in the text only**, not in the reference list.
 
 - In-text (English): `One student reported that the exposed slope was avoided after rain (P01, personal communication, December 29, 2026).`
-- In-text (Chinese): `一名受访学生表示，下雨后会避开裸露斜坡（P01，个人通信，2026年12月29日）。`
 - The interviewer's name goes in the author position if the team conducted the interview: `(UM RainPath Team, personal communication, December 29, 2026)`.
 - Put the **full recording/transcript** in an appendix (e.g. "Appendix C — User Interview P01") and refer to it from the text. Include the date, participant code, and a statement that the participant consented to recording and to quotation. Use participant codes (P01, P02…), not real names, unless the participant explicitly consents to be named.
 - An interview video is **not** normally listed in the References section as if it were a book or journal article. It belongs in the appendix as primary data, cited in-text as personal communication.
@@ -120,7 +119,7 @@ All items in §§1–3 above were found through web search and have stable URLs 
 
 ### 4.5 Current team status (31 December 2026)
 
-- The nine-user testing report is archived at [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx); the team confirmed the testing is real and participant consent has been obtained. The structured nine-user records and the report generator are archived under [docs/test-evidence/user-testing/raw](test-evidence/user-testing/raw/README.md) with a note on provenance and consent scope.
+- The nine-user testing report is archived at [UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx) (English) and [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) (Chinese original); the team confirmed the testing is real and participant consent has been obtained. The structured nine-user records and the report generator are archived under [docs/test-evidence/user-testing/raw](test-evidence/user-testing/raw/README.md) with a note on provenance and consent scope.
 - Stakeholder interviews are being recorded on video and will be uploaded later. The working folder, consent information sheet, interview guide and record template are at [docs/research/stakeholder-interviews](research/stakeholder-interviews/README.md). Once material is available, cite it using the personal-communication format in §4.1 (unless published online, in which case use §4.2) and place the recordings/transcripts in an appendix; do not claim findings before they are uploaded.
 
 ---
@@ -143,5 +142,5 @@ These are the team's own documents and should be referenced as project documenta
 
 - WIA2007 Mobile Application Development Group Project 2026/2027 S1 brief (CTK, course document).
 - `README.md`, `docs/Functional-Requirements.md`, `docs/Requirements-Specification.md`, `docs/Design-Document.md`, `docs/Non-Functional-Testing.md`, `docs/AI-Performance.md`, `docs/Implementation-and-Testing-Evidence.md`.
-- [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) (archived user-testing report — confirmed real and consented by the team; attach as appendix if cited).
+- [UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx) (English) and [UM-RainPath-9人测试反馈.docx](test-evidence/user-testing/UM-RainPath-9人测试反馈.docx) (Chinese original) (archived user-testing report — confirmed real and consented by the team; attach as appendix if cited).
 - Stakeholder interview videos — currently being recorded and to be uploaded later; cite per §4 once available and attach as an appendix.
