@@ -1,6 +1,6 @@
 # Emulator test protocol
 
-[Results and verdicts](../Non-Functional-Testing.md) · [Functional requirements](../Functional-Requirements.md) · [Supplemental v2.1-demo session (31 Dec 2026)](v21-supplemental/README.md) · [GitHub APK emulator verification (31 Dec 2026)](gh-release-emulator-2026-12-31/README.md) · [TD Tech M40 real-device verification (31 Dec 2026)](real-device-tdt-m40-2026-12-31/README.md) · [Cloud API evaluation (1 Jan 2027)](cloud-ai-eval-2027-01-01/README.md)
+[Results and verdicts](../Non-Functional-Testing.md) · [Functional requirements](../Functional-Requirements.md) · [Supplemental v2.1-demo session (31 Dec 2026)](v21-supplemental/README.md) · [GitHub APK emulator verification (31 Dec 2026)](gh-release-emulator-2026-12-31/README.md) · [TD Tech M40 real-device verification (31 Dec 2026)](real-device-tdt-m40-2026-12-31/README.md) · [Cloud API evaluation (1 Jan 2027)](cloud-ai-eval-2027-01-01/README.md) · [Interview recordings log (2 Jan 2027)](../research/stakeholder-interviews/RECORDINGS-LOG.md)
 
 ## Build and device
 

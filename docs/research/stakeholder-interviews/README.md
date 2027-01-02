@@ -1,12 +1,13 @@
 # Stakeholder Interviews — Working Folder
 
-This directory holds the **stakeholder interview** protocol and the slots for interview records. As of 31 December 2026 the team is recording stakeholder interviews; the recordings/transcripts have **not** been uploaded yet. Nothing in this folder should be read as a completed interview or as a finding.
+This directory holds the **stakeholder interview** protocol and the slots for interview records. As of 2 January 2027 **two short recordings** (1:24 and 1:22) have been received from the team; the raw files are stored privately outside git (faces/voices are identifiable) and their metadata is logged in [RECORDINGS-LOG.md](RECORDINGS-LOG.md). Transcripts, participant codes/roles and consent confirmations are still **pending**, so nothing in this folder should be read as a completed interview or as a finding.
 
 ## Status
 
-- [ ] Interview guide finalised
-- [ ] Consent information given and recorded
-- [ ] Interview(s) recorded / transcribed
+- [x] Interview guide finalised
+- [ ] Consent information given and recorded (pending confirmation for the two clips received)
+- [x] Interview recordings received — 2 clips, 2 January 2027, private storage (see [RECORDINGS-LOG.md](RECORDINGS-LOG.md))
+- [ ] Transcribed (transcripts pending)
 - [ ] Transcripts and representative quotes added under `records/`
 - [ ] Findings written up and linked to FR/NFR decisions
 - [ ] Cited in the report as personal communication (see `docs/References.md` §4)
@@ -21,6 +22,7 @@ stakeholder-interviews/
 ├── CONSENT-INFORMATION.md          ← participant information sheet & consent wording
 ├── INTERVIEW-GUIDE.md              ← semi-structured interview questions (EN/ZH)
 ├── TEMPLATE-INTERVIEW-RECORD.md    ← per-interview record template
+├── RECORDINGS-LOG.md               ← metadata + private storage note for received clips
 └── records/                        ← created when the first interview is archived
     └── P01-<role>-<YYYY-MM-DD>.md
 ```

@@ -387,7 +387,7 @@ adb pull /sdcard/Android/data/com.umrainpath.app/files/eval/ai_perf_log.csv docs
 | Eval image credits/manifest | `UM-RainPath/app/src/androidTest/assets/eval/CREDITS.md`, `manifest.json` |
 | Current UI screenshots (8) | `screenshots/v21_*.png` |
 | 9-user feedback report (archived) | [UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx) |
-| Stakeholder interview videos | In production — currently being recorded and will be uploaded later; cite per [References.md](References.md) §4 once available |
+| Stakeholder interview recordings | Two short clips received 2 Jan 2027 (1:24, 1:22), stored privately outside git; transcripts and consent confirmation pending — see [research/stakeholder-interviews/RECORDINGS-LOG.md](research/stakeholder-interviews/RECORDINGS-LOG.md); cite per [References.md](References.md) §4 once a transcript exists |
 | Architecture and design | [Design-Document.md](Design-Document.md) |
 | References | [References.md](References.md) |
 
@@ -395,13 +395,13 @@ adb pull /sdcard/Android/data/com.umrainpath.app/files/eval/ai_perf_log.csv docs
 
 ## 10. Known gaps and honest reporting notes
 
-1. AI evaluation covers the local rule engine only: the primary 36-photo Openverse set (exact 13.9%) and a supplemental 11-real-UM-photo exploratory check (exact 0/11, within ±1 4/11; floods under-called, dry scenes over-called, 10/11 High confidence). Cloud model accuracy is not measured. Report both as limitations, not as passed accuracy targets.
+1. AI evaluation: the **local rule engine** was measured on the primary 36-photo Openverse set (strict 5/36 = 13.9%; exact 13.9%) and a supplemental 11-real-UM-photo exploratory check (exact 0/11, within ±1 4/11; floods under-called, dry scenes over-called, 10/11 High confidence). A **host-side cloud API evaluation** of `Sage-S2.1-Flash` on the same 36 images (two full runs, identical predictions) gave strict 21/36 = 58.3%, exact 16/29 = 55.2%, within ±1 25/29 = 86.2%, MAE 0.586 levels; latency max 19.6 s then 25.2 s (2/36 > 20 s in run 2, so the app's 12 s read timeout would fall back on-device). The in-app cloud path was exercised end-to-end on the emulator via a local gateway (Capture 8,828 ms, re-check 3,262 ms). `deepseek-v4.1-flash-1214` returned empty content at `max_tokens 2000` (length; reasoning only) and is not usable under the current contract. Report all of these as limitations, not as passed accuracy targets.
 2. NFR measurements are from one isolated emulator, with 10 runs per series; they do not prove performance on all physical devices or live campus networks.
-3. First-ever offline cold launch without previously cached map tiles was not verified; offline checks followed an online map load.
+3. First-ever offline cold launch without previously cached map tiles was verified on the TD Tech M40 (31 December 2026): the forecast list and local engine work, but the base map is blank until tiles have been cached once (see [real-device-tdt-m40-2026-12-31/README.md](test-evidence/real-device-tdt-m40-2026-12-31/README.md)).
 4. Consent for password login and registration was verified in the UI on 31 December 2026 (blocked without consent, succeeded with consent); Google and demo paths were verified earlier. See the [supplemental UI record](test-evidence/v21-supplemental/ui/UI-Test-Record.md).
 5. User-testing figures come from the archived team report ([UM-RainPath-9-User-Testing-Report.docx](test-evidence/user-testing/UM-RainPath-9-User-Testing-Report.docx)); the team confirmed the testing is real and participant consent has been obtained. Attach the original report as an appendix when quoting it in the assessed report.
 6. Release v2.1 APK and a later `master` debug build may differ by commit; state which APK/commit the demo video uses.
-7. Stakeholder interviews are in progress as recorded videos and will be uploaded later; until the recordings are available, this document makes no claims about stakeholder interview findings.
+7. Two short interview recordings (1:24 and 1:22) were received on 2 January 2027 and are stored privately outside git ([RECORDINGS-LOG.md](research/stakeholder-interviews/RECORDINGS-LOG.md)). They are not yet transcribed, and participant codes/roles and consent confirmations are not yet confirmed; this document makes no claims about interview findings.
 8. Accessibility is **not fully compliant**: the 31 December 2026 run found an unreadable default-light-theme AuthScreen input (1.08:1 contrast), WCAG-AA-failing amber/green status colours on light surfaces, unlabeled icon-only actions, missing selected-state semantics on planner/filter chips, and a clipped Home weather sub-line at font scale 1.5. See [Accessibility-Test-Record.md](test-evidence/v21-supplemental/accessibility/Accessibility-Test-Record.md).
 9. Supplemental real-photo evidence uses public press/Commons photos under attribution; press images are not open-licence assets and must be replaced with own consented photos before public redistribution. The 11-photo sample is small, mostly one flood event/gate area, and ground truth is evaluator-assigned.
 

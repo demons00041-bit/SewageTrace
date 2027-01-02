@@ -190,7 +190,7 @@ Also register an Android client for the project in Google Cloud Console (package
 - [Submission Manifest](docs/Submission-Manifest.md) — single source of truth for the final commit, APK SHA-256, Release asset, test evidence and known open items.
 - [Submission Readiness Review](docs/Submission-Readiness-Review.md) — PR #14 merge record, six-member roles with git evidence, gap analysis and remaining submission items.
 - [JVM unit-test evidence (51 tests, 31 Dec 2026)](docs/test-evidence/unit-tests/README.md) — archived JUnit XML + Gradle HTML report from a forced re-run.
-- [Stakeholder interview templates](docs/research/stakeholder-interviews/README.md) — pending; no interviews have been collected yet.
+- [Stakeholder interview protocol and recordings log](docs/research/stakeholder-interviews/README.md) — two short recordings received 2 Jan 2027, stored privately outside git ([RECORDINGS-LOG.md](docs/research/stakeholder-interviews/RECORDINGS-LOG.md)); transcripts and consent confirmations pending.
 
 
 ---
